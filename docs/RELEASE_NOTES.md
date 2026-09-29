@@ -17,7 +17,7 @@ YAML-side configuration.
 - **`pi-telemetryd`** (`app/telemetry.py`, `deploy/pi-telemetryd.service`):
   a standalone agent publishing CPU temperature, CPU/memory/disk
   utilisation, uptime, last boot, last downtime, and per-interface
-  TX/RX bytes and rates every 60s, using Home Assistant MQTT Discovery.
+  TX/RX bytes and rates every 300s, using Home Assistant MQTT Discovery.
   Device availability comes from an MQTT Last Will, so HA marks a Pi
   `unavailable` the moment it drops rather than showing a stale reading.
 - **`app/metrics.py`**: the collectors behind both the web dashboard and

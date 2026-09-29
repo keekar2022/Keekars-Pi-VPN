@@ -643,7 +643,7 @@ wasn't an update-triggered reboot, §5d doesn't apply here).
 ## 5g. MQTT telemetry to Home Assistant
 
 `pi-telemetryd` (`app/telemetry.py`) publishes this device's health to an
-MQTT broker every 60s using Home Assistant's MQTT Discovery, so the device
+MQTT broker every 300s (`TELEMETRY_INTERVAL_S`) using Home Assistant's MQTT Discovery, so the device
 appears in HA with no YAML-side configuration. It is a separate unit from
 the web app deliberately: telemetry must keep reporting across app
 restarts, and it needs none of the app's privileges.

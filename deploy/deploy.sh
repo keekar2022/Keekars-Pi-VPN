@@ -642,6 +642,11 @@ REMOTE
   then
     remote <<'REMOTE'
 set -euo pipefail
+# Migrate the old 60s default in place; a deliberately customised value is left alone.
+if grep -q '^TELEMETRY_INTERVAL_S=60$' /etc/pi-config-ui/telemetry.env; then
+  sed -i 's/^TELEMETRY_INTERVAL_S=60$/TELEMETRY_INTERVAL_S=300/' /etc/pi-config-ui/telemetry.env
+  echo "telemetry.env: TELEMETRY_INTERVAL_S migrated 60 -> 300."
+fi
 if grep -q '^TELEMETRY_MQTT_PASSWORD=CHANGEME' /etc/pi-config-ui/telemetry.env; then
   echo "telemetry.env still holds the placeholder password — pi-telemetryd will stay disabled."
 else

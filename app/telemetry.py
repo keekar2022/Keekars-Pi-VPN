@@ -59,7 +59,8 @@ class TelemetrySettings(BaseSettings):
     # Comma-separated. Empty means "every interface except loopback and
     # container/bridge noise" — see _select_interfaces.
     interfaces: str = ""
-    interval_s: int = 60
+    # 60s collection froze the Pis; 300s leaves them headroom.
+    interval_s: int = 300
 
 
 def _slug(value: str) -> str:
