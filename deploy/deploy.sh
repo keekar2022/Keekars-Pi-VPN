@@ -53,7 +53,7 @@
 # user must exist before its venv can be created):
 #   preflight -> bootstrap_system -> provision_tls_cert -> deploy_code ->
 #   install_dependencies -> migrate_to_networkmanager -> configure_wifi ->
-#   configure_sso -> configure_telemetry -> install_units ->
+#   configure_mdns -> configure_sso -> configure_telemetry -> install_units ->
 #   install_wifi_recovery -> set_permissions -> setup_cron -> register_dns ->
 #   restart_services -> verify_deployment
 #
@@ -514,6 +514,35 @@ REMOTE
   exit 1
 }
 
+# Pins avahi to the LAN interface. Otherwise mDNS echoed back from Docker
+# bridges (Home Assistant's hassio_multicast) looks like another host owning
+# <hostname>.local, and avahi renames itself <hostname>-2.local.
+configure_mdns() {
+  log "Pinning mDNS (avahi) to the LAN interface"
+  remote <<'REMOTE'
+set -euo pipefail
+C=/etc/avahi/avahi-daemon.conf
+[ -f "$C" ] || { echo "avahi not installed; skipped."; exit 0; }
+IFACE=$(ip -4 route show default | awk '{for (i = 1; i < NF; i++) if ($i == "dev") { print $(i + 1); exit }}')
+if [ -z "$IFACE" ] || ip -d link show "$IFACE" | grep -q wireguard; then
+  echo "No LAN default route; avahi left unchanged."
+  exit 0
+fi
+if grep -qx "allow-interfaces=$IFACE" "$C"; then
+  echo "avahi already limited to $IFACE."
+  exit 0
+fi
+cp -a "$C" "$C.pi-config-ui.bak"
+if grep -qE '^#?allow-interfaces=' "$C"; then
+  sed -i -E "s/^#?allow-interfaces=.*/allow-interfaces=$IFACE/" "$C"
+else
+  sed -i "/^\[server\]/a allow-interfaces=$IFACE" "$C"
+fi
+systemctl restart avahi-daemon
+echo "avahi limited to $IFACE (previous config: $C.pi-config-ui.bak)."
+REMOTE
+}
+
 # Extra SSIDs reuse the active Wi-Fi's password, read on the Pi itself so it
 # never crosses SSH or lands in this terminal.
 configure_wifi() {
@@ -844,6 +873,8 @@ else
 fi
 echo "-- SSO reachable (expect 302 to the IdP; 503 = the device can't reach it) --"
 curl -sk -o /dev/null -w "/auth/login: %{http_code}\n" "https://localhost:${PORT}/auth/login"
+echo "-- mDNS (avahi) interface; <hostname>.local should not become <hostname>-2 --"
+grep -h '^allow-interfaces=' /etc/avahi/avahi-daemon.conf 2>/dev/null || echo "not pinned"
 echo "-- Syd-Home client tunnel state (must be UNCHANGED by this script) --"
 systemctl is-enabled wg-quick@Syd-Home 2>/dev/null || echo "not present"
 systemctl is-active wg-quick@Syd-Home 2>/dev/null || echo "not active"
@@ -878,6 +909,7 @@ main() {
     install_dependencies
     migrate_to_networkmanager
     configure_wifi
+    configure_mdns
     configure_sso
     configure_telemetry
     install_units

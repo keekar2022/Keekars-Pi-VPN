@@ -115,6 +115,18 @@ class MaintenancePolicyTests(unittest.TestCase):
         self.assertIn("chown -R root:root /opt/pi-config-ui/deploy", source)
         self.assertIn("for p in app requirements.txt venv; do", source)
 
+    def test_mdns_is_pinned_to_the_lan_interface_every_deploy(self):
+        source = DEPLOY_SCRIPT.read_text()
+        body = re.search(r"configure_mdns\(\) \{(.*?)\n\}\n", source, re.S).group(1)
+
+        # Docker bridges echo mDNS back, so avahi renamed itself <hostname>-2.local.
+        self.assertIn("allow-interfaces=$IFACE", body)
+        self.assertIn("ip -4 route show default", body)
+        self.assertIn('grep -qx "allow-interfaces=$IFACE"', body)
+        self.assertIn(".pi-config-ui.bak", body)
+        self.assertLess(source.index("    configure_wifi\n"), source.index("    configure_mdns\n"))
+        self.assertLess(source.index("    configure_mdns\n"), source.index("    configure_sso\n"))
+
     def test_split_dns_is_opt_in_validated_and_removable(self):
         source = DEPLOY_SCRIPT.read_text()
 
