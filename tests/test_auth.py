@@ -14,6 +14,7 @@ import httpx
 import pytest
 from starlette.testclient import TestClient
 
+from app import __version__
 from app.auth import current_user, oauth
 from app.main import app
 
@@ -72,6 +73,19 @@ def authenticated_client():
         yield TestClient(app)
     finally:
         app.dependency_overrides.pop(current_user, None)
+
+
+@pytest.mark.parametrize("path", PAGE_ROUTES)
+def test_pages_show_current_release_in_footer(authenticated_client, path):
+    response = authenticated_client.get(path)
+    assert response.status_code == 200
+    footer = re.search(r"<footer>(.*?)</footer>", response.text, re.DOTALL)
+    assert footer is not None
+    assert f"v{__version__}" in footer.group(1)
+
+
+def test_api_metadata_uses_current_release():
+    assert app.openapi()["info"]["version"] == __version__
 
 
 @pytest.mark.parametrize("path", PAGE_ROUTES)

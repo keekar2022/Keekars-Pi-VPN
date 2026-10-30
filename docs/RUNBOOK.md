@@ -246,6 +246,77 @@ sudo systemctl daemon-reload
 sudo systemctl enable wifi-recovery-check.service   # not wifi-recovery-console — never enabled
 ```
 
+## 1c. Headless self-recovery (kernel panic reboot, hardware watchdog, network watchdog)
+
+A headless Pi must come back without anyone touching it. Three layers,
+all installed by `deploy/deploy.sh`'s `setup_cron`:
+
+| Layer | Catches | Action |
+|---|---|---|
+| `/etc/sysctl.d/90-pi-config-ui-autorecover.conf` (`kernel.panic_on_oops=1`, `panic_on_rcu_stall=1`, `hung_task_panic=1`, `panic=10`) | Kernel Oops / CPU stall that leaves the box half-alive | Panic, then reboot after 10 s |
+| `/etc/systemd/system.conf.d/90-pi-config-ui-watchdog.conf` (`RuntimeWatchdogSec=15s`, `RebootWatchdogSec=2min`; only if `/dev/watchdog0` exists) | Full freeze, or a reboot that itself hangs | SoC watchdog hard-resets the board |
+| `maintenance.sh net-watchdog` (cron, every 5 min) | Kernel fine but Wi-Fi/LAN lost | 10 min offline: `nmcli device connect wlan0`; 30 min: restart `wpa_supplicant` + `NetworkManager`; **90 min: reboot** |
+
+"Online" means `wlan0` has a default route and the gateway answers ping
+(falling back to `nmcli networking connectivity check` for routers that drop
+ICMP). The offline clock lives in `/run/pi-config-ui-net-watchdog/` (reset by
+every boot); watchdog reboots are recorded in
+`/var/lib/pi-config-ui/net-watchdog-reboots` and capped at 3 per 24 h so a
+dead router can't cause a reboot loop. The net-watchdog deliberately does not
+take the shared maintenance lock: on 2026-10-28 `os-update` itself hung
+behind the same fault. Thresholds can be overridden with `NET_WATCHDOG_*`
+environment variables in the cron line.
+
+Check it: `grep net-watchdog /var/log/pi-config-ui-maintenance.log`,
+`sysctl kernel.panic_on_oops`, `systemctl show -p RuntimeWatchdogUSec`.
+
+**Black box (read this first after any outage).** `/var/log` is Armbian's
+zram ramlog, synced to the SD card only at ~00:00 and on clean shutdown, so a
+power-pull loses every log since midnight (that is also why
+`journalctl --list-boots` shows boots that "lasted 1–2 s": the rest of their
+journal lived only in RAM). Two SD-backed, fsync'd files survive it:
+
+- `/var/lib/pi-config-ui/blackbox.log`: one line per net-watchdog run (every 5 min): online/offline, escalation step, uptime, SoC temp, load, MemAvailable, SSID/BSSID/signal. The last line shows when the box died and in what state; no new line after a timestamp means the kernel or cron froze then.
+- `/var/lib/pi-config-ui/kernel.log`: kernel warnings/errors as they happen (`pi-config-ui-kernel-blackbox.service`, Oops, hung-task, driver errors).
+
+Both rotate to `.1` at 1 MB. `/var/lib/systemd/timesync/clock`'s value at the
+next boot ("System clock time advanced to recorded timestamp" in
+`journalctl -b -u systemd-timesyncd`) is the last successful NTP sync, i.e. a
+lower bound for when the network was last up.
+
+**Note on `kernel.hung_task_panic`:** this kernel ships with
+`hung_task_panic=1` (panic if any task is stuck in D state for 120 s, e.g. in
+the Wi-Fi driver) but `kernel.panic=0` (never reboot after a panic). Before
+the autorecover sysctl above, that combination turned a driver stall into a
+permanent freeze needing a power-pull; `kernel.panic=10` is what fixes it.
+
+**Incident 2026-10-28 (why this exists):** at 04:05 the Pi flapped between
+`keekar5G` and the 2.4 GHz `keekar02` fallback profile (and between mesh
+BSSIDs, with a bogus disconnect reason 1855 from the out-of-tree `sprdwl_ng`
+driver). At 04:12 the kernel Oopsed in the page allocator
+(`__rmqueue_pcplist`, list-poison pointer: free-list corruption), leaving
+CPU0 wedged; Wi-Fi work queued behind it, scans failed from 05:02, and the
+box sat powered-on but unreachable until a manual power-cycle at 18:05 next
+day. The weekly 05:35 reboot was blocked behind `os-update` until 06:26, then
+started on the already-wedged kernel and never completed. Temperatures were not a factor (~48 °C idle, first trip point 60 °C, no
+thermal events logged). Note that this board has no RTC: after a hard reset
+the clock restarts from the last saved timestamp until NTP syncs, so boot
+times in `journalctl --list-boots` can be wrong by hours. Because the Wi-Fi
+driver is the most likely trigger, keep only one auto-connecting profile
+(`nmcli connection modify <other-profile> connection.autoconnect no`).
+
+**Incident 2026-10-30:** offline again from roughly 12:40–13:10 (last NTP
+sync 12:37) until a power-pull at ~15:20, with the panic sysctl and hardware
+watchdog already active. No reboot was recorded in between and no
+net-watchdog reboot was logged, so either the board froze in a way neither
+caught, or it reset and hung before userspace. All logs were lost to ramlog,
+which is why the black box above was added. Untested so far: whether a
+panic/watchdog reset actually brings this board back (test with someone at
+the Pi: `echo 1 > /proc/sys/kernel/sysrq; echo c > /proc/sysrq-trigger`,
+expect it back on the network in ~2 min). If it doesn't come back, the reset
+path itself is broken and only an external power-cycle (smart plug driven
+from another host when 192.168.1.251 stops answering) can recover it.
+
 ## 2. Install the app
 
 ```bash

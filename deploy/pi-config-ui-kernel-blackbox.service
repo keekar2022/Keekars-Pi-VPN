@@ -1,0 +1,22 @@
+# Concept: Mukesh Kesharwani
+# Contact: mukesh.kesharwani@adobe.com
+#
+# Copies kernel warnings/errors to /var/lib/pi-config-ui/kernel.log on the
+# SD card (fsync per line). /var/log is Armbian's RAM-backed ramlog, so
+# without this the lead-up to a freeze is lost on the power-pull that ends
+# it. See docs/RUNBOOK.md §1c. Installed and enabled by deploy/deploy.sh.
+
+[Unit]
+Description=Pi Config UI - persist kernel warnings to SD card
+After=systemd-journald.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+ExecStart=/opt/pi-config-ui/maintenance.sh kernel-blackbox
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

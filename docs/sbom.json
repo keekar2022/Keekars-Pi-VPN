@@ -1,0 +1,686 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:5f735530-34d8-4b20-b431-230ccc0dd13e",
+  "version": 2,
+  "metadata": {
+    "timestamp": "2026-10-30T06:28:13Z",
+    "tools": {
+      "components": [
+        {
+          "group": "@cyclonedx",
+          "name": "cdxgen",
+          "version": "11.11.0",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@11.11.0",
+          "type": "application",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@11.11.0",
+          "author": "OWASP Foundation",
+          "publisher": "OWASP Foundation"
+        }
+      ]
+    },
+    "authors": [
+      {
+        "name": "OWASP Foundation"
+      }
+    ],
+    "lifecycles": [
+      {
+        "phase": "pre-build"
+      }
+    ],
+    "component": {
+      "group": "",
+      "name": "pi-config-ui",
+      "version": "1.0.5",
+      "type": "application",
+      "bom-ref": "pkg:application/pi-config-ui@1.0.5",
+      "purl": "pkg:application/pi-config-ui@1.0.5"
+    },
+    "properties": [
+      {
+        "name": "cdx:bom:componentTypes",
+        "value": "github\\npypi"
+      },
+      {
+        "name": "cdx:bom:componentNamespaces",
+        "value": "actions"
+      },
+      {
+        "name": "cdx:bom:componentSrcFiles",
+        "value": ".github/workflows/sbom-generation.yml\\nrequirements-dev.txt\\nrequirements.txt"
+      }
+    ]
+  },
+  "components": [
+    {
+      "author": "=?utf-8?q?Sebasti=C3=A1n_Ram=C3=ADrez?= <tiangolo@gmail.com>",
+      "group": "",
+      "name": "fastapi",
+      "version": "0.115.0",
+      "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/fastapi@0.115.0",
+      "type": "framework",
+      "bom-ref": "pkg:pypi/fastapi@0.115.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Tom Christie <tom@tomchristie.com>, Marcelo Trylesinski <marcelotryle@gmail.com>",
+      "group": "",
+      "name": "uvicorn",
+      "version": "0.30.6",
+      "description": "The lightning-fast ASGI server.",
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD",
+            "url": "https://opensource.org/licenses/0BSD"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/uvicorn@0.30.6",
+      "type": "library",
+      "bom-ref": "pkg:pypi/uvicorn@0.30.6",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Giampaolo Rodola <g.rodola@gmail.com>",
+      "group": "",
+      "name": "psutil",
+      "version": "6.0.0",
+      "description": "Cross-platform lib for process and system monitoring in Python.",
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD",
+            "url": "https://opensource.org/licenses/0BSD"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "url": "https://opensource.org/licenses/BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/psutil@6.0.0",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/giampaolo/psutil"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/psutil@6.0.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Peter Saveliev <peter@svinota.eu>",
+      "group": "",
+      "name": "pyroute2",
+      "version": "0.7.12",
+      "description": "Python Netlink library",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-or-later OR Apache-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/pyroute2@0.7.12",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/svinota/pyroute2"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyroute2@0.7.12",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "Jinja2",
+      "version": "3.1.4",
+      "description": "A very fast and expressive template engine.",
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD",
+            "url": "https://opensource.org/licenses/0BSD"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/jinja2@3.1.4",
+      "type": "library",
+      "bom-ref": "pkg:pypi/jinja2@3.1.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Andrew Dunham <andrew@du.nham.ca>",
+      "group": "",
+      "name": "python-multipart",
+      "version": "0.0.9",
+      "description": "A streaming multipart parser for Python",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://opensource.org/licenses/Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/python-multipart@0.0.9",
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-multipart@0.0.9",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "description": "Safely pass data to untrusted environments and back.",
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD",
+            "url": "https://opensource.org/licenses/0BSD"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/itsdangerous@2.2.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/itsdangerous@2.2.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Hsiaoming Yang <me@lepture.com>",
+      "group": "",
+      "name": "Authlib",
+      "version": "1.3.2",
+      "description": "The ultimate Python library in building OAuth and OpenID Connect servers and clients.",
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD",
+            "url": "https://opensource.org/licenses/0BSD"
+          }
+        },
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "url": "https://opensource.org/licenses/BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/authlib@1.3.2",
+      "type": "library",
+      "bom-ref": "pkg:pypi/authlib@1.3.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Tom Christie <tom@tomchristie.com>",
+      "group": "",
+      "name": "httpx",
+      "version": "0.27.2",
+      "description": "The next generation HTTP client.",
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD",
+            "url": "https://opensource.org/licenses/0BSD"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/httpx@0.27.2",
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpx@0.27.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Samuel Colvin <s@muelcolvin.com>, Eric Jolibois <em.jolibois@gmail.com>, Hasan Ramezani <hasan.r67@gmail.com>",
+      "group": "",
+      "name": "pydantic-settings",
+      "version": "2.5.2",
+      "description": "Settings management using Pydantic",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-settings@2.5.2",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic-settings@2.5.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Seth Michael Larson <sethmichaellarson@gmail.com>, David Glick <david@glicksoftware.com>",
+      "group": "",
+      "name": "truststore",
+      "version": "0.9.2",
+      "description": "Verify certificates using native system trust stores",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/truststore@0.9.2",
+      "type": "library",
+      "bom-ref": "pkg:pypi/truststore@0.9.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Roger Light <roger@atchoo.org>",
+      "group": "",
+      "name": "paho-mqtt",
+      "version": "2.1.0",
+      "description": "MQTT version 5.0/3.1.1 client class",
+      "licenses": [
+        {
+          "expression": "OSI Approved OR EPL-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/paho-mqtt@2.1.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/paho-mqtt@2.1.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Holger Krekel, Bruno Oliveira, Ronny Pfannschmidt, Floris Bruynooghe, Brianna Laugher, Florian Bruhin, Others (See AUTHORS)",
+      "group": "",
+      "name": "pytest",
+      "version": "8.3.3",
+      "description": "pytest: simple powerful testing with Python",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pytest@8.3.3",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest@8.3.3",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "actions",
+      "name": "checkout",
+      "version": "v4",
+      "purl": "pkg:github/actions/checkout@v4",
+      "type": "application",
+      "bom-ref": "pkg:github/actions/checkout@v4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".github/workflows/sbom-generation.yml"
+        },
+        {
+          "name": "cdx:actions:isOfficial",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.6,
+          "methods": [
+            {
+              "technique": "source-code-analysis",
+              "confidence": 0.6,
+              "value": "./.github/workflows/sbom-generation.yml"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "actions",
+      "name": "setup-node",
+      "version": "v4",
+      "purl": "pkg:github/actions/setup-node@v4",
+      "type": "application",
+      "bom-ref": "pkg:github/actions/setup-node@v4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".github/workflows/sbom-generation.yml"
+        },
+        {
+          "name": "cdx:actions:isOfficial",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.6,
+          "methods": [
+            {
+              "technique": "source-code-analysis",
+              "confidence": 0.6,
+              "value": "./.github/workflows/sbom-generation.yml"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "actions",
+      "name": "setup-python",
+      "version": "v5",
+      "purl": "pkg:github/actions/setup-python@v5",
+      "type": "application",
+      "bom-ref": "pkg:github/actions/setup-python@v5",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".github/workflows/sbom-generation.yml"
+        },
+        {
+          "name": "cdx:actions:isOfficial",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.6,
+          "methods": [
+            {
+              "technique": "source-code-analysis",
+              "confidence": 0.6,
+              "value": "./.github/workflows/sbom-generation.yml"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "actions",
+      "name": "upload-artifact",
+      "version": "v4",
+      "purl": "pkg:github/actions/upload-artifact@v4",
+      "type": "application",
+      "bom-ref": "pkg:github/actions/upload-artifact@v4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".github/workflows/sbom-generation.yml"
+        },
+        {
+          "name": "cdx:actions:isOfficial",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.6,
+          "methods": [
+            {
+              "technique": "source-code-analysis",
+              "confidence": 0.6,
+              "value": "./.github/workflows/sbom-generation.yml"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "services": [],
+  "dependencies": [
+    {
+      "ref": "pkg:application/pi-config-ui@1.0.5",
+      "dependsOn": []
+    }
+  ],
+  "annotations": []
+}

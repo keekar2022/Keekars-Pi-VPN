@@ -771,9 +771,37 @@ cat > /etc/cron.d/pi-config-ui-maintenance <<'CRON'
 0 4 * * 0 root /opt/pi-config-ui/maintenance.sh cleanup >> /var/log/pi-config-ui-maintenance.log 2>&1
 0 5 * * 3 root /opt/pi-config-ui/maintenance.sh os-update >> /var/log/pi-config-ui-maintenance.log 2>&1
 35 5 * * 3 root /opt/pi-config-ui/maintenance.sh reboot >> /var/log/pi-config-ui-maintenance.log 2>&1
+*/5 * * * * root /opt/pi-config-ui/maintenance.sh net-watchdog >> /var/log/pi-config-ui-maintenance.log 2>&1
 CRON
 chmod 644 /etc/cron.d/pi-config-ui-maintenance
 touch /var/log/pi-config-ui-maintenance.log
+
+# Headless self-recovery (docs/RUNBOOK.md §1c). On 2026-10-28 a kernel Oops
+# left CPU0 wedged for ~37h with no console; panicking on Oops/RCU stall and
+# rebooting 10s later turns that into a ~1 minute blip. The hardware
+# watchdog covers a full freeze and a reboot that itself hangs.
+cat > /etc/sysctl.d/90-pi-config-ui-autorecover.conf <<'SYSCTL'
+# Managed by deploy/deploy.sh — see docs/RUNBOOK.md §1c.
+kernel.panic = 10
+kernel.panic_on_oops = 1
+kernel.panic_on_rcu_stall = 1
+kernel.hung_task_panic = 1
+SYSCTL
+sysctl -q -p /etc/sysctl.d/90-pi-config-ui-autorecover.conf || true
+if [ -e /dev/watchdog0 ]; then
+  install -d /etc/systemd/system.conf.d
+  cat > /etc/systemd/system.conf.d/90-pi-config-ui-watchdog.conf <<'WDT'
+# Managed by deploy/deploy.sh — see docs/RUNBOOK.md §1c.
+[Manager]
+RuntimeWatchdogSec=15s
+RebootWatchdogSec=2min
+WDT
+  systemctl daemon-reexec
+fi
+cp /opt/pi-config-ui/deploy/pi-config-ui-kernel-blackbox.service /etc/systemd/system/pi-config-ui-kernel-blackbox.service
+systemctl daemon-reload
+systemctl enable pi-config-ui-kernel-blackbox.service
+systemctl restart pi-config-ui-kernel-blackbox.service
 
 # Boot is when an overlapping client tunnel locks the Pi out, so guard right
 # after every wg-quick start, not just on the cron backstop. "-" = never fail the start.
@@ -785,7 +813,7 @@ ExecStartPost=-/opt/pi-config-ui/maintenance.sh wg-guard
 UNIT
 systemctl daemon-reload
 
-# Never rotated otherwise: seven cron jobs above (three every 10 minutes)
+# Never rotated otherwise: eight cron jobs above (four every 5-10 minutes)
 # append to this file forever. logrotate itself is already installed and
 # run daily by the OS (Raspbian default) — this just gives it a target.
 cat > /etc/logrotate.d/pi-config-ui-maintenance <<'LOGROTATE'

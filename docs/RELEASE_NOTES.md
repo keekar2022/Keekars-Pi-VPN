@@ -6,6 +6,31 @@ Contact: mukesh.kesharwani@adobe.com
 
 # Release notes
 
+## 1.0.5 - 2026-10-30
+
+### New
+
+- **Headless self-recovery:** a five-minute network watchdog reconnects
+  Wi-Fi after 10 minutes offline, restarts network services after 30 minutes,
+  and requests a reboot after 90 minutes, capped at three reboots per day.
+  Repairs have timeouts and do not wait for the OS-update maintenance lock.
+- **Kernel recovery:** deployment configures reboot after kernel panics,
+  Oopses, RCU stalls and hung tasks, plus the systemd hardware watchdog when
+  `/dev/watchdog0` is available. The board's panic/reset recovery path still
+  needs a supervised test; see the runbook before relying on it.
+- **Persistent black-box logs:** network snapshots and kernel warnings are
+  flushed to SD-backed files and rotated at 1 MB, preserving evidence that
+  Armbian's RAM-backed logs lose during a power pull.
+- **Release inventories:** CycloneDX SBOM/CBOM artifacts and a read-only
+  generation workflow. These are source/manifest inventories, not a complete
+  on-device package inventory; CycloneDX 1.5 cannot represent the newer
+  cryptographic-asset component model. Local generation captured manifest
+  evidence only: the optional source-call slicing tool was unavailable.
+
+The shared application version updates every page footer, API metadata and
+MQTT discovery metadata together. The runbook records the October outages
+and the device-specific Wi-Fi profile change (not applied by deployment).
+
 ## 1.0.4 — 2026-09-29
 
 Adds **MQTT telemetry to Home Assistant**: both Pis now publish their own

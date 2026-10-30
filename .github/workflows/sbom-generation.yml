@@ -1,0 +1,58 @@
+# Concept: Mukesh Kesharwani
+# Contact: mukesh.kesharwani@adobe.com
+
+name: Release inventories
+
+on:
+  push:
+    branches: [main, master, production]
+  pull_request:
+    branches: [main, master, production]
+
+permissions:
+  contents: read
+
+jobs:
+  inventories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FETCH_LICENSE: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install inventory generator
+        run: npm install --global @cyclonedx/cdxgen@11.11.0
+      - name: Generate and validate inventories
+        shell: bash
+        run: |
+          VERSION=$(python -c 'from app import __version__; print(__version__)')
+          cdxgen -r -o docs/sbom.json --spec-version 1.5 --json-pretty --evidence --no-install-deps --project-name pi-config-ui --project-version "$VERSION"
+          cdxgen -r -t python --include-crypto -o docs/cbom.json --spec-version 1.5 --json-pretty --evidence --no-install-deps --project-name pi-config-ui --project-version "$VERSION"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from app import __version__
+          for name in ("sbom", "cbom"):
+              path = Path(f"docs/{name}.json")
+              bom = json.loads(path.read_text().replace(str(Path.cwd()), "."))
+              assert bom["bomFormat"] == "CycloneDX"
+              assert bom["specVersion"] == "1.5"
+              assert bom["metadata"]["component"]["version"] == __version__
+              assert bom["components"], f"{name}: empty component inventory"
+              path.write_text(json.dumps(bom, indent=2) + "\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-inventories
+          path: |
+            docs/sbom.json
+            docs/cbom.json
+          if-no-files-found: error

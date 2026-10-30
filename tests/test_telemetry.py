@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
-from app import metrics, telemetry
+from app import __version__, metrics, telemetry
 
 
 def _settings(**overrides):
@@ -95,6 +95,10 @@ class InterfaceSelectionTests(unittest.TestCase):
 class DiscoveryPayloadTests(unittest.TestCase):
     def setUp(self):
         self.payload = telemetry._discovery_payload(_settings(), ["wlan0", "Syd-Home"])
+
+    def test_discovery_uses_current_release(self):
+        self.assertIn(f"pi-config-ui {__version__}", self.payload["device"]["sw_version"])
+        self.assertEqual(self.payload["origin"]["sw_version"], __version__)
 
     def test_every_component_has_a_unique_id_and_availability_topic(self):
         ids = [c["unique_id"] for c in self.payload["components"].values()]

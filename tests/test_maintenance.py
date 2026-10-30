@@ -1,8 +1,11 @@
 # Concept: Mukesh Kesharwani
 # Contact: mukesh.kesharwani@adobe.com
 
+import os
 import re
+import shutil
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -44,6 +47,9 @@ class MaintenancePolicyTests(unittest.TestCase):
         self.assertIn('35 5 * * 3 root /opt/pi-config-ui/maintenance.sh reboot', cron)
         self.assertIn('2,12,22,32,42,52 * * * * root /opt/pi-config-ui/maintenance.sh health', cron)
         self.assertIn('7,17,27,37,47,57 * * * * root /opt/pi-config-ui/maintenance.sh ddns-update', cron)
+        self.assertIn('*/5 * * * * root /opt/pi-config-ui/maintenance.sh net-watchdog', cron)
+        self.assertIn('kernel.panic_on_oops = 1', source)
+        self.assertIn('RuntimeWatchdogSec=15s', source)
 
     def test_deploy_verification_does_not_print_session_cookie_value(self):
         source = DEPLOY_SCRIPT.read_text()
@@ -192,6 +198,100 @@ class MaintenancePolicyTests(unittest.TestCase):
         ).stdout.splitlines()
 
         self.assertEqual(result, ["10.6.0.0/24,192.168.2.0/24,192.168.3.0/24,fd00::/64", "192.168.1.0/24"])
+
+
+class NetWatchdogTests(unittest.TestCase):
+    """Runs cmd_net_watchdog with stubbed network/system commands."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.bin = self.tmp / "bin"
+        self.bin.mkdir()
+        self.calls = self.tmp / "calls"
+        self.online = self.tmp / "online"
+        stubs = {
+            "ip": f'[ -f "{self.online}" ] && echo "default via 192.168.1.1 dev wlan0"; exit 0',
+            "ping": f'[ -f "{self.online}" ]',
+            "nmcli": f'echo "nmcli $*" >>"{self.calls}"; [ "$2" = connectivity ] && echo none; exit 0',
+            "systemctl": f'echo "systemctl $*" >>"{self.calls}"',
+            "logger": "exit 0",
+            "sync": "exit 0",
+            "timeout": 'shift; exec "$@"',
+            "iw": "exit 1",
+            "date": 'if [ "$1" = -Is ]; then echo 2026-10-28T05:00:00+11:00; else exec /bin/date "$@"; fi',
+        }
+        for name, body in stubs.items():
+            path = self.bin / name
+            path.write_text(f"#!/bin/bash\n{body}\n")
+            path.chmod(0o755)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def run_at(self, now):
+        env = {
+            **os.environ,
+            "PATH": f"{self.bin}:{os.environ['PATH']}",
+            "NET_WATCHDOG_NOW": str(now),
+            "NET_WATCHDOG_RUN_DIR": str(self.tmp / "run"),
+            "NET_WATCHDOG_STATE_DIR": str(self.tmp / "state"),
+        }
+        subprocess.run(["bash", str(MAINTENANCE_SCRIPT), "net-watchdog"], env=env, check=True,
+                       capture_output=True, text=True)
+        return self.calls.read_text() if self.calls.exists() else ""
+
+    def test_online_takes_no_action(self):
+        self.online.touch()
+        self.assertEqual(self.run_at(1000), "")
+        self.assertFalse((self.tmp / "run" / "offline_since").exists())
+
+    def test_escalates_reconnect_then_restart_then_reboot_after_90_minutes(self):
+        t0 = 1_000_000
+        self.assertNotIn("nmcli device connect", self.run_at(t0))
+        self.assertIn("nmcli device connect wlan0", self.run_at(t0 + 600))
+        self.assertIn("systemctl restart wpa_supplicant NetworkManager", self.run_at(t0 + 1800))
+        self.assertNotIn("reboot", self.run_at(t0 + 5399))
+        calls = self.run_at(t0 + 5400)
+        self.assertIn("systemctl --no-block reboot", calls)
+        self.assertEqual(calls.count("nmcli device connect"), 1)
+        self.assertEqual(calls.count("systemctl restart"), 1)
+
+    def test_recovery_clears_offline_clock(self):
+        self.run_at(1000)
+        self.online.touch()
+        self.run_at(2000)
+        self.assertFalse((self.tmp / "run" / "offline_since").exists())
+
+    def test_reboots_are_capped_per_day(self):
+        state = self.tmp / "state"
+        state.mkdir()
+        t0 = 2_000_000
+        (state / "net-watchdog-reboots").write_text(f"{t0 - 100}\n{t0 - 50}\n{t0 - 10}\n")
+        self.run_at(t0)
+        self.assertNotIn("reboot", self.run_at(t0 + 6000))
+        # Entries older than 24h no longer count.
+        self.assertIn("--no-block reboot", self.run_at(t0 + 90_000))
+
+    def test_every_run_writes_a_blackbox_line_to_persistent_state(self):
+        self.run_at(1000)
+        self.online.touch()
+        self.run_at(1300)
+        lines = (self.tmp / "state" / "blackbox.log").read_text().splitlines()
+        self.assertEqual(len(lines), 2)
+        self.assertIn(" offline step=- up=", lines[0])
+        self.assertIn(" online ", lines[1])
+        self.assertIn("temp=", lines[1])
+
+    def test_repairs_are_time_bounded(self):
+        body = re.search(r"cmd_net_watchdog\(\) \{(.*?)\n\}\n", MAINTENANCE_SCRIPT.read_text(), re.S).group(1)
+        self.assertIn("timeout 120 systemctl restart wpa_supplicant NetworkManager", body)
+        self.assertIn('timeout 60 nmcli device connect', body)
+
+    def test_kernel_blackbox_service_is_deployed(self):
+        self.assertIn("kernel-blackbox) cmd_kernel_blackbox", MAINTENANCE_SCRIPT.read_text())
+        self.assertIn("systemctl enable pi-config-ui-kernel-blackbox.service", DEPLOY_SCRIPT.read_text())
+        unit = (REPO_ROOT / "deploy" / "pi-config-ui-kernel-blackbox.service").read_text()
+        self.assertIn("ExecStart=/opt/pi-config-ui/maintenance.sh kernel-blackbox", unit)
 
 
 if __name__ == "__main__":

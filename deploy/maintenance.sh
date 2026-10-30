@@ -5,7 +5,7 @@
 # Scheduled maintenance for this Pi, installed by deploy/deploy.sh into
 # /etc/cron.d/pi-config-ui-maintenance. Runs as root (cron.d specifies the
 # user directly). Manual invocation:
-#   sudo /opt/pi-config-ui/maintenance.sh {health|cert-renew|cleanup|os-update|ddns-update|wg-guard|reboot|boot-check|wifi-recovery-check|wifi-recovery-console}
+#   sudo /opt/pi-config-ui/maintenance.sh {health|cert-renew|cleanup|os-update|ddns-update|wg-guard|reboot|boot-check|wifi-recovery-check|wifi-recovery-console|net-watchdog|kernel-blackbox}
 #
 # SAFETY: must never touch a WireGuard CLIENT-role tunnel (e.g. Syd-Home)
 # — see docs/PROJECT_NOTES.md Part 3 for why (a client tunnel with
@@ -476,6 +476,123 @@ cmd_reboot() {
   systemctl reboot
 }
 
+# Network watchdog (docs/RUNBOOK.md §1c). A headless Pi that silently drops
+# off Wi-Fi is unreachable until someone power-cycles it (2026-10-28: the
+# out-of-tree sprdwl_ng Wi-Fi driver wedged after a kernel Oops and the box
+# sat offline for ~37h). Runs from cron every 5 minutes; escalates while the
+# LAN gateway stays unreachable: reconnect Wi-Fi, then restart
+# NetworkManager/wpa_supplicant, then reboot. The offline clock lives on
+# tmpfs so every boot gets a fresh window; the reboot history lives on disk
+# so a dead router can't cause an endless reboot loop.
+NET_WATCHDOG_RUN_DIR=${NET_WATCHDOG_RUN_DIR:-/run/pi-config-ui-net-watchdog}
+NET_WATCHDOG_STATE_DIR=${NET_WATCHDOG_STATE_DIR:-/var/lib/pi-config-ui}
+NET_WATCHDOG_IFACE=${NET_WATCHDOG_IFACE:-wlan0}
+NET_WATCHDOG_RECONNECT_AFTER=${NET_WATCHDOG_RECONNECT_AFTER:-600}
+NET_WATCHDOG_RESTART_AFTER=${NET_WATCHDOG_RESTART_AFTER:-1800}
+NET_WATCHDOG_REBOOT_AFTER=${NET_WATCHDOG_REBOOT_AFTER:-5400}
+NET_WATCHDOG_MAX_REBOOTS_PER_DAY=${NET_WATCHDOG_MAX_REBOOTS_PER_DAY:-3}
+
+net_watchdog_online() {
+  local gw state
+  gw=$(ip -4 route show default dev "$NET_WATCHDOG_IFACE" 2>/dev/null | awk '{print $3; exit}')
+  [ -n "$gw" ] || return 1
+  ping -c 2 -W 3 -I "$NET_WATCHDOG_IFACE" "$gw" >/dev/null 2>&1 && return 0
+  # Some routers drop ICMP; fall back to NetworkManager's own verdict.
+  state=$(nmcli networking connectivity check 2>/dev/null) || true
+  [ "$state" = "full" ] || [ "$state" = "limited" ]
+}
+
+# /var/log is Armbian's zram ramlog, synced to the SD card only daily, so a
+# hard reset loses every log since midnight. These two files live on the SD
+# card and are fsync'd per write; they are how the next outage gets diagnosed.
+BLACKBOX_MAX_BYTES=${BLACKBOX_MAX_BYTES:-1048576}
+
+blackbox_append() {
+  local file="$1" line="$2"
+  if [ -f "$file" ] && [ "$(stat -c %s "$file" 2>/dev/null || echo 0)" -ge "$BLACKBOX_MAX_BYTES" ]; then
+    mv -f "$file" "$file.1"
+  fi
+  printf '%s\n' "$line" >>"$file"
+  sync "$file" 2>/dev/null || true
+}
+
+net_watchdog_snapshot() {
+  local temp wifi
+  temp=$(awk '{printf "%d", $1/1000}' /sys/class/thermal/thermal_zone0/temp 2>/dev/null) || true
+  wifi=$(timeout 10 iw dev "$NET_WATCHDOG_IFACE" link 2>/dev/null | awk '/^Connected to/{b=$3} /SSID:/{s=$2} /signal:/{g=$2} END{if (b) print s "/" b "/" g "dBm"}') || true
+  printf 'up=%ss temp=%sC load=%s memavail=%sMB wifi=%s' \
+    "$(cut -d. -f1 /proc/uptime 2>/dev/null)" "${temp:-?}" \
+    "$(cut -d' ' -f1 /proc/loadavg 2>/dev/null)" \
+    "$(awk '/^MemAvailable:/{printf "%d", $2/1024}' /proc/meminfo 2>/dev/null)" "${wifi:-none}"
+}
+
+cmd_net_watchdog() {
+  local now since offline step history recent online=offline
+  now=${NET_WATCHDOG_NOW:-$(date +%s)}
+  mkdir -p "$NET_WATCHDOG_RUN_DIR" "$NET_WATCHDOG_STATE_DIR"
+  since="$NET_WATCHDOG_RUN_DIR/offline_since"
+  step="$NET_WATCHDOG_RUN_DIR/last_step"
+  history="$NET_WATCHDOG_STATE_DIR/net-watchdog-reboots"
+
+  net_watchdog_online && online=online
+  blackbox_append "$NET_WATCHDOG_STATE_DIR/blackbox.log" \
+    "$(date -Is) $online step=$(cat "$step" 2>/dev/null || echo -) $(net_watchdog_snapshot)"
+
+  if [ "$online" = online ]; then
+    if [ -f "$since" ]; then
+      log "net-watchdog: network restored after $(( now - $(cat "$since") ))s offline"
+      rm -f "$since" "$step"
+    fi
+    return 0
+  fi
+
+  [ -f "$since" ] || { echo "$now" >"$since"; log "WARNING: net-watchdog: $NET_WATCHDOG_IFACE has no reachable gateway, starting offline clock"; }
+  offline=$(( now - $(cat "$since") ))
+
+  if [ "$offline" -ge "$NET_WATCHDOG_REBOOT_AFTER" ]; then
+    recent=0
+    if [ -f "$history" ]; then
+      recent=$(awk -v cutoff=$(( now - 86400 )) '$1 >= cutoff' "$history" | wc -l | tr -d ' ')
+    fi
+    if [ "$recent" -ge "$NET_WATCHDOG_MAX_REBOOTS_PER_DAY" ]; then
+      [ "$(cat "$step" 2>/dev/null)" = "reboot-capped" ] || log "ERROR: net-watchdog: offline ${offline}s but already rebooted $recent time(s) in 24h, not rebooting again until the window clears"
+      echo reboot-capped >"$step"
+    else
+      echo "$now" >>"$history"
+      log "ERROR: net-watchdog: offline ${offline}s (>= ${NET_WATCHDOG_REBOOT_AFTER}s), rebooting"
+      sync
+      # Not run_system_locked: on 2026-10-28 os-update itself hung behind the
+      # same fault, and waiting on its lock would have blocked recovery forever.
+      systemctl --no-block reboot
+      return 0
+    fi
+  fi
+
+  if [ "$offline" -ge "$NET_WATCHDOG_RESTART_AFTER" ] && [ "$(cat "$step" 2>/dev/null)" != "restart" ] && [ "$(cat "$step" 2>/dev/null)" != "reboot-capped" ]; then
+    log "WARNING: net-watchdog: offline ${offline}s, restarting NetworkManager and wpa_supplicant"
+    echo restart >"$step"
+    # Bounded: a wedged sprdwl_ng driver can leave these blocked in the kernel.
+    timeout 120 systemctl restart wpa_supplicant NetworkManager 2>&1 || log "ERROR: net-watchdog: network service restart failed"
+  elif [ "$offline" -ge "$NET_WATCHDOG_RECONNECT_AFTER" ] && [ ! -s "$step" ]; then
+    log "WARNING: net-watchdog: offline ${offline}s, asking NetworkManager to reconnect $NET_WATCHDOG_IFACE"
+    echo reconnect >"$step"
+    timeout 60 nmcli device connect "$NET_WATCHDOG_IFACE" 2>&1 || log "ERROR: net-watchdog: reconnect of $NET_WATCHDOG_IFACE failed"
+  fi
+  return 0
+}
+
+# Long-running (pi-config-ui-kernel-blackbox.service): copies kernel
+# warnings/errors (Oops, hung task, driver errors) to the SD card as they
+# happen, so the lead-up to a freeze survives the power-pull that ends it.
+cmd_kernel_blackbox() {
+  local file="${NET_WATCHDOG_STATE_DIR}/kernel.log" line
+  mkdir -p "$NET_WATCHDOG_STATE_DIR"
+  blackbox_append "$file" "$(date -Is) --- kernel-blackbox started, boot $(cat /proc/sys/kernel/random/boot_id 2>/dev/null)"
+  journalctl -k -f -n 0 -p warning -o short-iso --no-pager | while IFS= read -r line; do
+    blackbox_append "$file" "$line"
+  done
+}
+
 cmd_boot_check() {
   # Runs once per boot via pi-config-ui-boot-check.service. Covers "the
   # system boots fine but pi-config-ui/a package it needs is broken" — NOT
@@ -817,5 +934,7 @@ case "${1:-}" in
   boot-check) run_system_locked 0 boot-check cmd_boot_check ;;
   wifi-recovery-check) cmd_wifi_recovery_check ;;
   wifi-recovery-console) cmd_wifi_recovery_console ;;
-  *) echo "Usage: $0 {health|cert-renew|cleanup|os-update|ddns-update|wg-guard|reboot|boot-check|wifi-recovery-check|wifi-recovery-console}" >&2; exit 1 ;;
+  net-watchdog) cmd_net_watchdog ;;
+  kernel-blackbox) cmd_kernel_blackbox ;;
+  *) echo "Usage: $0 {health|cert-renew|cleanup|os-update|ddns-update|wg-guard|reboot|boot-check|wifi-recovery-check|wifi-recovery-console|net-watchdog|kernel-blackbox}" >&2; exit 1 ;;
 esac
