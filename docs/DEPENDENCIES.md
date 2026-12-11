@@ -73,6 +73,10 @@ can inventory the dependency manifests but cannot produce Atom
 reachability/usage slices without its analysis tooling. These inventories
 are not proof of exhaustive cryptographic call-site coverage.
 
+Use `--exclude '**/.venv/**' --exclude '**/venv/**'` for local generation,
+as in the workflow. Otherwise ignored local environments can contribute
+stale installed versions alongside the current requirement pins.
+
 Offline JAR inspection can infer incorrect Maven coordinates from dotted
 filenames or split hyphenated versions incorrectly. Preserve previously
 verified coordinates only when the embedded JAR basename and full namespace

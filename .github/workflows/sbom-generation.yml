@@ -47,8 +47,8 @@ jobs:
         shell: bash
         run: |
           VERSION=$(python -c 'from app import __version__; print(__version__)')
-          tools/inventory/node_modules/.bin/cdxgen -r -o docs/sbom.json --spec-version 1.5 --json-pretty --evidence --no-install-deps --project-name pi-config-ui --project-version "$VERSION"
-          tools/inventory/node_modules/.bin/cdxgen -r -t python --include-crypto -o docs/cbom.json --spec-version 1.5 --json-pretty --evidence --no-install-deps --project-name pi-config-ui --project-version "$VERSION"
+          tools/inventory/node_modules/.bin/cdxgen -r -o docs/sbom.json --spec-version 1.5 --json-pretty --evidence --no-install-deps --exclude '**/.venv/**' --exclude '**/venv/**' --project-name pi-config-ui --project-version "$VERSION"
+          tools/inventory/node_modules/.bin/cdxgen -r -t python --include-crypto -o docs/cbom.json --spec-version 1.5 --json-pretty --evidence --no-install-deps --exclude '**/.venv/**' --exclude '**/venv/**' --project-name pi-config-ui --project-version "$VERSION"
           python - <<'PY'
           import json
           from pathlib import Path

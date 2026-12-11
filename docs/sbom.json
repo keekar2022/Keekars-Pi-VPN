@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:43064518-d660-41f6-a233-71c9319bc4b0",
+  "serialNumber": "urn:uuid:aa75cc32-00f7-4705-98e0-f676916116dc",
   "version": 2,
   "metadata": {
-    "timestamp": "2026-12-11T03:16:36Z",
+    "timestamp": "2026-12-11T03:25:18Z",
     "tools": {
       "components": [
         {
@@ -50,7 +50,7 @@
       },
       {
         "name": "cdx:bom:componentSrcFiles",
-        "value": ".github/workflows/sbom-generation.yml\\n.venv/lib/python3.15/site-packages/annotated_doc-0.0.7.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/annotated_types-0.8.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/anyio-4.16.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/authlib-1.9.11.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/boolean_py-5.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cachecontrol-0.15.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/certifi-2026.11.20.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cffi-2.1.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/charset_normalizer-3.5.3.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/click-8.5.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cryptography-51.0.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cyclonedx_python_lib-11.14.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/defusedxml-0.7.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/fastapi-0.167.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/filelock-4.4.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/h11-0.16.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/httpcore-1.0.9.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/httpx-0.29.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/idna-3.21.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/iniconfig-2.3.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/itsdangerous-2.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/jinja2-3.1.6.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/joserfc-1.8.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/license_expression-30.4.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/markdown_it_py-4.3.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/markupsafe-3.0.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/mdurl-0.1.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/msgpack-1.2.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/opentelemetry_api-1.46.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/packageurl_python-0.17.6.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/packaging-26.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/paho_mqtt-2.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip-26.3.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip_api-0.0.35.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip_audit-2.10.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip_requirements_parser-32.0.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/platformdirs-4.14.10.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pluggy-1.7.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/psutil-7.2.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/py_serializable-2.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pycparser-3.12.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pydantic-2.14.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pydantic_core-2.50.5.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pydantic_settings-2.16.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pygments-2.21.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pyparsing-3.3.3.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pyroute2-0.9.7.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pytest-9.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/python_dotenv-1.2.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/python_multipart-0.0.34.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pyyaml-6.0.3.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/requests-2.34.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/rich-15.0.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/sortedcontainers-2.4.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/starlette-1.10.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/tomli-2.5.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/tomli_w-1.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/truststore-0.10.5.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/typing_extensions-4.16.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/typing_inspection-0.4.5.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/urllib3-2.8.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/uvicorn-0.56.0.dist-info/METADATA\\napp/static/vendor/package-lock.json\\njar-deps-0lqFe3/com.google.errorprone.error_prone_annotations-2.47.0.jar\\njar-deps-1GAE75/org.slf4j.slf4j-api-2.0.18.jar\\njar-deps-1WQpcU/org.checkerframework.checker-qual-3.55.1.jar\\njar-deps-3AeQa5/net.java.dev.jna.jna-5.18.1.jar\\njar-deps-3O5HAn/io.appthreat.cpg2_3-2.1.6.jar\\njar-deps-42Zjqu/org.antlr.antlr4-runtime-4.13.2.jar\\njar-deps-43mafI/net.java.dev.jna.jna-platform-5.18.1.jar\\njar-deps-5PV2hQ/com.github.scopt.scopt_3-4.1.0.jar\\njar-deps-7CfeRf/com.michaelpollmeier.versionsort-1.0.17.jar\\njar-deps-7e943a/org.eclipse.platform.org.eclipse.core.jobs-3.15.700.jar\\njar-deps-8Ipapt/io.appthreat.c2cpg_3-2.5.24.jar\\njar-deps-9YxCjp/io.appthreat.odb2-traversal_3-2.2.1.jar\\njar-deps-9ewxsR/org.ow2.asm.asm-tree-9.10.1.jar\\njar-deps-9mUKGt/org.eclipse.platform.org.eclipse.osgi-3.24.200.jar\\njar-deps-9pzcIj/io.appthreat.odb2-formats_3-2.2.1.jar\\njar-deps-ABwmoL/io.appthreat.ruby2atom_3-2.5.24.jar\\njar-deps-B8ugDJ/com.github.javaparser.javaparser-symbol-solver-core-3.28.2.jar\\njar-deps-BAC0W4/io.appthreat.javasrc2cpg_3-2.5.24.jar\\njar-deps-BRMget/com.github.pathikrit.better-files_3-3.9.2.jar\\njar-deps-Bzihu7/org.msgpack.msgpack-core-0.9.10.jar\\njar-deps-D2aNJU/org.slf4j.slf4j-nop-2.0.18.jar\\njar-deps-Dn7vVL/org.projectlombok.lombok-1.18.46.jar\\njar-deps-E0064x/io.appthreat.cpg2-domain-classes_3-2.1.6.jar\\njar-deps-EJJ4h6/org.soot-oss.heros-1.2.4.jar\\njar-deps-ETPp4m/org.ow2.asm.asm-util-9.10.1.jar\\njar-deps-FIYOcS/org.osgi.osgi.annotation-8.0.1.jar\\njar-deps-FdjAzQ/net.sf.trove4j.core-3.1.0.jar\\njar-deps-G03MTT/org.ow2.asm.asm-9.10.1.jar\\njar-deps-G7Ax3B/org.scala-lang.modules.scala-parallel-collections_3-1.2.0.jar\\njar-deps-GE9aic/org.javassist.javassist-3.31.0-GA.jar\\njar-deps-HnVj5h/com.github.javaparser.javaparser-core-3.28.2.jar\\njar-deps-IMkZTj/org.typelevel.jawn-parser_3-1.6.0.jar\\njar-deps-MS3shw/io.circe.circe-numbers_3-0.14.15.jar\\njar-deps-NkeT1B/io.appthreat.pysrc2cpg_3-2.5.24.jar\\njar-deps-OHemeN/com.lihaoyi.ujson_3-4.4.3.jar\\njar-deps-OLx191/org.ow2.asm.asm-commons-9.9.1.jar\\njar-deps-PZmqNA/com.google.code.findbugs.jsr305-3.0.2.jar\\njar-deps-SJkGz4/commons-io.commons-io-2.22.0.jar\\njar-deps-SWwYbC/io.circe.circe-parser_3-0.14.15.jar\\njar-deps-SsiXtK/io.appthreat.semanticcpg_3-2.5.24.jar\\njar-deps-U7afqr/io.appthreat.x2cpg_3-2.5.24.jar\\njar-deps-Vfrpo8/org.ow2.asm.asm-analysis-9.10.1.jar\\njar-deps-WZok1A/org.scala-lang.modules.scala-parser-combinators_3-2.4.0.jar\\njar-deps-WfPMo8/org.scala-sbt.compiler-interface-1.9.6.jar\\njar-deps-XEtwSW/org.jline.jline-terminal-3.19.0.jar\\njar-deps-XFbTH0/org.scala-lang.scala3-interfaces-3.4.1.jar\\njar-deps-YCS4ks/com.lihaoyi.upack_3-4.4.3.jar\\njar-deps-aGpYaO/com.h2database.h2-mvstore-2.4.240.jar\\njar-deps-aavTks/org.eclipse.platform.org.eclipse.equinox.common-3.20.400.jar\\njar-deps-amMTLU/com.google.guava.guava-33.6.0-jre.jar\\njar-deps-av5sFw/com.google.j2objc.j2objc-annotations-3.1.jar\\njar-deps-b7eSN1/org.jspecify.jspecify-1.0.0.jar\\njar-deps-bEIYU2/org.soot-oss.soot-4.7.1.jar\\njar-deps-c4ozot/org.soot-oss.axml-2.1.4.jar\\njar-deps-cXQ80L/net.lingala.zip4j.zip4j-2.11.6.jar\\njar-deps-cyqAX8/org.jline.jline-reader-3.19.0.jar\\njar-deps-d5Jcxh/com.google.guava.failureaccess-1.0.3.jar\\njar-deps-e5spwU/io.appthreat.cpg2-protos_3-2.1.6.jar\\njar-deps-e6U4Gw/jakarta.annotation.jakarta.annotation-api-3.0.0.jar\\njar-deps-eXpYuY/com.lihaoyi.upickle-core_3-4.4.3.jar\\njar-deps-fz7ooG/org.scala-lang.modules.scala-collection-compat_3-2.8.1.jar\\njar-deps-g5NUmZ/com.google.guava.listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar\\njar-deps-gIU4z6/io.circe.circe-jawn_3-0.14.15.jar\\njar-deps-gkLHgM/com.lihaoyi.geny_3-1.1.1.jar\\njar-deps-gmB47Q/io.appthreat.jimple2cpg_3-2.5.24.jar\\njar-deps-grCWm0/org.scala-sbt.util-interface-1.9.8.jar\\njar-deps-hSFSZL/org.jline.jline-terminal-jna-3.19.0.jar\\njar-deps-hUNg7l/io.appthreat.php2atom_3-2.5.24.jar\\njar-deps-i4mzRr/com.typesafe.config-1.4.9.jar\\njar-deps-iMHSJu/org.scala-lang.modules.scala-asm-9.9.0-scala-1.jar\\njar-deps-iddDai/io.appthreat.dataflowengineoss_3-2.5.24.jar\\njar-deps-jbVQmz/org.osgi.org.osgi.service.prefs-1.1.2.jar\\njar-deps-kbxHlM/io.appthreat.odb2-core_3-2.2.1.jar\\njar-deps-keCwWJ/io.circe.circe-generic_3-0.14.15.jar\\njar-deps-kpuuUO/org.eclipse.platform.org.eclipse.core.runtime-3.34.200.jar\\njar-deps-m4i7k3/com.lihaoyi.upickle-implicits_3-4.4.3.jar\\njar-deps-nqI3PS/org.scala-lang.scala-library-3.8.4.jar\\njar-deps-oeSbqT/io.appthreat.atom-2.5.6.jar\\njar-deps-pULSHK/org.scala-lang.tasty-core_3-3.4.1.jar\\njar-deps-plOj1u/com.android.tools.smali.smali-dexlib2-3.0.9.jar\\njar-deps-r7kLiS/org.eclipse.cdt.core_9.3.100.202512101642.jar\\njar-deps-sXH55c/org.typelevel.cats-kernel_3-2.13.0.jar\\njar-deps-tRHy0Z/com.thoughtworks.paranamer.paranamer-2.8.jar\\njar-deps-uU48bg/io.circe.circe-core_3-0.14.15.jar\\njar-deps-xSIWtG/com.google.protobuf.protobuf-java-3.25.8.jar\\njar-deps-xVVaIv/org.typelevel.cats-core_3-2.13.0.jar\\njar-deps-y9Y9S7/com.lihaoyi.upickle_3-4.4.3.jar\\njar-deps-z46Mwk/org.scala-lang.scala3-library_3-3.8.4.jar\\njar-deps-zUE04H/io.appthreat.jssrc2cpg_3-2.5.24.jar\\nrequirements-dev.txt\\nrequirements.txt\\ntools/inventory/package-lock.json"
+        "value": ".github/workflows/sbom-generation.yml\\napp/static/vendor/package-lock.json\\njar-deps-0FvYb2/com.google.protobuf.protobuf-java-3.25.8.jar\\njar-deps-0TIFyZ/org.javassist.javassist-3.31.0-GA.jar\\njar-deps-1CWZ2s/io.appthreat.cpg2_3-2.1.6.jar\\njar-deps-35wMwm/org.scala-lang.scala3-interfaces-3.4.1.jar\\njar-deps-3Ie1f1/org.slf4j.slf4j-nop-2.0.18.jar\\njar-deps-3LuSaU/net.java.dev.jna.jna-platform-5.18.1.jar\\njar-deps-3MQ4FD/io.appthreat.cpg2-domain-classes_3-2.1.6.jar\\njar-deps-3aZSMO/org.checkerframework.checker-qual-3.55.1.jar\\njar-deps-3hsJYJ/org.eclipse.platform.org.eclipse.equinox.common-3.20.400.jar\\njar-deps-3k9LhS/com.google.guava.listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar\\njar-deps-414oiF/io.circe.circe-parser_3-0.14.15.jar\\njar-deps-47XkTT/com.typesafe.config-1.4.9.jar\\njar-deps-4Jm0Nz/org.eclipse.cdt.core_9.3.100.202512101642.jar\\njar-deps-4ZADaH/net.sf.trove4j.core-3.1.0.jar\\njar-deps-4dIg1f/net.java.dev.jna.jna-5.18.1.jar\\njar-deps-5wZfuT/org.antlr.antlr4-runtime-4.13.2.jar\\njar-deps-6DxiZe/commons-io.commons-io-2.22.0.jar\\njar-deps-6qHTyO/com.h2database.h2-mvstore-2.4.240.jar\\njar-deps-7Jk0EN/io.appthreat.jssrc2cpg_3-2.5.24.jar\\njar-deps-7aTW1O/org.projectlombok.lombok-1.18.46.jar\\njar-deps-8No4Jg/com.lihaoyi.upickle_3-4.4.3.jar\\njar-deps-9Wfdge/net.lingala.zip4j.zip4j-2.11.6.jar\\njar-deps-9rG0J1/org.jline.jline-reader-3.19.0.jar\\njar-deps-AqaIHZ/org.ow2.asm.asm-util-9.10.1.jar\\njar-deps-C1MvN8/org.eclipse.platform.org.eclipse.core.runtime-3.34.200.jar\\njar-deps-C3UdNG/com.github.scopt.scopt_3-4.1.0.jar\\njar-deps-CZ9bJ5/org.jline.jline-terminal-3.19.0.jar\\njar-deps-FaNpDs/io.appthreat.ruby2atom_3-2.5.24.jar\\njar-deps-G4CB6D/io.appthreat.odb2-formats_3-2.2.1.jar\\njar-deps-GeVy3u/com.lihaoyi.ujson_3-4.4.3.jar\\njar-deps-HaGWLF/com.lihaoyi.upack_3-4.4.3.jar\\njar-deps-He51rF/org.typelevel.cats-core_3-2.13.0.jar\\njar-deps-IR2Gcx/io.appthreat.c2cpg_3-2.5.24.jar\\njar-deps-J5rBNA/org.ow2.asm.asm-commons-9.9.1.jar\\njar-deps-JLSaUH/com.lihaoyi.geny_3-1.1.1.jar\\njar-deps-JfosCR/org.osgi.osgi.annotation-8.0.1.jar\\njar-deps-Ld4f5Z/io.appthreat.dataflowengineoss_3-2.5.24.jar\\njar-deps-M1tpQO/com.android.tools.smali.smali-dexlib2-3.0.9.jar\\njar-deps-MCDau1/org.ow2.asm.asm-9.10.1.jar\\njar-deps-MbrlFg/org.typelevel.cats-kernel_3-2.13.0.jar\\njar-deps-OeXkKg/org.scala-lang.modules.scala-collection-compat_3-2.8.1.jar\\njar-deps-OqIS0N/org.soot-oss.axml-2.1.4.jar\\njar-deps-QMQu4m/org.scala-lang.modules.scala-parser-combinators_3-2.4.0.jar\\njar-deps-QmeaYA/com.google.guava.failureaccess-1.0.3.jar\\njar-deps-RqHgKD/io.circe.circe-core_3-0.14.15.jar\\njar-deps-THdt1M/io.appthreat.odb2-core_3-2.2.1.jar\\njar-deps-V1GI18/io.appthreat.javasrc2cpg_3-2.5.24.jar\\njar-deps-VEP38Y/com.github.pathikrit.better-files_3-3.9.2.jar\\njar-deps-WgzK9q/io.appthreat.cpg2-protos_3-2.1.6.jar\\njar-deps-YLL63K/com.google.j2objc.j2objc-annotations-3.1.jar\\njar-deps-YNOmxe/com.google.code.findbugs.jsr305-3.0.2.jar\\njar-deps-ZB1p3V/io.circe.circe-jawn_3-0.14.15.jar\\njar-deps-aJjjDz/com.thoughtworks.paranamer.paranamer-2.8.jar\\njar-deps-bOHFZj/org.eclipse.platform.org.eclipse.osgi-3.24.200.jar\\njar-deps-bnmjae/com.lihaoyi.upickle-implicits_3-4.4.3.jar\\njar-deps-cGJxC9/org.scala-sbt.compiler-interface-1.9.6.jar\\njar-deps-cq8kwb/org.scala-lang.scala-library-3.8.4.jar\\njar-deps-crhVMq/io.appthreat.odb2-traversal_3-2.2.1.jar\\njar-deps-e3xXZg/jakarta.annotation.jakarta.annotation-api-3.0.0.jar\\njar-deps-f388N3/org.jline.jline-terminal-jna-3.19.0.jar\\njar-deps-fRScFE/io.appthreat.php2atom_3-2.5.24.jar\\njar-deps-glad6v/org.soot-oss.soot-4.7.1.jar\\njar-deps-iYuORg/io.circe.circe-numbers_3-0.14.15.jar\\njar-deps-jHRQgu/org.scala-lang.modules.scala-parallel-collections_3-1.2.0.jar\\njar-deps-kgHnPH/org.osgi.org.osgi.service.prefs-1.1.2.jar\\njar-deps-mYDxD0/org.soot-oss.heros-1.2.4.jar\\njar-deps-nAcZaA/io.appthreat.pysrc2cpg_3-2.5.24.jar\\njar-deps-nNLNMK/io.circe.circe-generic_3-0.14.15.jar\\njar-deps-nPf1S7/org.slf4j.slf4j-api-2.0.18.jar\\njar-deps-nshIp9/org.jspecify.jspecify-1.0.0.jar\\njar-deps-oQD4mn/org.scala-lang.tasty-core_3-3.4.1.jar\\njar-deps-olT3vs/com.github.javaparser.javaparser-core-3.28.2.jar\\njar-deps-q2VPj5/org.ow2.asm.asm-tree-9.10.1.jar\\njar-deps-r3fkTY/org.scala-lang.modules.scala-asm-9.9.0-scala-1.jar\\njar-deps-rhkVMn/org.typelevel.jawn-parser_3-1.6.0.jar\\njar-deps-slhB39/io.appthreat.semanticcpg_3-2.5.24.jar\\njar-deps-tJqDAs/io.appthreat.atom-2.5.6.jar\\njar-deps-u1WmwZ/org.scala-lang.scala3-library_3-3.8.4.jar\\njar-deps-u88RqO/org.ow2.asm.asm-analysis-9.10.1.jar\\njar-deps-v4N4q5/com.google.guava.guava-33.6.0-jre.jar\\njar-deps-vINJ10/com.github.javaparser.javaparser-symbol-solver-core-3.28.2.jar\\njar-deps-vZTEfd/org.eclipse.platform.org.eclipse.core.jobs-3.15.700.jar\\njar-deps-vhDGgl/io.appthreat.jimple2cpg_3-2.5.24.jar\\njar-deps-vwIbuj/com.michaelpollmeier.versionsort-1.0.17.jar\\njar-deps-wAnKPK/org.msgpack.msgpack-core-0.9.10.jar\\njar-deps-wJKTto/com.google.errorprone.error_prone_annotations-2.47.0.jar\\njar-deps-x5qcd4/com.lihaoyi.upickle-core_3-4.4.3.jar\\njar-deps-y2yH0a/org.scala-sbt.util-interface-1.9.8.jar\\njar-deps-yQKOqy/io.appthreat.x2cpg_3-2.5.24.jar\\nrequirements-dev.txt\\nrequirements.txt\\ntools/inventory/package-lock.json"
       }
     ]
   },
@@ -18725,116 +18725,12 @@
     },
     {
       "group": "",
-      "name": "uvicorn",
-      "version": "0.56.0",
-      "description": "The lightning-fast ASGI server.",
-      "licenses": [
-        {
-          "expression": "BSD-3-Clause"
-        }
-      ],
-      "purl": "pkg:pypi/uvicorn@0.56.0",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://github.com/Kludex/uvicorn/releases",
-          "comment": "Changelog"
-        },
-        {
-          "type": "other",
-          "url": "https://github.com/sponsors/Kludex",
-          "comment": "Funding"
-        },
-        {
-          "type": "website",
-          "url": "https://uvicorn.dev/",
-          "comment": "Homepage"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/Kludex/uvicorn",
-          "comment": "Source"
-        }
-      ],
+      "name": "boolean-py",
+      "version": "5.0",
+      "purl": "pkg:pypi/boolean-py@5.0",
       "type": "library",
-      "bom-ref": "pkg:pypi/uvicorn@0.56.0",
+      "bom-ref": "pkg:pypi/boolean-py@5.0",
       "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/uvicorn-0.56.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.11"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "urllib3",
-      "version": "2.8.0",
-      "description": "HTTP library with thread-safe connection pooling, file post, and more.",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/urllib3@2.8.0",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://github.com/urllib3/urllib3/blob/main/CHANGES.rst",
-          "comment": "Changelog"
-        },
-        {
-          "type": "documentation",
-          "url": "https://urllib3.readthedocs.io",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/urllib3/urllib3",
-          "comment": "Code"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/urllib3/urllib3/issues",
-          "comment": "Issue tracker"
-        },
-        {
-          "type": "website",
-          "url": "https://urllib3.readthedocs.io/en/latest/security.html",
-          "comment": "Security policy"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/urllib3@2.8.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/urllib3-2.8.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
         {
           "name": "SrcFile",
           "value": "requirements-dev.txt"
@@ -18856,238 +18752,19 @@
     },
     {
       "group": "",
-      "name": "typing-inspection",
-      "version": "0.4.5",
-      "description": "Runtime typing introspection tools",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/typing-inspection@0.4.5",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/pydantic/typing-inspection",
-          "comment": "Homepage"
-        },
-        {
-          "type": "documentation",
-          "url": "https://pydantic.github.io/typing-inspection/dev/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pydantic/typing-inspection",
-          "comment": "Source"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://github.com/pydantic/typing-inspection/blob/main/HISTORY.md",
-          "comment": "Changelog"
-        }
-      ],
+      "name": "cachecontrol",
+      "version": "0.15.0",
+      "purl": "pkg:pypi/cachecontrol@0.15.0",
       "type": "library",
-      "bom-ref": "pkg:pypi/typing-inspection@0.4.5",
+      "bom-ref": "pkg:pypi/cachecontrol@0.15.0",
       "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/typing_inspection-0.4.5.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "typing_extensions",
-      "version": "4.16.0",
-      "description": "Backported and Experimental Type Hints for Python 3.9+",
-      "licenses": [
-        {
-          "expression": "PSF-2.0"
-        }
-      ],
-      "purl": "pkg:pypi/typing-extensions@4.16.0",
-      "externalReferences": [
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/python/typing_extensions/issues",
-          "comment": "Bug Tracker"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://github.com/python/typing_extensions/blob/main/CHANGELOG.md",
-          "comment": "Changes"
-        },
-        {
-          "type": "documentation",
-          "url": "https://typing-extensions.readthedocs.io/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/python/typing_extensions",
-          "comment": "Home"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/python/typing/discussions",
-          "comment": "Q & A"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/python/typing_extensions",
-          "comment": "Repository"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/typing_extensions-4.16.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.9"
-        },
         {
           "name": "SrcFile",
           "value": "requirements-dev.txt"
         },
         {
-          "name": "cdx:pip:markers",
-          "value": "python_full_version < '3.13'"
-        },
-        {
-          "name": "cdx:pip:structuredMarkers",
-          "value": "[{\"variable\":\"python_full_version\",\"operator\":\"<\",\"value\":\"3.13\"}]"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "truststore",
-      "version": "0.10.5",
-      "description": "Verify certificates using native system trust stores",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/truststore@0.10.5",
-      "externalReferences": [
-        {
-          "type": "documentation",
-          "url": "https://truststore.readthedocs.io",
-          "comment": "Documentation"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/sethmlarson/truststore",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/truststore@0.10.5",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/truststore-0.10.5.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">= 3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "tomli_w",
-      "version": "1.2.0",
-      "description": "A lil' TOML writer",
-      "licenses": [],
-      "purl": "pkg:pypi/tomli-w@1.2.0",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://github.com/hukkin/tomli-w/blob/master/CHANGELOG.md",
-          "comment": "Changelog"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/hukkin/tomli-w",
-          "comment": "Homepage"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/tomli-w@1.2.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/tomli_w-1.2.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.9"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
+          "name": "cdx:pypi:extras",
+          "value": "filecache"
         }
       ],
       "evidence": {
@@ -19106,3237 +18783,15 @@
     },
     {
       "group": "",
-      "name": "tomli",
-      "version": "2.5.0",
-      "description": "A lil' TOML parser",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/tomli@2.5.0",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/hukkin/tomli",
-          "comment": "Homepage"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://github.com/hukkin/tomli/blob/master/CHANGELOG.md",
-          "comment": "Changelog"
-        }
-      ],
+      "name": "certifi",
+      "version": "2026.11.20",
+      "purl": "pkg:pypi/certifi@2026.11.20",
       "type": "library",
-      "bom-ref": "pkg:pypi/tomli@2.5.0",
+      "bom-ref": "pkg:pypi/certifi@2026.11.20",
       "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/tomli-2.5.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.8"
-        },
         {
           "name": "SrcFile",
           "value": "requirements-dev.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "starlette",
-      "version": "1.10.0",
-      "description": "The little ASGI library that shines.",
-      "licenses": [
-        {
-          "expression": "BSD-3-Clause"
-        }
-      ],
-      "purl": "pkg:pypi/starlette@1.10.0",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/Kludex/starlette",
-          "comment": "Homepage"
-        },
-        {
-          "type": "documentation",
-          "url": "https://starlette.dev/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://starlette.dev/release-notes/",
-          "comment": "Changelog"
-        },
-        {
-          "type": "other",
-          "url": "https://github.com/sponsors/Kludex",
-          "comment": "Funding"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/Kludex/starlette",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/starlette@1.10.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/starlette-1.10.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.11"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Grant Jenks",
-      "publisher": "Grant Jenks",
-      "group": "",
-      "name": "sortedcontainers",
-      "version": "2.4.0",
-      "description": "Sorted Containers -- Sorted List, Sorted Dict, Sorted Set",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0",
-            "url": "https://opensource.org/licenses/Apache-2.0",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/sortedcontainers@2.4.0",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "http://www.grantjenks.com/docs/sortedcontainers/"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/sortedcontainers@2.4.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/sortedcontainers-2.4.0.dist-info/METADATA"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Will McGugan",
-      "publisher": "Will McGugan",
-      "group": "",
-      "name": "rich",
-      "version": "15.0.0",
-      "description": "Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/licenses/MIT",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/rich@15.0.0",
-      "externalReferences": [
-        {
-          "type": "documentation",
-          "url": "https://rich.readthedocs.io/en/latest/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/Textualize/rich",
-          "comment": "Homepage"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/rich@15.0.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/rich-15.0.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.9.0"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "requests",
-      "version": "2.34.2",
-      "description": "Python HTTP for Humans.",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0",
-            "url": "https://opensource.org/licenses/Apache-2.0",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/requests@2.34.2",
-      "externalReferences": [
-        {
-          "type": "documentation",
-          "url": "https://requests.readthedocs.io",
-          "comment": "Documentation"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/psf/requests",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/requests@2.34.2",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/requests-2.34.2.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Kirill Simonov",
-      "publisher": "Kirill Simonov",
-      "group": "",
-      "name": "PyYAML",
-      "version": "6.0.3",
-      "description": "YAML parser and emitter for Python",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/licenses/MIT",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/pyyaml@6.0.3",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://pyyaml.org/"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/yaml/pyyaml/issues",
-          "comment": "Bug Tracker"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/yaml/pyyaml/actions",
-          "comment": "CI"
-        },
-        {
-          "type": "documentation",
-          "url": "https://pyyaml.org/wiki/PyYAMLDocumentation",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "http://lists.sourceforge.net/lists/listinfo/yaml-core",
-          "comment": "Mailing lists"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/yaml/pyyaml",
-          "comment": "Source Code"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/pyyaml@6.0.3",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pyyaml-6.0.3.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.8"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "python-multipart",
-      "version": "0.0.34",
-      "description": "A streaming multipart parser for Python",
-      "licenses": [
-        {
-          "expression": "Apache-2.0"
-        }
-      ],
-      "purl": "pkg:pypi/python-multipart@0.0.34",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/Kludex/python-multipart",
-          "comment": "Homepage"
-        },
-        {
-          "type": "documentation",
-          "url": "https://kludex.github.io/python-multipart/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://github.com/Kludex/python-multipart/blob/master/CHANGELOG.md",
-          "comment": "Changelog"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/Kludex/python-multipart",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/python-multipart@0.0.34",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/python_multipart-0.0.34.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.11"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "python-dotenv",
-      "version": "1.2.4",
-      "description": "Read key-value pairs from a .env file and set them as environment variables",
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause",
-            "url": "https://opensource.org/licenses/BSD-3-Clause",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/python-dotenv@1.2.4",
-      "externalReferences": [
-        {
-          "type": "vcs",
-          "url": "https://github.com/theskumar/python-dotenv",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/python-dotenv@1.2.4",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/python_dotenv-1.2.4.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Brianna Laugher, Bruno Oliveira, Floris Bruynooghe, Freya Bruhin, Holger Krekel, Others (See AUTHORS), Ronny Pfannschmidt",
-      "publisher": "Brianna Laugher, Bruno Oliveira, Floris Bruynooghe, Freya Bruhin, Holger Krekel, Others (See AUTHORS), Ronny Pfannschmidt",
-      "group": "",
-      "name": "pytest",
-      "version": "9.2.0",
-      "description": "pytest: simple powerful testing with Python",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/pytest@9.2.0",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://docs.pytest.org/en/stable/changelog.html",
-          "comment": "Changelog"
-        },
-        {
-          "type": "website",
-          "url": "https://docs.pytest.org/en/stable/contact.html",
-          "comment": "Contact"
-        },
-        {
-          "type": "other",
-          "url": "https://docs.pytest.org/en/stable/sponsor.html",
-          "comment": "Funding"
-        },
-        {
-          "type": "website",
-          "url": "https://docs.pytest.org/en/latest/",
-          "comment": "Homepage"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pytest-dev/pytest",
-          "comment": "Source"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/pytest-dev/pytest/issues",
-          "comment": "Tracker"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/pytest@9.2.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pytest-9.2.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "pyroute2",
-      "version": "0.9.7",
-      "description": "Python Netlink library",
-      "licenses": [
-        {
-          "expression": "GPL-2.0-or-later OR Apache-2.0"
-        }
-      ],
-      "purl": "pkg:pypi/pyroute2@0.9.7",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/svinota/pyroute2",
-          "comment": "Homepage"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/pyroute2@0.9.7",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pyroute2-0.9.7.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.9"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "pyparsing",
-      "version": "3.3.3",
-      "description": "pyparsing - Classes and methods to define and execute parsing grammars",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/pyparsing@3.3.3",
-      "externalReferences": [
-        {
-          "type": "documentation",
-          "url": "https://pyparsing-docs.readthedocs.io/en/latest/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/pyparsing/pyparsing/",
-          "comment": "Homepage"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pyparsing/pyparsing.git",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/pyparsing@3.3.3",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pyparsing-3.3.3.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.9"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Matth\u00e4us G. Chajdas",
-      "publisher": "Matth\u00e4us G. Chajdas",
-      "group": "",
-      "name": "Pygments",
-      "version": "2.21.0",
-      "description": "Pygments is a syntax highlighting package written in Python.",
-      "licenses": [
-        {
-          "expression": "BSD-2-Clause"
-        }
-      ],
-      "purl": "pkg:pypi/pygments@2.21.0",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://pygments.org",
-          "comment": "Homepage"
-        },
-        {
-          "type": "documentation",
-          "url": "https://pygments.org/docs",
-          "comment": "Documentation"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pygments/pygments",
-          "comment": "Source"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/pygments/pygments/issues",
-          "comment": "Bug Tracker"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://github.com/pygments/pygments/blob/master/CHANGES",
-          "comment": "Changelog"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/pygments@2.21.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pygments-2.21.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.9"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "pydantic-settings",
-      "version": "2.16.4",
-      "description": "Settings management using Pydantic",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/pydantic-settings@2.16.4",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/pydantic/pydantic-settings",
-          "comment": "Homepage"
-        },
-        {
-          "type": "other",
-          "url": "https://github.com/sponsors/samuelcolvin",
-          "comment": "Funding"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pydantic/pydantic-settings",
-          "comment": "Source"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://github.com/pydantic/pydantic-settings/releases",
-          "comment": "Changelog"
-        },
-        {
-          "type": "documentation",
-          "url": "https://docs.pydantic.dev/dev-v2/concepts/pydantic_settings/",
-          "comment": "Documentation"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/pydantic-settings@2.16.4",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pydantic_settings-2.16.4.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.11"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "pydantic_core",
-      "version": "2.50.5",
-      "description": "Core functionality for Pydantic validation and serialization",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/pydantic-core@2.50.5",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/pydantic/pydantic"
-        },
-        {
-          "type": "other",
-          "url": "https://github.com/sponsors/samuelcolvin",
-          "comment": "Funding"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/pydantic",
-          "comment": "Homepage"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pydantic/pydantic/tree/main/pydantic-core",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/pydantic-core@2.50.5",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pydantic_core-2.50.5.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "pydantic",
-      "version": "2.14.4",
-      "description": "Data validation using Python type hints",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/pydantic@2.14.4",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/pydantic/pydantic",
-          "comment": "Homepage"
-        },
-        {
-          "type": "documentation",
-          "url": "https://pydantic.dev/docs/validation/latest/get-started/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "other",
-          "url": "https://github.com/sponsors/samuelcolvin",
-          "comment": "Funding"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pydantic/pydantic",
-          "comment": "Source"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://pydantic.dev/docs/validation/latest/get-started/changelog/",
-          "comment": "Changelog"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/pydantic@2.14.4",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pydantic-2.14.4.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "pycparser",
-      "version": "3.12",
-      "description": "C parser in Python",
-      "licenses": [
-        {
-          "expression": "BSD-3-Clause"
-        }
-      ],
-      "purl": "pkg:pypi/pycparser@3.12",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/eliben/pycparser",
-          "comment": "Homepage"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/pycparser@3.12",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pycparser-3.12.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.11"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "cdx:pip:markers",
-          "value": "implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'"
-        },
-        {
-          "name": "cdx:pip:structuredMarkers",
-          "value": "[{\"variable\":\"implementation_name\",\"operator\":\"!=\",\"value\":\"PyPy\"},{\"operator\":\"and\"},{\"variable\":\"platform_python_implementation\",\"operator\":\"!=\",\"value\":\"PyPy\"}]"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Jan Kowalleck",
-      "publisher": "Jan Kowalleck",
-      "group": "",
-      "name": "py-serializable",
-      "version": "2.2.0",
-      "description": "Library for serializing and deserializing Python Objects to and from JSON and XML.",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0",
-            "url": "https://opensource.org/licenses/Apache-2.0",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/py-serializable@2.2.0",
-      "externalReferences": [
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/madpah/serializable/issues",
-          "comment": "Bug Tracker"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://github.com/madpah/serializable/releases",
-          "comment": "Changelog"
-        },
-        {
-          "type": "documentation",
-          "url": "https://py-serializable.readthedocs.io/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/madpah/serializable#readme",
-          "comment": "Homepage"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/madpah/serializable",
-          "comment": "Repository"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/py-serializable@2.2.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/py_serializable-2.2.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.8,<4.0"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Giampaolo Rodola",
-      "publisher": "Giampaolo Rodola",
-      "group": "",
-      "name": "psutil",
-      "version": "7.2.2",
-      "description": "Cross-platform lib for process and system monitoring.",
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause",
-            "url": "https://opensource.org/licenses/BSD-3-Clause",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/psutil@7.2.2",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/giampaolo/psutil"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/psutil@7.2.2",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/psutil-7.2.2.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.6"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Holger Krekel",
-      "publisher": "Holger Krekel",
-      "group": "",
-      "name": "pluggy",
-      "version": "1.7.0",
-      "description": "plugin and hook calling mechanisms for python",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/licenses/MIT",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/pluggy@1.7.0",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/pytest-dev/pluggy",
-          "comment": "Homepage"
-        },
-        {
-          "type": "documentation",
-          "url": "https://pluggy.readthedocs.io/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://pluggy.readthedocs.io/en/latest/changelog.html",
-          "comment": "Changelog"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pytest-dev/pluggy",
-          "comment": "Repository"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/pytest-dev/pluggy/issues",
-          "comment": "Issues"
-        },
-        {
-          "type": "other",
-          "url": "https://tidelift.com/subscription/pkg/pypi-pluggy",
-          "comment": "Funding"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/pluggy@1.7.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pluggy-1.7.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "platformdirs",
-      "version": "4.14.10",
-      "description": "A small Python package for determining appropriate platform-specific dirs, e.g. a `user data dir`.",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/platformdirs@4.14.10",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://platformdirs.readthedocs.io/en/latest/changelog.html",
-          "comment": "Changelog"
-        },
-        {
-          "type": "documentation",
-          "url": "https://platformdirs.readthedocs.io",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/tox-dev/platformdirs",
-          "comment": "Homepage"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/tox-dev/platformdirs",
-          "comment": "Source"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/tox-dev/platformdirs/issues",
-          "comment": "Tracker"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/platformdirs@4.14.10",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/platformdirs-4.14.10.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.11"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "The pip authors, nexB. Inc. and others",
-      "publisher": "The pip authors, nexB. Inc. and others",
-      "group": "",
-      "name": "pip-requirements-parser",
-      "version": "32.0.1",
-      "description": "pip requirements parser - a mostly correct pip requirements parsing library because it uses pip's own code.",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/licenses/MIT",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/pip-requirements-parser@32.0.1",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/nexB/pip-requirements-parser"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/pip-requirements-parser@32.0.1",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pip_requirements_parser-32.0.1.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.6.0"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Alex Cameron",
-      "publisher": "Alex Cameron",
-      "group": "",
-      "name": "pip_audit",
-      "version": "2.10.1",
-      "description": "A tool for scanning Python environments for known vulnerabilities",
-      "licenses": [],
-      "purl": "pkg:pypi/pip-audit@2.10.1",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://pypi.org/project/pip-audit/",
-          "comment": "Homepage"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/pypa/pip-audit/issues",
-          "comment": "Issues"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pypa/pip-audit",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/pip-audit@2.10.1",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pip_audit-2.10.1.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "pip_api",
-      "version": "0.0.35",
-      "description": "An unofficial, importable pip API",
-      "licenses": [
-        {
-          "license": {
-            "name": "Apache License",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Unstated License"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "false"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "false"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "false"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/pip-api@0.0.35",
-      "type": "library",
-      "bom-ref": "pkg:pypi/pip-api@0.0.35",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pip_api-0.0.35.dist-info/METADATA"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Unstated License"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "pip",
-      "version": "26.3.1",
-      "description": "The PyPA recommended tool for installing Python packages.",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/pip@26.3.1",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://pip.pypa.io/en/stable/news/",
-          "comment": "Changelog"
-        },
-        {
-          "type": "documentation",
-          "url": "https://pip.pypa.io",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://pip.pypa.io/",
-          "comment": "Homepage"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pypa/pip",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/pip@26.3.1",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/pip-26.3.1.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./.venv/lib/python3.15/site-packages/pip-26.3.1.dist-info/METADATA"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "paho-mqtt",
-      "version": "2.2.0",
-      "description": "MQTT version 5.0/3.1.1 client class",
-      "licenses": [
-        {
-          "expression": "EPL-2.0 OR BSD-3-Clause"
-        }
-      ],
-      "purl": "pkg:pypi/paho-mqtt@2.2.0",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://eclipse.org/paho",
-          "comment": "Homepage"
-        },
-        {
-          "type": "documentation",
-          "url": "https://eclipse.dev/paho/files/paho.mqtt.python/html/index.html",
-          "comment": "Documentation"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/eclipse-paho/paho.mqtt.python",
-          "comment": "Source"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/eclipse-paho/paho.mqtt.python/issues",
-          "comment": "Issues"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/paho-mqtt@2.2.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/paho_mqtt-2.2.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.9"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "packaging",
-      "version": "26.4",
-      "description": "Core utilities for Python packages",
-      "licenses": [
-        {
-          "expression": "Apache-2.0 OR BSD-2-Clause"
-        }
-      ],
-      "purl": "pkg:pypi/packaging@26.4",
-      "externalReferences": [
-        {
-          "type": "documentation",
-          "url": "https://packaging.pypa.io/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pypa/packaging",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/packaging@26.4",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/packaging-26.4.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "the purl authors",
-      "publisher": "the purl authors",
-      "group": "",
-      "name": "packageurl-python",
-      "version": "0.17.6",
-      "description": "A purl aka. Package URL parser and builder",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/licenses/MIT",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/packageurl-python@0.17.6",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/package-url/packageurl-python"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/packageurl-python@0.17.6",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/packageurl_python-0.17.6.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.8"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "opentelemetry-api",
-      "version": "1.46.1",
-      "description": "OpenTelemetry Python API",
-      "licenses": [
-        {
-          "expression": "Apache-2.0"
-        }
-      ],
-      "purl": "pkg:pypi/opentelemetry-api@1.46.1",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-api",
-          "comment": "Homepage"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/open-telemetry/opentelemetry-python",
-          "comment": "Repository"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/opentelemetry-api@1.46.1",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/opentelemetry_api-1.46.1.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "msgpack",
-      "version": "1.2.4",
-      "description": "MessagePack serializer",
-      "licenses": [
-        {
-          "expression": "Apache-2.0"
-        }
-      ],
-      "purl": "pkg:pypi/msgpack@1.2.4",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://msgpack.org/",
-          "comment": "Homepage"
-        },
-        {
-          "type": "documentation",
-          "url": "https://msgpack-python.readthedocs.io/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/msgpack/msgpack-python/",
-          "comment": "Repository"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/msgpack/msgpack-python/issues",
-          "comment": "Tracker"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://github.com/msgpack/msgpack-python/blob/main/CHANGELOG.md",
-          "comment": "Changelog"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/msgpack@1.2.4",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/msgpack-1.2.4.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "mdurl",
-      "version": "0.1.2",
-      "description": "Markdown URL utilities",
-      "licenses": [],
-      "purl": "pkg:pypi/mdurl@0.1.2",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/executablebooks/mdurl",
-          "comment": "Homepage"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/mdurl@0.1.2",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/mdurl-0.1.2.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.7"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "MarkupSafe",
-      "version": "3.0.4",
-      "description": "Safely add untrusted strings to HTML/XML markup.",
-      "licenses": [
-        {
-          "expression": "BSD-3-Clause"
-        }
-      ],
-      "purl": "pkg:pypi/markupsafe@3.0.4",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://palletsprojects.com/donate",
-          "comment": "Donate"
-        },
-        {
-          "type": "documentation",
-          "url": "https://markupsafe.palletsprojects.com/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://markupsafe.palletsprojects.com/page/changes/",
-          "comment": "Changes"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pallets/markupsafe/",
-          "comment": "Source"
-        },
-        {
-          "type": "website",
-          "url": "https://discord.gg/pallets",
-          "comment": "Chat"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/markupsafe@3.0.4",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/markupsafe-3.0.4.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.9"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "markdown-it-py",
-      "version": "4.3.0",
-      "description": "Python port of markdown-it. Markdown parsing, done right!",
-      "licenses": [],
-      "purl": "pkg:pypi/markdown-it-py@4.3.0",
-      "externalReferences": [
-        {
-          "type": "documentation",
-          "url": "https://markdown-it-py.readthedocs.io",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/executablebooks/markdown-it-py",
-          "comment": "Homepage"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/markdown-it-py@4.3.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/markdown_it_py-4.3.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "nexB. Inc. and others",
-      "publisher": "nexB. Inc. and others",
-      "group": "",
-      "name": "license-expression",
-      "version": "30.4.4",
-      "description": "license-expression is a comprehensive utility library to parse, compare, simplify and normalize license expressions (such as SPDX license expressions) using boolean logic.",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0",
-            "url": "https://opensource.org/licenses/Apache-2.0",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/license-expression@30.4.4",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/aboutcode-org/license-expression"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/license-expression@30.4.4",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/license_expression-30.4.4.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.9"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "joserfc",
-      "version": "1.8.0",
-      "description": "The ultimate Python library for JOSE RFCs, including JWS, JWE, JWK, JWA, JWT",
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause",
-            "url": "https://opensource.org/licenses/BSD-3-Clause",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/joserfc@1.8.0",
-      "externalReferences": [
-        {
-          "type": "documentation",
-          "url": "https://jose.authlib.org/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/authlib/joserfc",
-          "comment": "Source"
-        },
-        {
-          "type": "other",
-          "url": "https://github.com/sponsors/authlib",
-          "comment": "Funding"
-        },
-        {
-          "type": "website",
-          "url": "https://blog.authlib.org/",
-          "comment": "Blog"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/joserfc@1.8.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/joserfc-1.8.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.11"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "Jinja2",
-      "version": "3.1.6",
-      "description": "A very fast and expressive template engine.",
-      "licenses": [],
-      "purl": "pkg:pypi/jinja2@3.1.6",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://jinja.palletsprojects.com/changes/",
-          "comment": "Changes"
-        },
-        {
-          "type": "website",
-          "url": "https://discord.gg/pallets",
-          "comment": "Chat"
-        },
-        {
-          "type": "documentation",
-          "url": "https://jinja.palletsprojects.com/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://palletsprojects.com/donate",
-          "comment": "Donate"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pallets/jinja/",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/jinja2@3.1.6",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/jinja2-3.1.6.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.7"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "itsdangerous",
-      "version": "2.2.0",
-      "description": "Safely pass data to untrusted environments and back.",
-      "licenses": [],
-      "purl": "pkg:pypi/itsdangerous@2.2.0",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://itsdangerous.palletsprojects.com/changes/",
-          "comment": "Changes"
-        },
-        {
-          "type": "website",
-          "url": "https://discord.gg/pallets",
-          "comment": "Chat"
-        },
-        {
-          "type": "documentation",
-          "url": "https://itsdangerous.palletsprojects.com/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://palletsprojects.com/donate",
-          "comment": "Donate"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pallets/itsdangerous/",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/itsdangerous@2.2.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/itsdangerous-2.2.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.8"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "iniconfig",
-      "version": "2.3.1",
-      "description": "brain-dead simple config-ini parsing",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/iniconfig@2.3.1",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/pytest-dev/iniconfig",
-          "comment": "Homepage"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/iniconfig@2.3.1",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/iniconfig-2.3.1.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "idna",
-      "version": "3.21",
-      "description": "Internationalized Domain Names in Applications (IDNA)",
-      "licenses": [
-        {
-          "expression": "BSD-3-Clause"
-        }
-      ],
-      "purl": "pkg:pypi/idna@3.21",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://github.com/kjd/idna/blob/master/HISTORY.md",
-          "comment": "Changelog"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/kjd/idna/issues",
-          "comment": "Issue tracker"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/kjd/idna",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/idna@3.21",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/idna-3.21.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "httpx",
-      "version": "0.29.0",
-      "description": "The next generation HTTP client.",
-      "licenses": [
-        {
-          "expression": "BSD-3-Clause"
-        }
-      ],
-      "purl": "pkg:pypi/httpx@0.29.0",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://github.com/encode/httpx/blob/master/CHANGELOG.md",
-          "comment": "Changelog"
-        },
-        {
-          "type": "documentation",
-          "url": "https://www.python-httpx.org",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/encode/httpx",
-          "comment": "Homepage"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/encode/httpx",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/httpx@0.29.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/httpx-0.29.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "httpcore",
-      "version": "1.0.9",
-      "description": "A minimal low-level HTTP client.",
-      "licenses": [
-        {
-          "expression": "BSD-3-Clause"
-        }
-      ],
-      "purl": "pkg:pypi/httpcore@1.0.9",
-      "externalReferences": [
-        {
-          "type": "documentation",
-          "url": "https://www.encode.io/httpcore",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://www.encode.io/httpcore/",
-          "comment": "Homepage"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/encode/httpcore",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/httpcore@1.0.9",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/httpcore-1.0.9.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.8"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Nathaniel J. Smith",
-      "publisher": "Nathaniel J. Smith",
-      "group": "",
-      "name": "h11",
-      "version": "0.16.0",
-      "description": "A pure-Python, bring-your-own-I/O implementation of HTTP/1.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/licenses/MIT",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/h11@0.16.0",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/python-hyper/h11"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/h11@0.16.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/h11-0.16.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.8"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "filelock",
-      "version": "4.4.2",
-      "description": "A platform independent file lock.",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/filelock@4.4.2",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://py-filelock.readthedocs.io/en/latest/changelog.html",
-          "comment": "Changelog"
-        },
-        {
-          "type": "documentation",
-          "url": "https://py-filelock.readthedocs.io",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/tox-dev/filelock",
-          "comment": "Homepage"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/tox-dev/filelock",
-          "comment": "Source"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/tox-dev/filelock/issues",
-          "comment": "Tracker"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/filelock@4.4.2",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/filelock-4.4.2.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.11"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "fastapi",
-      "version": "0.167.0",
-      "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/fastapi@0.167.0",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/fastapi/fastapi",
-          "comment": "Homepage"
-        },
-        {
-          "type": "documentation",
-          "url": "https://fastapi.tiangolo.com/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/fastapi/fastapi",
-          "comment": "Repository"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/fastapi/fastapi/issues",
-          "comment": "Issues"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://fastapi.tiangolo.com/release-notes/",
-          "comment": "Changelog"
-        }
-      ],
-      "type": "framework",
-      "bom-ref": "pkg:pypi/fastapi@0.167.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/fastapi-0.167.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.11"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Christian Heimes",
-      "publisher": "Christian Heimes",
-      "group": "",
-      "name": "defusedxml",
-      "version": "0.7.1",
-      "description": "XML bomb protection for Python stdlib modules",
-      "licenses": [
-        {
-          "license": {
-            "id": "PSF-2.0",
-            "url": "https://opensource.org/licenses/PSF-2.0",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "false"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "false"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/defusedxml@0.7.1",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/tiran/defusedxml"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/defusedxml@0.7.1",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/defusedxml-0.7.1.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Jan Kowalleck",
-      "publisher": "Jan Kowalleck",
-      "group": "",
-      "name": "cyclonedx-python-lib",
-      "version": "11.14.0",
-      "description": "Python library for CycloneDX",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0",
-            "url": "https://opensource.org/licenses/Apache-2.0",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/cyclonedx-python-lib@11.14.0",
-      "externalReferences": [
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/CycloneDX/cyclonedx-python-lib/issues",
-          "comment": "Bug Tracker"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://github.com/CycloneDX/cyclonedx-python-lib/releases",
-          "comment": "Changelog"
-        },
-        {
-          "type": "documentation",
-          "url": "https://cyclonedx-python-library.readthedocs.io/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "other",
-          "url": "https://owasp.org/donate/?reponame=www-project-cyclonedx&title=OWASP+CycloneDX",
-          "comment": "Funding"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/CycloneDX/cyclonedx-python-lib/#readme",
-          "comment": "Homepage"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/CycloneDX/cyclonedx-python-lib",
-          "comment": "Repository"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/cyclonedx-python-lib@11.14.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/cyclonedx_python_lib-11.14.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.9,<4"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "cryptography",
-      "version": "51.0.1",
-      "description": "cryptography is a package which provides cryptographic recipes and primitives to Python developers.",
-      "licenses": [
-        {
-          "expression": "Apache-2.0 OR BSD-3-Clause"
-        }
-      ],
-      "purl": "pkg:pypi/cryptography@51.0.1",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://cryptography.io/en/latest/changelog/",
-          "comment": "changelog"
-        },
-        {
-          "type": "documentation",
-          "url": "https://cryptography.io/",
-          "comment": "documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/pyca/cryptography",
-          "comment": "homepage"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/pyca/cryptography/issues",
-          "comment": "issues"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pyca/cryptography/",
-          "comment": "source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/cryptography@51.0.1",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/cryptography-51.0.1.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.9, !=3.9.0, !=3.9.1"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "click",
-      "version": "8.5.1",
-      "description": "Composable command line interface toolkit",
-      "licenses": [
-        {
-          "expression": "BSD-3-Clause"
-        }
-      ],
-      "purl": "pkg:pypi/click@8.5.1",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://click.palletsprojects.com/page/changes/",
-          "comment": "Changes"
-        },
-        {
-          "type": "website",
-          "url": "https://discord.gg/pallets",
-          "comment": "Chat"
-        },
-        {
-          "type": "documentation",
-          "url": "https://click.palletsprojects.com/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://palletsprojects.com/donate",
-          "comment": "Donate"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/pallets/click/",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/click@8.5.1",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/click-8.5.1.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
         },
         {
           "name": "SrcFile",
@@ -22361,78 +18816,13 @@
       "group": "",
       "name": "charset-normalizer",
       "version": "3.5.3",
-      "description": "The Real First Universal Charset Detector. Open, modern and actively maintained alternative to Chardet.",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/licenses/MIT",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
       "purl": "pkg:pypi/charset-normalizer@3.5.3",
-      "externalReferences": [
-        {
-          "type": "release-notes",
-          "url": "https://github.com/jawah/charset_normalizer/blob/master/CHANGELOG.md",
-          "comment": "Changelog"
-        },
-        {
-          "type": "documentation",
-          "url": "https://charset-normalizer.readthedocs.io/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/jawah/charset_normalizer",
-          "comment": "Code"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/jawah/charset_normalizer/issues",
-          "comment": "Issue tracker"
-        }
-      ],
       "type": "library",
       "bom-ref": "pkg:pypi/charset-normalizer@3.5.3",
       "properties": [
         {
           "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/charset_normalizer-3.5.3.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.7"
-        },
-        {
-          "name": "SrcFile",
           "value": "requirements-dev.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
         }
       ],
       "evidence": {
@@ -22450,61 +18840,854 @@
       }
     },
     {
-      "author": "Matt Davis, Matt Clay",
-      "publisher": "Matt Davis, Matt Clay",
       "group": "",
-      "name": "cffi",
-      "version": "2.1.1",
-      "description": "Foreign Function Interface for Python calling C code.",
-      "licenses": [
-        {
-          "expression": "MIT-0"
-        }
-      ],
-      "purl": "pkg:pypi/cffi@2.1.1",
-      "externalReferences": [
-        {
-          "type": "documentation",
-          "url": "https://cffi.readthedocs.io/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://cffi.readthedocs.io/en/latest/whatsnew.html",
-          "comment": "Changelog"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/python-cffi/cffi/releases",
-          "comment": "Download"
-        },
-        {
-          "type": "website",
-          "url": "https://groups.google.com/forum/#!forum/python-cffi",
-          "comment": "Contact"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/python-cffi/cffi",
-          "comment": "Source Code"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/python-cffi/cffi/issues",
-          "comment": "Issue Tracker"
-        }
-      ],
+      "name": "cyclonedx-python-lib",
+      "version": "11.14.0",
+      "purl": "pkg:pypi/cyclonedx-python-lib@11.14.0",
       "type": "library",
-      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "bom-ref": "pkg:pypi/cyclonedx-python-lib@11.14.0",
       "properties": [
         {
           "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/cffi-2.1.1.dist-info/METADATA"
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "purl": "pkg:pypi/defusedxml@0.7.1",
+      "type": "library",
+      "bom-ref": "pkg:pypi/defusedxml@0.7.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "filelock",
+      "version": "4.4.2",
+      "purl": "pkg:pypi/filelock@4.4.2",
+      "type": "library",
+      "bom-ref": "pkg:pypi/filelock@4.4.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "idna",
+      "version": "3.21",
+      "purl": "pkg:pypi/idna@3.21",
+      "type": "library",
+      "bom-ref": "pkg:pypi/idna@3.21",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
         },
         {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "purl": "pkg:pypi/iniconfig@2.3.1",
+      "type": "library",
+      "bom-ref": "pkg:pypi/iniconfig@2.3.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "license-expression",
+      "version": "30.4.4",
+      "purl": "pkg:pypi/license-expression@30.4.4",
+      "type": "library",
+      "bom-ref": "pkg:pypi/license-expression@30.4.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "purl": "pkg:pypi/markdown-it-py@4.3.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/markdown-it-py@4.3.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "purl": "pkg:pypi/mdurl@0.1.2",
+      "type": "library",
+      "bom-ref": "pkg:pypi/mdurl@0.1.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "msgpack",
+      "version": "1.2.4",
+      "purl": "pkg:pypi/msgpack@1.2.4",
+      "type": "library",
+      "bom-ref": "pkg:pypi/msgpack@1.2.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "packageurl-python",
+      "version": "0.17.6",
+      "purl": "pkg:pypi/packageurl-python@0.17.6",
+      "type": "library",
+      "bom-ref": "pkg:pypi/packageurl-python@0.17.6",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "packaging",
+      "version": "26.4",
+      "purl": "pkg:pypi/packaging@26.4",
+      "type": "library",
+      "bom-ref": "pkg:pypi/packaging@26.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pip-api",
+      "version": "0.0.35",
+      "purl": "pkg:pypi/pip-api@0.0.35",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip-api@0.0.35",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pip-audit",
+      "version": "2.10.1",
+      "purl": "pkg:pypi/pip-audit@2.10.1",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip-audit@2.10.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pip-requirements-parser",
+      "version": "32.0.1",
+      "purl": "pkg:pypi/pip-requirements-parser@32.0.1",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip-requirements-parser@32.0.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "platformdirs",
+      "version": "4.14.10",
+      "purl": "pkg:pypi/platformdirs@4.14.10",
+      "type": "library",
+      "bom-ref": "pkg:pypi/platformdirs@4.14.10",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "purl": "pkg:pypi/pluggy@1.7.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pluggy@1.7.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "py-serializable",
+      "version": "2.2.0",
+      "purl": "pkg:pypi/py-serializable@2.2.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/py-serializable@2.2.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pygments",
+      "version": "2.21.0",
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pygments@2.21.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "purl": "pkg:pypi/pyparsing@3.3.3",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyparsing@3.3.3",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pytest",
+      "version": "9.2.0",
+      "purl": "pkg:pypi/pytest@9.2.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest@9.2.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "purl": "pkg:pypi/pyyaml@6.0.4",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyyaml@6.0.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "requests",
+      "version": "2.34.2",
+      "purl": "pkg:pypi/requests@2.34.2",
+      "type": "library",
+      "bom-ref": "pkg:pypi/requests@2.34.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "rich",
+      "version": "15.0.0",
+      "purl": "pkg:pypi/rich@15.0.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/rich@15.0.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "purl": "pkg:pypi/sortedcontainers@2.4.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/sortedcontainers@2.4.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "tomli",
+      "version": "2.5.0",
+      "purl": "pkg:pypi/tomli@2.5.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/tomli@2.5.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "tomli-w",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/tomli-w@1.2.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/tomli-w@1.2.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/urllib3@2.8.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
+      "type": "library",
+      "bom-ref": "pkg:pypi/annotated-doc@0.0.7",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "anyio",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/anyio@4.16.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "authlib",
+      "version": "1.9.11",
+      "purl": "pkg:pypi/authlib@1.9.11",
+      "type": "library",
+      "bom-ref": "pkg:pypi/authlib@1.9.11",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "cffi",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "type": "library",
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "properties": [
         {
           "name": "SrcFile",
           "value": "requirements.txt"
@@ -22533,368 +19716,13 @@
       }
     },
     {
-      "author": "Kenneth Reitz",
-      "publisher": "Kenneth Reitz",
       "group": "",
-      "name": "certifi",
-      "version": "2026.11.20",
-      "description": "Python package for providing Mozilla's CA Bundle.",
-      "licenses": [
-        {
-          "license": {
-            "id": "MPL-2.0",
-            "url": "https://opensource.org/licenses/MPL-2.0",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Copyleft Limited"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/certifi@2026.11.20",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/certifi/python-certifi"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/certifi/python-certifi",
-          "comment": "Source"
-        }
-      ],
+      "name": "click",
+      "version": "8.5.1",
+      "purl": "pkg:pypi/click@8.5.1",
       "type": "library",
-      "bom-ref": "pkg:pypi/certifi@2026.11.20",
+      "bom-ref": "pkg:pypi/click@8.5.1",
       "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/certifi-2026.11.20.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.7"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Copyleft Limited"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Eric Larson, Frost Ming, William Woodruff",
-      "publisher": "Eric Larson, Frost Ming, William Woodruff",
-      "group": "",
-      "name": "CacheControl",
-      "version": "0.15.0",
-      "description": "httplib2 caching for requests",
-      "licenses": [
-        {
-          "expression": "Apache-2.0"
-        }
-      ],
-      "purl": "pkg:pypi/cachecontrol@0.15.0",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://pypi.org/project/CacheControl/",
-          "comment": "Homepage"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/psf/cachecontrol/issues",
-          "comment": "Issues"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/psf/cachecontrol",
-          "comment": "Source"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/cachecontrol@0.15.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/cachecontrol-0.15.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements-dev.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements-dev.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Sebastian Kraemer",
-      "publisher": "Sebastian Kraemer",
-      "group": "",
-      "name": "boolean.py",
-      "version": "5.0",
-      "description": "Define boolean algebras, create and parse boolean expressions and create custom boolean DSL.",
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-2-Clause",
-            "url": "https://opensource.org/licenses/BSD-2-Clause",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/boolean.py@5.0",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/bastikr/boolean.py"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/boolean.py@5.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/boolean_py-5.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./.venv/lib/python3.15/site-packages/boolean_py-5.0.dist-info/METADATA"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "Authlib",
-      "version": "1.9.11",
-      "description": "The ultimate Python library in building OAuth and OpenID Connect servers and clients.",
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause",
-            "url": "https://opensource.org/licenses/BSD-3-Clause",
-            "properties": [
-              {
-                "name": "cdx:license:category",
-                "value": "Permissive"
-              },
-              {
-                "name": "cdx:license:foss",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:osiApproved",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:fsfLibre",
-                "value": "true"
-              },
-              {
-                "name": "cdx:license:deprecated",
-                "value": "false"
-              }
-            ]
-          }
-        }
-      ],
-      "purl": "pkg:pypi/authlib@1.9.11",
-      "externalReferences": [
-        {
-          "type": "documentation",
-          "url": "https://docs.authlib.org/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "website",
-          "url": "https://authlib.org/plans",
-          "comment": "Purchase"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/authlib/authlib/issues",
-          "comment": "Issues"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/authlib/authlib",
-          "comment": "Source"
-        },
-        {
-          "type": "website",
-          "url": "https://github.com/sponsors/lepture",
-          "comment": "Donate"
-        },
-        {
-          "type": "website",
-          "url": "https://blog.authlib.org/",
-          "comment": "Blog"
-        }
-      ],
-      "type": "library",
-      "bom-ref": "pkg:pypi/authlib@1.9.11",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/authlib-1.9.11.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        },
-        {
-          "name": "cdx:license:category",
-          "value": "Permissive"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "group": "",
-      "name": "anyio",
-      "version": "4.16.0",
-      "description": "High-level concurrency and networking framework on top of asyncio or Trio",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/anyio@4.16.0",
-      "externalReferences": [
-        {
-          "type": "documentation",
-          "url": "https://anyio.readthedocs.io/en/latest/",
-          "comment": "Documentation"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://anyio.readthedocs.io/en/stable/versionhistory.html",
-          "comment": "Changelog"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/agronholm/anyio",
-          "comment": "Source code"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/agronholm/anyio/issues",
-          "comment": "Issue tracker"
-        }
-      ],
-      "type": "framework",
-      "bom-ref": "pkg:pypi/anyio@4.16.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/anyio-4.16.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
         {
           "name": "SrcFile",
           "value": "requirements.txt"
@@ -22916,43 +19744,12 @@
     },
     {
       "group": "",
-      "name": "annotated-types",
-      "version": "0.8.0",
-      "description": "Reusable constraint types to use with typing.Annotated",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/annotated-types@0.8.0",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/annotated-types/annotated-types",
-          "comment": "Homepage"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/annotated-types/annotated-types",
-          "comment": "Source"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://github.com/annotated-types/annotated-types/releases",
-          "comment": "Changelog"
-        }
-      ],
+      "name": "cryptography",
+      "version": "51.0.1",
+      "purl": "pkg:pypi/cryptography@51.0.1",
       "type": "library",
-      "bom-ref": "pkg:pypi/annotated-types@0.8.0",
+      "bom-ref": "pkg:pypi/cryptography@51.0.1",
       "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/annotated_types-0.8.0.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.10"
-        },
         {
           "name": "SrcFile",
           "value": "requirements.txt"
@@ -22974,53 +19771,12 @@
     },
     {
       "group": "",
-      "name": "annotated-doc",
-      "version": "0.0.7",
-      "description": "Document parameters, class attributes, return types, and variables inline, with Annotated.",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:pypi/annotated-doc@0.0.7",
-      "externalReferences": [
-        {
-          "type": "website",
-          "url": "https://github.com/fastapi/annotated-doc",
-          "comment": "Homepage"
-        },
-        {
-          "type": "documentation",
-          "url": "https://github.com/fastapi/annotated-doc",
-          "comment": "Documentation"
-        },
-        {
-          "type": "vcs",
-          "url": "https://github.com/fastapi/annotated-doc",
-          "comment": "Repository"
-        },
-        {
-          "type": "issue-tracker",
-          "url": "https://github.com/fastapi/annotated-doc/issues",
-          "comment": "Issues"
-        },
-        {
-          "type": "release-notes",
-          "url": "https://github.com/fastapi/annotated-doc/release-notes.md",
-          "comment": "Changelog"
-        }
-      ],
+      "name": "fastapi",
+      "version": "0.167.0",
+      "purl": "pkg:pypi/fastapi@0.167.0",
       "type": "library",
-      "bom-ref": "pkg:pypi/annotated-doc@0.0.7",
+      "bom-ref": "pkg:pypi/fastapi@0.167.0",
       "properties": [
-        {
-          "name": "SrcFile",
-          "value": ".venv/lib/python3.15/site-packages/annotated_doc-0.0.7.dist-info/METADATA"
-        },
-        {
-          "name": "cdx:python:requires_python",
-          "value": ">=3.11"
-        },
         {
           "name": "SrcFile",
           "value": "requirements.txt"
@@ -23042,15 +19798,15 @@
     },
     {
       "group": "",
-      "name": "boolean-py",
-      "version": "5.0",
-      "purl": "pkg:pypi/boolean-py@5.0",
+      "name": "h11",
+      "version": "0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0",
       "type": "library",
-      "bom-ref": "pkg:pypi/boolean-py@5.0",
+      "bom-ref": "pkg:pypi/h11@0.16.0",
       "properties": [
         {
           "name": "SrcFile",
-          "value": "requirements-dev.txt"
+          "value": "requirements.txt"
         }
       ],
       "evidence": {
@@ -23061,7 +19817,7 @@
             {
               "technique": "manifest-analysis",
               "confidence": 0.5,
-              "value": "./requirements-dev.txt"
+              "value": "./requirements.txt"
             }
           ]
         }
@@ -23069,23 +19825,266 @@
     },
     {
       "group": "",
-      "name": "colorama",
-      "version": "0.4.6",
-      "purl": "pkg:pypi/colorama@0.4.6",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "purl": "pkg:pypi/httpcore@1.0.9",
       "type": "library",
-      "bom-ref": "pkg:pypi/colorama@0.4.6",
+      "bom-ref": "pkg:pypi/httpcore@1.0.9",
       "properties": [
         {
           "name": "SrcFile",
-          "value": "requirements-dev.txt"
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "httpx",
+      "version": "0.29.0",
+      "purl": "pkg:pypi/httpx@0.29.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpx@0.29.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "purl": "pkg:pypi/itsdangerous@2.2.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/itsdangerous@2.2.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "jinja2",
+      "version": "3.1.6",
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "type": "library",
+      "bom-ref": "pkg:pypi/jinja2@3.1.6",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "joserfc",
+      "version": "1.8.0",
+      "purl": "pkg:pypi/joserfc@1.8.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/joserfc@1.8.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "type": "library",
+      "bom-ref": "pkg:pypi/markupsafe@3.0.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "purl": "pkg:pypi/opentelemetry-api@1.46.1",
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-api@1.46.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "paho-mqtt",
+      "version": "2.2.0",
+      "purl": "pkg:pypi/paho-mqtt@2.2.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/paho-mqtt@2.2.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "psutil",
+      "version": "7.2.2",
+      "purl": "pkg:pypi/psutil@7.2.2",
+      "type": "library",
+      "bom-ref": "pkg:pypi/psutil@7.2.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pycparser",
+      "version": "3.12",
+      "purl": "pkg:pypi/pycparser@3.12",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pycparser@3.12",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
         },
         {
           "name": "cdx:pip:markers",
-          "value": "sys_platform == 'win32'"
+          "value": "implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'"
         },
         {
           "name": "cdx:pip:structuredMarkers",
-          "value": "[{\"variable\":\"sys_platform\",\"operator\":\"==\",\"value\":\"win32\"}]"
+          "value": "[{\"variable\":\"implementation_name\",\"operator\":\"!=\",\"value\":\"PyPy\"},{\"operator\":\"and\"},{\"variable\":\"platform_python_implementation\",\"operator\":\"!=\",\"value\":\"PyPy\"}]"
         }
       ],
       "evidence": {
@@ -23096,7 +20095,304 @@
             {
               "technique": "manifest-analysis",
               "confidence": 0.5,
-              "value": "./requirements-dev.txt"
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic@2.14.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic-core@2.50.5",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pydantic-settings",
+      "version": "2.16.4",
+      "purl": "pkg:pypi/pydantic-settings@2.16.4",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic-settings@2.16.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pyroute2",
+      "version": "0.9.7",
+      "purl": "pkg:pypi/pyroute2@0.9.7",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyroute2@0.9.7",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "purl": "pkg:pypi/python-dotenv@1.2.4",
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-dotenv@1.2.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "purl": "pkg:pypi/python-multipart@0.0.34",
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-multipart@0.0.34",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "starlette",
+      "version": "1.10.0",
+      "purl": "pkg:pypi/starlette@1.10.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/starlette@1.10.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "truststore",
+      "version": "0.10.5",
+      "purl": "pkg:pypi/truststore@0.10.5",
+      "type": "library",
+      "bom-ref": "pkg:pypi/truststore@0.10.5",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.5",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "uvicorn",
+      "version": "0.56.0",
+      "purl": "pkg:pypi/uvicorn@0.56.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/uvicorn@0.56.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
             }
           ]
         }
@@ -23519,7 +20815,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-plOj1u/com.android.tools.smali.smali-dexlib2-3.0.9.jar"
+          "value": "jar-deps-M1tpQO/com.android.tools.smali.smali-dexlib2-3.0.9.jar"
         },
         {
           "name": "Namespaces",
@@ -23550,7 +20846,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-HnVj5h/com.github.javaparser.javaparser-core-3.28.2.jar"
+          "value": "jar-deps-olT3vs/com.github.javaparser.javaparser-core-3.28.2.jar"
         },
         {
           "name": "Namespaces",
@@ -23581,7 +20877,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-B8ugDJ/com.github.javaparser.javaparser-symbol-solver-core-3.28.2.jar"
+          "value": "jar-deps-vINJ10/com.github.javaparser.javaparser-symbol-solver-core-3.28.2.jar"
         },
         {
           "name": "Namespaces",
@@ -23612,7 +20908,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-BRMget/com.github.pathikrit.better-files_3-3.9.2.jar"
+          "value": "jar-deps-VEP38Y/com.github.pathikrit.better-files_3-3.9.2.jar"
         },
         {
           "name": "Namespaces",
@@ -23643,7 +20939,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-5PV2hQ/com.github.scopt.scopt_3-4.1.0.jar"
+          "value": "jar-deps-C3UdNG/com.github.scopt.scopt_3-4.1.0.jar"
         },
         {
           "name": "Namespaces",
@@ -23674,7 +20970,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-PZmqNA/com.google.code.findbugs.jsr305-3.0.2.jar"
+          "value": "jar-deps-YNOmxe/com.google.code.findbugs.jsr305-3.0.2.jar"
         },
         {
           "name": "Namespaces",
@@ -23705,7 +21001,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-0lqFe3/com.google.errorprone.error_prone_annotations-2.47.0.jar"
+          "value": "jar-deps-wJKTto/com.google.errorprone.error_prone_annotations-2.47.0.jar"
         },
         {
           "name": "Namespaces",
@@ -23736,7 +21032,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-d5Jcxh/com.google.guava.failureaccess-1.0.3.jar"
+          "value": "jar-deps-QmeaYA/com.google.guava.failureaccess-1.0.3.jar"
         },
         {
           "name": "Namespaces",
@@ -23767,7 +21063,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-amMTLU/com.google.guava.guava-33.6.0-jre.jar"
+          "value": "jar-deps-v4N4q5/com.google.guava.guava-33.6.0-jre.jar"
         },
         {
           "name": "Namespaces",
@@ -23798,7 +21094,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-g5NUmZ/com.google.guava.listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
+          "value": "jar-deps-3k9LhS/com.google.guava.listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
         }
       ],
       "evidence": {
@@ -23825,7 +21121,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-av5sFw/com.google.j2objc.j2objc-annotations-3.1.jar"
+          "value": "jar-deps-YLL63K/com.google.j2objc.j2objc-annotations-3.1.jar"
         },
         {
           "name": "Namespaces",
@@ -23856,7 +21152,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-xSIWtG/com.google.protobuf.protobuf-java-3.25.8.jar"
+          "value": "jar-deps-0FvYb2/com.google.protobuf.protobuf-java-3.25.8.jar"
         },
         {
           "name": "Namespaces",
@@ -23887,7 +21183,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-aGpYaO/com.h2database.h2-mvstore-2.4.240.jar"
+          "value": "jar-deps-6qHTyO/com.h2database.h2-mvstore-2.4.240.jar"
         },
         {
           "name": "Namespaces",
@@ -23918,7 +21214,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-gkLHgM/com.lihaoyi.geny_3-1.1.1.jar"
+          "value": "jar-deps-JLSaUH/com.lihaoyi.geny_3-1.1.1.jar"
         },
         {
           "name": "Namespaces",
@@ -23949,7 +21245,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-OHemeN/com.lihaoyi.ujson_3-4.4.3.jar"
+          "value": "jar-deps-GeVy3u/com.lihaoyi.ujson_3-4.4.3.jar"
         },
         {
           "name": "Namespaces",
@@ -23980,7 +21276,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-YCS4ks/com.lihaoyi.upack_3-4.4.3.jar"
+          "value": "jar-deps-HaGWLF/com.lihaoyi.upack_3-4.4.3.jar"
         },
         {
           "name": "Namespaces",
@@ -24011,7 +21307,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-eXpYuY/com.lihaoyi.upickle-core_3-4.4.3.jar"
+          "value": "jar-deps-x5qcd4/com.lihaoyi.upickle-core_3-4.4.3.jar"
         },
         {
           "name": "Namespaces",
@@ -24042,7 +21338,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-m4i7k3/com.lihaoyi.upickle-implicits_3-4.4.3.jar"
+          "value": "jar-deps-bnmjae/com.lihaoyi.upickle-implicits_3-4.4.3.jar"
         },
         {
           "name": "Namespaces",
@@ -24073,7 +21369,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-y9Y9S7/com.lihaoyi.upickle_3-4.4.3.jar"
+          "value": "jar-deps-8No4Jg/com.lihaoyi.upickle_3-4.4.3.jar"
         },
         {
           "name": "Namespaces",
@@ -24104,7 +21400,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-7CfeRf/com.michaelpollmeier.versionsort-1.0.17.jar"
+          "value": "jar-deps-vwIbuj/com.michaelpollmeier.versionsort-1.0.17.jar"
         },
         {
           "name": "Namespaces",
@@ -24135,7 +21431,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-tRHy0Z/com.thoughtworks.paranamer.paranamer-2.8.jar"
+          "value": "jar-deps-aJjjDz/com.thoughtworks.paranamer.paranamer-2.8.jar"
         },
         {
           "name": "Namespaces",
@@ -24166,7 +21462,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-i4mzRr/com.typesafe.config-1.4.9.jar"
+          "value": "jar-deps-47XkTT/com.typesafe.config-1.4.9.jar"
         },
         {
           "name": "Namespaces",
@@ -24197,7 +21493,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-SJkGz4/commons-io.commons-io-2.22.0.jar"
+          "value": "jar-deps-6DxiZe/commons-io.commons-io-2.22.0.jar"
         },
         {
           "name": "Namespaces",
@@ -24228,7 +21524,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-oeSbqT/io.appthreat.atom-2.5.6.jar"
+          "value": "jar-deps-tJqDAs/io.appthreat.atom-2.5.6.jar"
         },
         {
           "name": "Namespaces",
@@ -24259,7 +21555,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-8Ipapt/io.appthreat.c2cpg_3-2.5.24.jar"
+          "value": "jar-deps-IR2Gcx/io.appthreat.c2cpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24290,7 +21586,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-E0064x/io.appthreat.cpg2-domain-classes_3-2.1.6.jar"
+          "value": "jar-deps-3MQ4FD/io.appthreat.cpg2-domain-classes_3-2.1.6.jar"
         },
         {
           "name": "Namespaces",
@@ -24321,7 +21617,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-e5spwU/io.appthreat.cpg2-protos_3-2.1.6.jar"
+          "value": "jar-deps-WgzK9q/io.appthreat.cpg2-protos_3-2.1.6.jar"
         },
         {
           "name": "Namespaces",
@@ -24352,7 +21648,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-3O5HAn/io.appthreat.cpg2_3-2.1.6.jar"
+          "value": "jar-deps-1CWZ2s/io.appthreat.cpg2_3-2.1.6.jar"
         },
         {
           "name": "Namespaces",
@@ -24383,7 +21679,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-iddDai/io.appthreat.dataflowengineoss_3-2.5.24.jar"
+          "value": "jar-deps-Ld4f5Z/io.appthreat.dataflowengineoss_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24414,7 +21710,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-BAC0W4/io.appthreat.javasrc2cpg_3-2.5.24.jar"
+          "value": "jar-deps-V1GI18/io.appthreat.javasrc2cpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24445,7 +21741,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-gmB47Q/io.appthreat.jimple2cpg_3-2.5.24.jar"
+          "value": "jar-deps-vhDGgl/io.appthreat.jimple2cpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24476,7 +21772,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-zUE04H/io.appthreat.jssrc2cpg_3-2.5.24.jar"
+          "value": "jar-deps-7Jk0EN/io.appthreat.jssrc2cpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24507,7 +21803,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-kbxHlM/io.appthreat.odb2-core_3-2.2.1.jar"
+          "value": "jar-deps-THdt1M/io.appthreat.odb2-core_3-2.2.1.jar"
         },
         {
           "name": "Namespaces",
@@ -24538,7 +21834,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-9pzcIj/io.appthreat.odb2-formats_3-2.2.1.jar"
+          "value": "jar-deps-G4CB6D/io.appthreat.odb2-formats_3-2.2.1.jar"
         },
         {
           "name": "Namespaces",
@@ -24569,7 +21865,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-9YxCjp/io.appthreat.odb2-traversal_3-2.2.1.jar"
+          "value": "jar-deps-crhVMq/io.appthreat.odb2-traversal_3-2.2.1.jar"
         },
         {
           "name": "Namespaces",
@@ -24600,7 +21896,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-hUNg7l/io.appthreat.php2atom_3-2.5.24.jar"
+          "value": "jar-deps-fRScFE/io.appthreat.php2atom_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24631,7 +21927,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-NkeT1B/io.appthreat.pysrc2cpg_3-2.5.24.jar"
+          "value": "jar-deps-nAcZaA/io.appthreat.pysrc2cpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24662,7 +21958,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-ABwmoL/io.appthreat.ruby2atom_3-2.5.24.jar"
+          "value": "jar-deps-FaNpDs/io.appthreat.ruby2atom_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24693,7 +21989,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-SsiXtK/io.appthreat.semanticcpg_3-2.5.24.jar"
+          "value": "jar-deps-slhB39/io.appthreat.semanticcpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24724,7 +22020,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-U7afqr/io.appthreat.x2cpg_3-2.5.24.jar"
+          "value": "jar-deps-yQKOqy/io.appthreat.x2cpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24755,7 +22051,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-uU48bg/io.circe.circe-core_3-0.14.15.jar"
+          "value": "jar-deps-RqHgKD/io.circe.circe-core_3-0.14.15.jar"
         },
         {
           "name": "Namespaces",
@@ -24786,7 +22082,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-keCwWJ/io.circe.circe-generic_3-0.14.15.jar"
+          "value": "jar-deps-nNLNMK/io.circe.circe-generic_3-0.14.15.jar"
         },
         {
           "name": "Namespaces",
@@ -24817,7 +22113,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-gIU4z6/io.circe.circe-jawn_3-0.14.15.jar"
+          "value": "jar-deps-ZB1p3V/io.circe.circe-jawn_3-0.14.15.jar"
         },
         {
           "name": "Namespaces",
@@ -24848,7 +22144,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-MS3shw/io.circe.circe-numbers_3-0.14.15.jar"
+          "value": "jar-deps-iYuORg/io.circe.circe-numbers_3-0.14.15.jar"
         },
         {
           "name": "Namespaces",
@@ -24879,7 +22175,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-SWwYbC/io.circe.circe-parser_3-0.14.15.jar"
+          "value": "jar-deps-414oiF/io.circe.circe-parser_3-0.14.15.jar"
         },
         {
           "name": "Namespaces",
@@ -24910,7 +22206,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-e6U4Gw/jakarta.annotation.jakarta.annotation-api-3.0.0.jar"
+          "value": "jar-deps-e3xXZg/jakarta.annotation.jakarta.annotation-api-3.0.0.jar"
         },
         {
           "name": "Namespaces",
@@ -24941,7 +22237,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-3AeQa5/net.java.dev.jna.jna-5.18.1.jar"
+          "value": "jar-deps-4dIg1f/net.java.dev.jna.jna-5.18.1.jar"
         },
         {
           "name": "Namespaces",
@@ -24972,7 +22268,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-43mafI/net.java.dev.jna.jna-platform-5.18.1.jar"
+          "value": "jar-deps-3LuSaU/net.java.dev.jna.jna-platform-5.18.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25003,7 +22299,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-cXQ80L/net.lingala.zip4j.zip4j-2.11.6.jar"
+          "value": "jar-deps-9Wfdge/net.lingala.zip4j.zip4j-2.11.6.jar"
         },
         {
           "name": "Namespaces",
@@ -25034,7 +22330,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-FdjAzQ/net.sf.trove4j.core-3.1.0.jar"
+          "value": "jar-deps-4ZADaH/net.sf.trove4j.core-3.1.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25065,7 +22361,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-42Zjqu/org.antlr.antlr4-runtime-4.13.2.jar"
+          "value": "jar-deps-5wZfuT/org.antlr.antlr4-runtime-4.13.2.jar"
         },
         {
           "name": "Namespaces",
@@ -25096,7 +22392,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-1WQpcU/org.checkerframework.checker-qual-3.55.1.jar"
+          "value": "jar-deps-3aZSMO/org.checkerframework.checker-qual-3.55.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25127,7 +22423,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-r7kLiS/org.eclipse.cdt.core_9.3.100.202512101642.jar"
+          "value": "jar-deps-4Jm0Nz/org.eclipse.cdt.core_9.3.100.202512101642.jar"
         },
         {
           "name": "Namespaces",
@@ -25158,7 +22454,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-7e943a/org.eclipse.platform.org.eclipse.core.jobs-3.15.700.jar"
+          "value": "jar-deps-vZTEfd/org.eclipse.platform.org.eclipse.core.jobs-3.15.700.jar"
         },
         {
           "name": "Namespaces",
@@ -25189,7 +22485,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-kpuuUO/org.eclipse.platform.org.eclipse.core.runtime-3.34.200.jar"
+          "value": "jar-deps-C1MvN8/org.eclipse.platform.org.eclipse.core.runtime-3.34.200.jar"
         },
         {
           "name": "Namespaces",
@@ -25220,7 +22516,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-aavTks/org.eclipse.platform.org.eclipse.equinox.common-3.20.400.jar"
+          "value": "jar-deps-3hsJYJ/org.eclipse.platform.org.eclipse.equinox.common-3.20.400.jar"
         },
         {
           "name": "Namespaces",
@@ -25251,7 +22547,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-9mUKGt/org.eclipse.platform.org.eclipse.osgi-3.24.200.jar"
+          "value": "jar-deps-bOHFZj/org.eclipse.platform.org.eclipse.osgi-3.24.200.jar"
         },
         {
           "name": "Namespaces",
@@ -25282,7 +22578,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-GE9aic/org.javassist.javassist-3.31.0-GA.jar"
+          "value": "jar-deps-0TIFyZ/org.javassist.javassist-3.31.0-GA.jar"
         },
         {
           "name": "Namespaces",
@@ -25313,7 +22609,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-cyqAX8/org.jline.jline-reader-3.19.0.jar"
+          "value": "jar-deps-9rG0J1/org.jline.jline-reader-3.19.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25344,7 +22640,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-XEtwSW/org.jline.jline-terminal-3.19.0.jar"
+          "value": "jar-deps-CZ9bJ5/org.jline.jline-terminal-3.19.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25375,7 +22671,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-hSFSZL/org.jline.jline-terminal-jna-3.19.0.jar"
+          "value": "jar-deps-f388N3/org.jline.jline-terminal-jna-3.19.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25406,7 +22702,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-b7eSN1/org.jspecify.jspecify-1.0.0.jar"
+          "value": "jar-deps-nshIp9/org.jspecify.jspecify-1.0.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25437,7 +22733,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-Bzihu7/org.msgpack.msgpack-core-0.9.10.jar"
+          "value": "jar-deps-wAnKPK/org.msgpack.msgpack-core-0.9.10.jar"
         },
         {
           "name": "Namespaces",
@@ -25468,7 +22764,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-jbVQmz/org.osgi.org.osgi.service.prefs-1.1.2.jar"
+          "value": "jar-deps-kgHnPH/org.osgi.org.osgi.service.prefs-1.1.2.jar"
         },
         {
           "name": "Namespaces",
@@ -25499,7 +22795,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-FIYOcS/org.osgi.osgi.annotation-8.0.1.jar"
+          "value": "jar-deps-JfosCR/org.osgi.osgi.annotation-8.0.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25530,7 +22826,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-G03MTT/org.ow2.asm.asm-9.10.1.jar"
+          "value": "jar-deps-MCDau1/org.ow2.asm.asm-9.10.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25561,7 +22857,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-Vfrpo8/org.ow2.asm.asm-analysis-9.10.1.jar"
+          "value": "jar-deps-u88RqO/org.ow2.asm.asm-analysis-9.10.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25592,7 +22888,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-OLx191/org.ow2.asm.asm-commons-9.9.1.jar"
+          "value": "jar-deps-J5rBNA/org.ow2.asm.asm-commons-9.9.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25623,7 +22919,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-9ewxsR/org.ow2.asm.asm-tree-9.10.1.jar"
+          "value": "jar-deps-q2VPj5/org.ow2.asm.asm-tree-9.10.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25654,7 +22950,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-ETPp4m/org.ow2.asm.asm-util-9.10.1.jar"
+          "value": "jar-deps-AqaIHZ/org.ow2.asm.asm-util-9.10.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25685,7 +22981,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-Dn7vVL/org.projectlombok.lombok-1.18.46.jar"
+          "value": "jar-deps-7aTW1O/org.projectlombok.lombok-1.18.46.jar"
         },
         {
           "name": "Namespaces",
@@ -25716,7 +23012,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-iMHSJu/org.scala-lang.modules.scala-asm-9.9.0-scala-1.jar"
+          "value": "jar-deps-r3fkTY/org.scala-lang.modules.scala-asm-9.9.0-scala-1.jar"
         },
         {
           "name": "Namespaces",
@@ -25747,7 +23043,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-fz7ooG/org.scala-lang.modules.scala-collection-compat_3-2.8.1.jar"
+          "value": "jar-deps-OeXkKg/org.scala-lang.modules.scala-collection-compat_3-2.8.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25778,7 +23074,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-G7Ax3B/org.scala-lang.modules.scala-parallel-collections_3-1.2.0.jar"
+          "value": "jar-deps-jHRQgu/org.scala-lang.modules.scala-parallel-collections_3-1.2.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25809,7 +23105,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-WZok1A/org.scala-lang.modules.scala-parser-combinators_3-2.4.0.jar"
+          "value": "jar-deps-QMQu4m/org.scala-lang.modules.scala-parser-combinators_3-2.4.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25840,7 +23136,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-nqI3PS/org.scala-lang.scala-library-3.8.4.jar"
+          "value": "jar-deps-cq8kwb/org.scala-lang.scala-library-3.8.4.jar"
         },
         {
           "name": "Namespaces",
@@ -25871,7 +23167,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-XFbTH0/org.scala-lang.scala3-interfaces-3.4.1.jar"
+          "value": "jar-deps-35wMwm/org.scala-lang.scala3-interfaces-3.4.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25902,7 +23198,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-z46Mwk/org.scala-lang.scala3-library_3-3.8.4.jar"
+          "value": "jar-deps-u1WmwZ/org.scala-lang.scala3-library_3-3.8.4.jar"
         }
       ],
       "evidence": {
@@ -25929,7 +23225,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-pULSHK/org.scala-lang.tasty-core_3-3.4.1.jar"
+          "value": "jar-deps-oQD4mn/org.scala-lang.tasty-core_3-3.4.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25960,7 +23256,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-WfPMo8/org.scala-sbt.compiler-interface-1.9.6.jar"
+          "value": "jar-deps-cGJxC9/org.scala-sbt.compiler-interface-1.9.6.jar"
         },
         {
           "name": "Namespaces",
@@ -25991,7 +23287,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-grCWm0/org.scala-sbt.util-interface-1.9.8.jar"
+          "value": "jar-deps-y2yH0a/org.scala-sbt.util-interface-1.9.8.jar"
         },
         {
           "name": "Namespaces",
@@ -26022,7 +23318,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-1GAE75/org.slf4j.slf4j-api-2.0.18.jar"
+          "value": "jar-deps-nPf1S7/org.slf4j.slf4j-api-2.0.18.jar"
         },
         {
           "name": "Namespaces",
@@ -26053,7 +23349,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-D2aNJU/org.slf4j.slf4j-nop-2.0.18.jar"
+          "value": "jar-deps-3Ie1f1/org.slf4j.slf4j-nop-2.0.18.jar"
         },
         {
           "name": "Namespaces",
@@ -26084,7 +23380,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-c4ozot/org.soot-oss.axml-2.1.4.jar"
+          "value": "jar-deps-OqIS0N/org.soot-oss.axml-2.1.4.jar"
         },
         {
           "name": "Namespaces",
@@ -26115,7 +23411,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-EJJ4h6/org.soot-oss.heros-1.2.4.jar"
+          "value": "jar-deps-mYDxD0/org.soot-oss.heros-1.2.4.jar"
         },
         {
           "name": "Namespaces",
@@ -26146,7 +23442,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-bEIYU2/org.soot-oss.soot-4.7.1.jar"
+          "value": "jar-deps-glad6v/org.soot-oss.soot-4.7.1.jar"
         },
         {
           "name": "Namespaces",
@@ -26177,7 +23473,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-xVVaIv/org.typelevel.cats-core_3-2.13.0.jar"
+          "value": "jar-deps-He51rF/org.typelevel.cats-core_3-2.13.0.jar"
         },
         {
           "name": "Namespaces",
@@ -26208,7 +23504,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-sXH55c/org.typelevel.cats-kernel_3-2.13.0.jar"
+          "value": "jar-deps-MbrlFg/org.typelevel.cats-kernel_3-2.13.0.jar"
         },
         {
           "name": "Namespaces",
@@ -26239,7 +23535,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-IMkZTj/org.typelevel.jawn-parser_3-1.6.0.jar"
+          "value": "jar-deps-rhkVMn/org.typelevel.jawn-parser_3-1.6.0.jar"
         },
         {
           "name": "Namespaces",
