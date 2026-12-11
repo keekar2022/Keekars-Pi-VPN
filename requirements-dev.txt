@@ -2,16 +2,16 @@
 #    uv pip compile --universal --python-version 3.11 requirements-dev.in -o requirements-dev.txt
 boolean-py==5.0
     # via license-expression
-cachecontrol==0.15.0
-    # via pip-audit
+cachecontrol[filecache]==0.15.0
+    # via
+    #   cachecontrol
+    #   pip-audit
 certifi==2026.11.20
     # via
     #   -c requirements.txt
     #   requests
 charset-normalizer==3.5.3
     # via requests
-colorama==0.4.6 ; sys_platform == 'win32'
-    # via pytest
 cyclonedx-python-lib==11.14.0
     # via pip-audit
 defusedxml==0.7.1
@@ -39,8 +39,6 @@ packaging==26.4
     #   pip-audit
     #   pip-requirements-parser
     #   pytest
-pip==26.3.1
-    # via pip-api
 pip-api==0.0.35
     # via pip-audit
 pip-audit==2.10.1
@@ -61,7 +59,7 @@ pyparsing==3.3.3
     # via pip-requirements-parser
 pytest==9.2.0
     # via -r requirements-dev.in
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via -r requirements-dev.in
 requests==2.34.2
     # via
@@ -75,9 +73,5 @@ tomli==2.5.0
     # via pip-audit
 tomli-w==1.2.0
     # via pip-audit
-typing-extensions==4.16.0 ; python_full_version < '3.13'
-    # via
-    #   -c requirements.txt
-    #   cyclonedx-python-lib
 urllib3==2.8.0
     # via requests
