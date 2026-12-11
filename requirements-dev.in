@@ -7,4 +7,4 @@
 -c requirements.txt
 pytest==9.2.0
 pip-audit==2.10.1
-PyYAML==6.0.3
+PyYAML==6.0.4
