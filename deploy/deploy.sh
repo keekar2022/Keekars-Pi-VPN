@@ -89,6 +89,10 @@ TAILSCALE_PASS_ENTRY="${TAILSCALE_PASS_ENTRY:-Keekar/Tailscale/API_Token}"
 TAILSCALE_ADMIN_LOGIN="${TAILSCALE_ADMIN_LOGIN:-}"
 GATEWAY_LAN_INTERFACE="${GATEWAY_LAN_INTERFACE:-}"
 GATEWAY_LAN_ROUTES="${GATEWAY_LAN_ROUTES:-}"
+GATEWAY_REMOTE_ROUTES="${GATEWAY_REMOTE_ROUTES:-}"
+GATEWAY_REMOTE_PEER="${GATEWAY_REMOTE_PEER:-}"
+GATEWAY_REMOTE_BACKUP="${GATEWAY_REMOTE_BACKUP:-Syd-Home}"
+VPN_HEALTH_TARGET="${VPN_HEALTH_TARGET:-}"
 ADGUARD_CONFIG="/Volumes/AppConfigs/adguard-home/AdGuardHome.yaml"
 ADGUARD_REPLACE_CONFIG="${ADGUARD_REPLACE_CONFIG:-0}"
 # Pins host-key checks to the original address, so the run can continue
@@ -391,7 +395,7 @@ apt-get "${APT_OPTS[@]}" update -qq
 #   Armbian minimal; --no-install-recommends would otherwise skip them.
 # avahi-daemon: <hostname>.local keeps the Pi reachable if its IP changes.
 PKGS=(python3 python3-venv wireguard-tools iptables network-manager
-  wpasupplicant bind9-dnsutils whiptail rsync curl cron openssl iproute2
+  wpasupplicant bind9-dnsutils whiptail rsync curl cron openssl iproute2 iputils-ping
   avahi-daemon)
 # Current psutil has no ARMv6 wheel; build it rather than keep an old pin.
 case "$(dpkg --print-architecture)" in
@@ -709,11 +713,15 @@ REMOTE
   then
     remote <<'REMOTE'
 set -euo pipefail
-# Migrate the old 60s default in place; a deliberately customised value is left alone.
-if grep -q '^TELEMETRY_INTERVAL_S=60$' /etc/pi-config-ui/telemetry.env; then
-  sed -i 's/^TELEMETRY_INTERVAL_S=60$/TELEMETRY_INTERVAL_S=300/' /etc/pi-config-ui/telemetry.env
-  echo "telemetry.env: TELEMETRY_INTERVAL_S migrated 60 -> 300."
-fi
+# All MQTT measurements share the ten-minute cadence, including existing installs.
+python3 - <<'PY'
+import re
+from pathlib import Path
+path = Path("/etc/pi-config-ui/telemetry.env")
+content = re.sub(r"(?m)^[ \t]*TELEMETRY_INTERVAL_S[ \t]*=.*(?:\n|$)", "", path.read_text())
+path.write_text(content + ("" if content.endswith("\n") else "\n") + "TELEMETRY_INTERVAL_S=600\n")
+PY
+echo "telemetry.env: reporting interval set to 600 seconds."
 if grep -q '^TELEMETRY_MQTT_PASSWORD=CHANGEME' /etc/pi-config-ui/telemetry.env; then
   echo "telemetry.env still holds the placeholder password — pi-telemetryd will stay disabled."
 else
@@ -741,6 +749,8 @@ cp /opt/pi-config-ui/deploy/pi-config-ui.service /etc/systemd/system/pi-config-u
 cp /opt/pi-config-ui/deploy/pi-wg-helperd.service /etc/systemd/system/pi-wg-helperd.service
 cp /opt/pi-config-ui/deploy/pi-config-ui-boot-check.service /etc/systemd/system/pi-config-ui-boot-check.service
 cp /opt/pi-config-ui/deploy/pi-telemetryd.service /etc/systemd/system/pi-telemetryd.service
+cp /opt/pi-config-ui/deploy/pi-vpn-health.service /etc/systemd/system/pi-vpn-health.service
+cp /opt/pi-config-ui/deploy/pi-vpn-health.timer /etc/systemd/system/pi-vpn-health.timer
 mkdir -p /opt/pi-wg-helperd
 cp /opt/pi-config-ui/deploy/pi-wg-helperd/helper.py /opt/pi-wg-helperd/helper.py
 chown root:root /opt/pi-wg-helperd/helper.py
@@ -755,6 +765,26 @@ if grep -q '^TELEMETRY_MQTT_PASSWORD=CHANGEME' /etc/pi-config-ui/telemetry.env 2
   systemctl disable pi-telemetryd 2>/dev/null || true
 else
   systemctl enable pi-telemetryd
+fi
+REMOTE
+}
+
+configure_vpn_health() {
+  log "Configuring read-only VPN health telemetry"
+  if [[ -n "$VPN_HEALTH_TARGET" && ! "$VPN_HEALTH_TARGET" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "VPN_HEALTH_TARGET must be an IPv4 address." >&2
+    return 1
+  fi
+  remote <<REMOTE
+set -euo pipefail
+if [ -n "$VPN_HEALTH_TARGET" ]; then
+  /usr/bin/python3 /opt/pi-config-ui/deploy/pi_vpn_health.py --target "$VPN_HEALTH_TARGET"
+fi
+if systemctl is-enabled --quiet pi-telemetryd; then
+  systemctl start pi-vpn-health.service
+  systemctl enable --now pi-vpn-health.timer
+else
+  systemctl disable --now pi-vpn-health.timer
 fi
 REMOTE
 }
@@ -935,6 +965,44 @@ REMOTE
   fi
 }
 
+configure_remote_routing() {
+  log "Installing opt-in remote subnet routing policy"
+  remote_with GATEWAY_REMOTE_ROUTES GATEWAY_REMOTE_PEER GATEWAY_REMOTE_BACKUP <<'REMOTE'
+set -euo pipefail
+install -o root -g root -m 755 /opt/pi-config-ui/deploy/pi_remote_routing.py /opt/pi-gateway/pi_remote_routing.py
+install -o root -g root -m 644 /opt/pi-config-ui/deploy/pi-remote-routing.service /etc/systemd/system/pi-remote-routing.service
+install -d /etc/systemd/system/tailscaled.service.d
+cat > /etc/systemd/system/tailscaled.service.d/90-pi-remote-routing.conf <<'UNIT'
+# Managed by deploy/deploy.sh: protect the LAN before persisted accepted routes load.
+[Service]
+ExecStartPre=/usr/bin/python3 /opt/pi-gateway/pi_remote_routing.py guard
+UNIT
+systemctl daemon-reload
+if [ -n "$GATEWAY_REMOTE_ROUTES" ]; then
+  # Validate the new settings before stopping the current policy.
+  python3 - "$GATEWAY_REMOTE_ROUTES" "$GATEWAY_REMOTE_PEER" "$GATEWAY_REMOTE_BACKUP" <<'PY'
+import sys
+sys.path.insert(0, "/opt/pi-gateway")
+from pi_remote_routing import validate_config, connected_lans, main_routes, check_backup
+routes = main_routes()
+config = validate_config({"prefixes": sys.argv[1].split(","), "peer": sys.argv[2], "backup": sys.argv[3]}, connected_lans(routes))
+check_backup(config, routes)
+PY
+  systemctl stop pi-remote-routing
+  python3 /opt/pi-gateway/pi_remote_routing.py configure \
+    --prefixes "$GATEWAY_REMOTE_ROUTES" --peer "$GATEWAY_REMOTE_PEER" --backup "$GATEWAY_REMOTE_BACKUP"
+fi
+if [ -f /etc/pi-config-ui/gateway/remote-routing.json ]; then
+  systemctl enable pi-remote-routing
+  systemctl restart pi-remote-routing
+  sleep 2
+  systemctl is-active --quiet pi-remote-routing
+else
+  echo "No remote-routing.json: existing routing preferences unchanged."
+fi
+REMOTE
+}
+
 verify_gateway() {
   log "Checking Tailscale roles, approval state and AdGuard DNS"
   pi_ssh "$PI_HOST" 'sudo -n python3 /opt/pi-gateway/pi_gateway.py verify'
@@ -1052,6 +1120,8 @@ main() {
     install_wifi_recovery
     set_permissions
     configure_gateway
+    configure_remote_routing
+    configure_vpn_health
     setup_cron
     register_dns
     restart_services

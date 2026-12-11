@@ -69,7 +69,11 @@ is present; report the conflict rather than silently migrating its identity.
 
 Advertise the selected LAN routes and exit-node capability. Keep subnet
 SNAT enabled. Do not enable Tailscale SSH or Funnel, select another exit node
-for the Pi, or accept other nodes' subnet routes. Disable automatic Tailscale
+for the Pi, or accept other nodes' subnet routes by default. An explicitly
+configured remote-routing service may accept routes after installing a
+scoped IPv4 policy that preserves local LAN and default routing, preferring
+Tailscale for its configured remote prefixes with existing WireGuard routes
+as backup. Disable automatic Tailscale
 DNS changes on the gateway so deployment controls its resolver deliberately.
 
 Select connected LAN CIDRs on the physical default-route uplink after the

@@ -398,6 +398,20 @@ def test_ipv6_forwarding_preserves_router_advertisements(gateway, monkeypatch):
     assert any(argv[0] == "ip6tables" for argv in commands)
     assert not any("-F" in argv or "wg-quick" in argv for argv in commands)
 
+def test_forwarding_preserves_acceptance_owned_by_scoped_routing_service(gateway, monkeypatch, tmp_path):
+    import subprocess
+    monkeypatch.setattr(gateway, "CONFIG_DIR", tmp_path)
+    monkeypatch.setattr(gateway, "atomic_write", lambda *a, **k: None)
+    monkeypatch.setattr(gateway, "run", lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "", ""))
+    calls = []
+    monkeypatch.setattr(gateway, "tailscale_command", lambda settings, *a, **kw: calls.append(a))
+    settings = {"lan_interface": "eth0", "routes": ["192.168.8.0/24"]}
+    gateway.configure_forwarding(settings)
+    assert "--accept-routes=false" in calls[-1]
+    (tmp_path / "remote-routing.json").write_text('{"prefixes":["192.168.2.0/24"]}')
+    gateway.configure_forwarding(settings)
+    assert not any(arg.startswith("--accept-routes=") for arg in calls[-1])
+
 
 def test_health_failure_reports_without_touching_host_dns(gateway, monkeypatch, tmp_path):
     import json

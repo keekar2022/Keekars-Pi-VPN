@@ -6,6 +6,7 @@
 # the agent can run on a device that has never been given SSO credentials.
 
 import json
+import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -105,8 +106,14 @@ class DiscoveryPayloadTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(all(i.startswith("test-pi_") for i in ids))
         self.assertTrue(
-            all(c["availability_topic"] == self.payload["availability_topic"] for c in self.payload["components"].values())
+            all(c["availability"][0]["topic"] == "pi-telemetry/test-pi/availability"
+                for c in self.payload["components"].values())
         )
+
+    def test_inherited_discovery_options_do_not_conflict_with_component_availability(self):
+        for component in self.payload["components"].values():
+            inherited = self.payload | component
+            self.assertFalse("availability" in inherited and "availability_topic" in inherited)
 
     def test_byte_counters_are_total_increasing_so_reboots_dont_spike(self):
         self.assertEqual(
@@ -118,6 +125,12 @@ class DiscoveryPayloadTests(unittest.TestCase):
 
     def test_is_json_serialisable(self):
         json.loads(json.dumps(self.payload))
+
+    def test_all_entities_expire_after_two_missed_ten_minute_reports_plus_grace(self):
+        self.assertEqual(_settings().interval_s, 600)
+        self.assertTrue(all(c["expire_after"] == 1500 for c in self.payload["components"].values()))
+        self.assertIn("tailscale_peer_reachable", self.payload["components"])
+        self.assertEqual(self.payload["components"]["wireguard_remote_reachable"]["platform"], "binary_sensor")
 
     def test_every_component_template_maps_to_a_collected_key(self):
         with mock.patch.object(telemetry, "load_state", return_value={}), mock.patch.object(
@@ -164,6 +177,117 @@ class StateFileTests(unittest.TestCase):
             metrics.STATE_PATH.__class__, "read_text", side_effect=OSError("boom")
         ):
             self.assertEqual(metrics.load_state(), {})
+
+
+class VpnSnapshotTests(unittest.TestCase):
+    def test_scheduled_report_waits_for_a_new_collector_sample(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "status.json"
+            path.write_text(json.dumps({"sampled_at": 1000, "vpn_checked_at": "old",
+                                        "tailscale_remote_reachable": True}))
+            def refresh(_seconds):
+                path.write_text(json.dumps({"sampled_at": 1001, "vpn_checked_at": "new",
+                                            "tailscale_remote_reachable": False}))
+            with mock.patch.object(telemetry.time, "sleep", side_effect=refresh):
+                result = telemetry.vpn_snapshot(path, now=1001, after="old")
+        self.assertEqual(result["vpn_checked_at"], "new")
+        self.assertFalse(result["tailscale_remote_reachable"])
+
+    def test_collector_that_does_not_refresh_is_unavailable_not_republished_as_healthy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "status.json"
+            path.write_text(json.dumps({"sampled_at": 1000, "vpn_checked_at": "old",
+                                        "tailscale_remote_reachable": True}))
+            with mock.patch.object(telemetry.time, "monotonic", side_effect=[0, 30]):
+                result = telemetry.vpn_snapshot(path, now=1001, after="old")
+        self.assertFalse(result["vpn_collector_fresh"])
+        self.assertIsNone(result["tailscale_remote_reachable"])
+
+    def test_fresh_snapshot_exports_health_and_hides_internal_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "status.json"
+            path.write_text(json.dumps({"sampled_at": 1000, "tailscale_state": "Running",
+                                        "tailscale_peer_reachable": False, "internal": "not exported"}))
+            result = telemetry.vpn_snapshot(path, now=1100)
+        self.assertEqual(result["tailscale_state"], "Running")
+        self.assertFalse(result["tailscale_peer_reachable"])
+        self.assertTrue(result["vpn_collector_fresh"])
+        self.assertNotIn("internal", result)
+
+    def test_missing_stale_future_or_malformed_snapshots_never_report_healthy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "status.json"
+            for value in (None, "not json", "[]",
+                          '{"sampled_at":1,"tailscale_peer_reachable":true}',
+                          '{"sampled_at":3000,"tailscale_peer_reachable":true}'):
+                with self.subTest(value=value):
+                    if value is not None:
+                        path.write_text(value)
+                    result = telemetry.vpn_snapshot(path, now=2000)
+                    self.assertFalse(result["vpn_collector_fresh"])
+                    self.assertIsNone(result["tailscale_peer_reachable"])
+
+    def test_availability_uses_state_for_nulls_and_lwt_for_agent_status(self):
+        payload = telemetry._discovery_payload(_settings(), [])
+        sensor = payload["components"]["tailscale_peer_reachable"]
+        self.assertEqual(sensor["availability_mode"], "all")
+        self.assertEqual(sensor["availability"][0]["topic"], "pi-telemetry/test-pi/availability")
+        self.assertEqual(sensor["availability"][1]["topic"], "pi-telemetry/test-pi/state")
+        self.assertIn("tailscale_peer_reachable", sensor["availability"][1]["value_template"])
+        self.assertNotIn("availability_template", sensor)
+        self.assertNotIn("availability_topic", sensor)
+
+
+class PublishPolicyTests(unittest.TestCase):
+    def test_scheduled_publish_requests_a_new_snapshot_but_connect_publishes_immediately(self):
+        client = mock.Mock()
+        client.is_connected.return_value = True
+        client.loop_start.side_effect = lambda: client.on_connect(client, None, None, 0)
+        stop = mock.Mock()
+        stop.wait.side_effect = [False, True]
+        def collect(_interfaces, _rates, *, vpn_after=None):
+            return {"vpn_checked_at": "new" if vpn_after == "old" else "old"}
+        with mock.patch.object(telemetry, "TelemetrySettings", return_value=_settings()), mock.patch.object(
+            telemetry.mqtt, "Client", return_value=client
+        ), mock.patch.object(telemetry, "collect", side_effect=collect), mock.patch.object(
+            telemetry.threading, "Event", return_value=stop
+        ), mock.patch.object(telemetry.signal, "signal"), mock.patch.object(telemetry.time, "sleep"):
+            self.assertEqual(telemetry.main(), 0)
+        readings = [json.loads(c.args[1]) for c in client.publish.call_args_list
+                    if c.args[0].endswith("/state") and c.args[1]]
+        self.assertEqual(readings, [{"vpn_checked_at": "old"}, {"vpn_checked_at": "new"}])
+
+    def test_periodic_state_is_not_retained_and_keepalive_is_independent_of_cadence(self):
+        settings = _settings()
+        published = []
+        client = mock.Mock()
+        client.is_connected.return_value = True
+        client.publish.side_effect = lambda *a, **kw: published.append((a, kw))
+        stop = mock.Mock()
+        stop.wait.side_effect = [False, True]
+        with mock.patch.object(telemetry, "TelemetrySettings", return_value=settings), mock.patch.object(
+            telemetry, "_build_client", return_value=client
+        ), mock.patch.object(telemetry, "collect", return_value={"telemetry_checked_at": "now"}), mock.patch.object(
+            telemetry.threading, "Event", return_value=stop
+        ), mock.patch.object(telemetry.signal, "signal"), mock.patch.object(telemetry.time, "sleep"):
+            self.assertEqual(telemetry.main(), 0)
+        states = [(a, kw) for a, kw in published if a[0].endswith("/state")]
+        self.assertEqual(len(states), 1)
+        self.assertFalse(states[0][1]["retain"])
+        self.assertEqual(stop.wait.call_args.args, (600,))
+        self.assertEqual(client.connect_async.call_args.kwargs["keepalive"], 60)
+
+    def test_connect_clears_legacy_retained_state_before_publishing_new_sample(self):
+        client = mock.Mock()
+        with mock.patch.object(telemetry.mqtt, "Client", return_value=client):
+            telemetry._build_client(_settings(), [], lambda c: c.publish("sample", "fresh"))
+        client.on_connect(client, None, None, 0)
+        calls = client.publish.call_args_list
+        cleared = next(i for i, c in enumerate(calls) if c.args[0].endswith("/state"))
+        fresh = next(i for i, c in enumerate(calls) if c.args[0] == "sample")
+        self.assertLess(cleared, fresh)
+        self.assertEqual(calls[cleared].args[1], b"")
+        self.assertTrue(calls[cleared].kwargs["retain"])
 
 
 if __name__ == "__main__":

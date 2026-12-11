@@ -73,6 +73,13 @@ can inventory the dependency manifests but cannot produce Atom
 reachability/usage slices without its analysis tooling. These inventories
 are not proof of exhaustive cryptographic call-site coverage.
 
+Offline JAR inspection can infer incorrect Maven coordinates from dotted
+filenames or split hyphenated versions incorrectly. Preserve previously
+verified coordinates only when the embedded JAR basename and full namespace
+set are unchanged, and verify the version against the filename suffix.
+Update matching component and dependency references together. Do not reuse
+old identity metadata for changed artifacts.
+
 The ACME installer
 uses acme.sh 3.1.8 at commit
 `b97f768379c96213161ff2f8d2ae8a67dbf0411b`, verifies the source archive's

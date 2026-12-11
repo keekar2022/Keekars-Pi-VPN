@@ -12,8 +12,8 @@
 
 [Unit]
 Description=Pi Config UI - MQTT telemetry agent
-After=network-online.target NetworkManager.service
-Wants=network-online.target
+After=network-online.target NetworkManager.service pi-vpn-health.service
+Wants=network-online.target pi-vpn-health.service
 
 [Service]
 Type=simple

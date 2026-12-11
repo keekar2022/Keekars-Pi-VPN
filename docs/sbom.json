@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:d647c28f-6e96-4a21-a566-3e68ee680464",
+  "serialNumber": "urn:uuid:43064518-d660-41f6-a233-71c9319bc4b0",
   "version": 2,
   "metadata": {
-    "timestamp": "2026-12-11T02:13:28Z",
+    "timestamp": "2026-12-11T03:16:36Z",
     "tools": {
       "components": [
         {
@@ -46,11 +46,11 @@
       },
       {
         "name": "cdx:bom:componentNamespaces",
-        "value": "@appthreat\\n@babel\\n@bufbuild\\n@cdxgen\\n@cyclonedx\\n@gar\\n@iarna\\n@isaacs\\n@jridgewell\\n@kurkle\\n@npmcli\\nactions\\ncom.android.tools.smali.smali-dexlib2\\ncom.github.javaparser\\ncom.github.pathikrit\\ncom.github.scopt\\ncom.google.code.findbugs\\ncom.google.errorprone\\ncom.google.guava\\ncom.google.j2objc\\ncom.google.protobuf\\ncom.h2database\\ncom.lihaoyi\\ncom.lihaoyi.geny_3\\ncom.michaelpollmeier\\ncom.thoughtworks.paranamer\\ncom.typesafe\\ncommons-io\\ncpg2-domain-classes\\ncpg2-protos\\nio.appthreat\\nio.circe\\njakarta.annotation\\nnet.java.dev.jna\\nnet.lingala.zip4j\\nnet.sf.trove4j\\nodb2-core\\nodb2-formats\\nodb2-traversal\\norg.antlr\\norg.checkerframework\\norg.eclipse.cdt\\norg.eclipse.platform\\norg.javassist\\norg.jline\\norg.jspecify\\norg.msgpack\\norg.osgi\\norg.ow2.asm\\norg.projectlombok\\norg.scala-lang\\norg.scala-lang.modules\\norg.scala-sbt\\norg.slf4j\\norg.soot-oss\\norg.typelevel"
+        "value": "@appthreat\\n@babel\\n@bufbuild\\n@cdxgen\\n@cyclonedx\\n@gar\\n@iarna\\n@isaacs\\n@jridgewell\\n@kurkle\\n@npmcli\\nactions\\nbetter-files\\ncom.android.tools.smali.smali-dexlib2\\ncom.github.javaparser\\ncom.github.scopt\\ncom.google.code.findbugs\\ncom.google.errorprone\\ncom.google.guava\\ncom.google.j2objc\\ncom.google.protobuf\\ncom.h2database.mvstore\\ncom.lihaoyi\\ncom.lihaoyi.geny_3\\ncom.lihaoyi.ujson_3\\ncom.lihaoyi.upack_3\\ncom.lihaoyi.upickle_3\\ncom.michaelpollmeier\\ncom.sun.jna\\ncom.sun.jna.platform\\ncom.thoughtworks.paranamer\\ncom.typesafe.config\\ncommons-io\\ncpg2-domain-classes\\ncpg2-protos\\nio.appthreat\\nio.circe\\njakarta.annotation\\nnet.lingala.zip4j\\nnet.sf.trove4j.core,gnu.trove\\nodb2-core\\nodb2-formats\\nodb2-traversal\\norg.antlr\\norg.checkerframework\\norg.eclipse.cdt\\norg.eclipse.platform\\norg.javassist\\norg.jline\\norg.jspecify.jspecify\\norg.msgpack.msgpack-core\\norg.objectweb.asm\\norg.objectweb.asm.commons\\norg.objectweb.asm.tree\\norg.objectweb.asm.tree.analysis\\norg.objectweb.asm.util\\norg.osgi\\norg.projectlombok.lombok\\norg.scala-lang\\norg.scala-lang.modules\\norg.scala-sbt\\norg.scala-tools.sbt\\norg.slf4j\\norg.soot-oss\\norg.typelevel\\nscala-asm"
       },
       {
         "name": "cdx:bom:componentSrcFiles",
-        "value": ".github/workflows/sbom-generation.yml\\n.venv/lib/python3.15/site-packages/annotated_doc-0.0.7.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/annotated_types-0.8.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/anyio-4.16.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/authlib-1.9.11.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/boolean_py-5.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cachecontrol-0.15.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/certifi-2026.11.20.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cffi-2.1.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/charset_normalizer-3.5.3.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/click-8.5.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cryptography-51.0.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cyclonedx_python_lib-11.14.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/defusedxml-0.7.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/fastapi-0.167.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/filelock-4.4.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/h11-0.16.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/httpcore-1.0.9.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/httpx-0.29.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/idna-3.21.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/iniconfig-2.3.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/itsdangerous-2.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/jinja2-3.1.6.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/joserfc-1.8.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/license_expression-30.4.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/markdown_it_py-4.3.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/markupsafe-3.0.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/mdurl-0.1.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/msgpack-1.2.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/opentelemetry_api-1.46.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/packageurl_python-0.17.6.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/packaging-26.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/paho_mqtt-2.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip-26.3.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip_api-0.0.35.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip_audit-2.10.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip_requirements_parser-32.0.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/platformdirs-4.14.10.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pluggy-1.7.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/psutil-7.2.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/py_serializable-2.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pycparser-3.12.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pydantic-2.14.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pydantic_core-2.50.5.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pydantic_settings-2.16.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pygments-2.21.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pyparsing-3.3.3.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pyroute2-0.9.7.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pytest-9.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/python_dotenv-1.2.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/python_multipart-0.0.34.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pyyaml-6.0.3.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/requests-2.34.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/rich-15.0.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/sortedcontainers-2.4.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/starlette-1.10.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/tomli-2.5.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/tomli_w-1.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/truststore-0.10.5.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/typing_extensions-4.16.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/typing_inspection-0.4.5.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/urllib3-2.8.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/uvicorn-0.56.0.dist-info/METADATA\\napp/static/vendor/package-lock.json\\njar-deps-1hm3Zv/org.scala-lang.modules.scala-asm-9.9.0-scala-1.jar\\njar-deps-2ayTto/com.lihaoyi.upickle-implicits_3-4.4.3.jar\\njar-deps-3XmBy1/io.appthreat.pysrc2cpg_3-2.5.24.jar\\njar-deps-5Hbjnq/org.typelevel.cats-core_3-2.13.0.jar\\njar-deps-5MnMay/com.android.tools.smali.smali-dexlib2-3.0.9.jar\\njar-deps-7DVKOe/io.appthreat.odb2-traversal_3-2.2.1.jar\\njar-deps-7Zy0sV/org.ow2.asm.asm-util-9.10.1.jar\\njar-deps-7s1ROh/com.lihaoyi.upickle_3-4.4.3.jar\\njar-deps-8JlFtZ/io.appthreat.php2atom_3-2.5.24.jar\\njar-deps-8K2fHT/com.thoughtworks.paranamer.paranamer-2.8.jar\\njar-deps-8Kymbe/org.slf4j.slf4j-nop-2.0.18.jar\\njar-deps-9Spll0/io.appthreat.semanticcpg_3-2.5.24.jar\\njar-deps-AFVAWy/com.michaelpollmeier.versionsort-1.0.17.jar\\njar-deps-AgZHCs/org.soot-oss.heros-1.2.4.jar\\njar-deps-AxKOyE/org.jline.jline-terminal-jna-3.19.0.jar\\njar-deps-CNtool/org.slf4j.slf4j-api-2.0.18.jar\\njar-deps-CbqxLn/com.lihaoyi.geny_3-1.1.1.jar\\njar-deps-CiZLIO/com.lihaoyi.ujson_3-4.4.3.jar\\njar-deps-DHfwYK/org.scala-lang.modules.scala-collection-compat_3-2.8.1.jar\\njar-deps-DZ8PEJ/org.scala-lang.scala3-library_3-3.8.4.jar\\njar-deps-Df0Jow/io.circe.circe-numbers_3-0.14.15.jar\\njar-deps-Fn9wiW/org.osgi.osgi.annotation-8.0.1.jar\\njar-deps-G20Og4/org.ow2.asm.asm-tree-9.10.1.jar\\njar-deps-GRKDhj/net.java.dev.jna.jna-platform-5.18.1.jar\\njar-deps-GsRqHH/io.circe.circe-core_3-0.14.15.jar\\njar-deps-HRxLuS/io.circe.circe-jawn_3-0.14.15.jar\\njar-deps-Hhs0Ku/org.eclipse.platform.org.eclipse.osgi-3.24.200.jar\\njar-deps-I8NLGS/net.java.dev.jna.jna-5.18.1.jar\\njar-deps-Id38nb/io.circe.circe-generic_3-0.14.15.jar\\njar-deps-Is3hY7/org.ow2.asm.asm-analysis-9.10.1.jar\\njar-deps-LDxVJQ/com.github.javaparser.javaparser-symbol-solver-core-3.28.2.jar\\njar-deps-MBfYz5/io.appthreat.x2cpg_3-2.5.24.jar\\njar-deps-N6uElh/org.osgi.org.osgi.service.prefs-1.1.2.jar\\njar-deps-NUJZxj/com.github.javaparser.javaparser-core-3.28.2.jar\\njar-deps-OL8yri/com.h2database.h2-mvstore-2.4.240.jar\\njar-deps-OTOSkS/io.appthreat.jssrc2cpg_3-2.5.24.jar\\njar-deps-PfsTBc/org.scala-sbt.util-interface-1.9.8.jar\\njar-deps-PxDeF0/com.google.guava.listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar\\njar-deps-QucUoc/com.lihaoyi.upickle-core_3-4.4.3.jar\\njar-deps-RTxxsP/io.appthreat.javasrc2cpg_3-2.5.24.jar\\njar-deps-RV3ywM/com.lihaoyi.upack_3-4.4.3.jar\\njar-deps-SIO6qJ/org.msgpack.msgpack-core-0.9.10.jar\\njar-deps-SODfAE/io.appthreat.c2cpg_3-2.5.24.jar\\njar-deps-SXuYeZ/com.typesafe.config-1.4.9.jar\\njar-deps-SuewLY/org.soot-oss.soot-4.7.1.jar\\njar-deps-T1Vpaw/com.google.guava.failureaccess-1.0.3.jar\\njar-deps-TuI83V/org.eclipse.platform.org.eclipse.core.runtime-3.34.200.jar\\njar-deps-U7tHeb/net.sf.trove4j.core-3.1.0.jar\\njar-deps-VRz34r/net.lingala.zip4j.zip4j-2.11.6.jar\\njar-deps-VULP3f/io.appthreat.cpg2-protos_3-2.1.6.jar\\njar-deps-W1wRPH/org.scala-sbt.compiler-interface-1.9.6.jar\\njar-deps-W75SBF/org.ow2.asm.asm-9.10.1.jar\\njar-deps-WfyiSR/org.antlr.antlr4-runtime-4.13.2.jar\\njar-deps-WnV5Oh/io.circe.circe-parser_3-0.14.15.jar\\njar-deps-XSjH3L/org.jspecify.jspecify-1.0.0.jar\\njar-deps-Xd2urW/com.google.protobuf.protobuf-java-3.25.8.jar\\njar-deps-XvEP7b/org.typelevel.jawn-parser_3-1.6.0.jar\\njar-deps-YW1kzu/org.scala-lang.modules.scala-parallel-collections_3-1.2.0.jar\\njar-deps-Ya6rzs/org.checkerframework.checker-qual-3.55.1.jar\\njar-deps-ZuC4S3/io.appthreat.cpg2-domain-classes_3-2.1.6.jar\\njar-deps-aMFnp0/org.projectlombok.lombok-1.18.46.jar\\njar-deps-bMFfTE/org.typelevel.cats-kernel_3-2.13.0.jar\\njar-deps-bT8h89/org.scala-lang.scala3-interfaces-3.4.1.jar\\njar-deps-cf8Hty/org.ow2.asm.asm-commons-9.9.1.jar\\njar-deps-dI5HEt/io.appthreat.odb2-core_3-2.2.1.jar\\njar-deps-eVhluE/commons-io.commons-io-2.22.0.jar\\njar-deps-ezezun/io.appthreat.dataflowengineoss_3-2.5.24.jar\\njar-deps-f4BeiR/io.appthreat.odb2-formats_3-2.2.1.jar\\njar-deps-fKLIk0/com.google.j2objc.j2objc-annotations-3.1.jar\\njar-deps-flwDEK/io.appthreat.cpg2_3-2.1.6.jar\\njar-deps-g1PQ66/com.github.pathikrit.better-files_3-3.9.2.jar\\njar-deps-hvc66d/org.soot-oss.axml-2.1.4.jar\\njar-deps-i64Paf/org.jline.jline-terminal-3.19.0.jar\\njar-deps-ij9ahr/org.javassist.javassist-3.31.0-GA.jar\\njar-deps-kFy3U1/org.scala-lang.scala-library-3.8.4.jar\\njar-deps-nZisjr/org.eclipse.cdt.core_9.3.100.202512101642.jar\\njar-deps-nnWrj0/com.google.guava.guava-33.6.0-jre.jar\\njar-deps-oBtdaw/com.google.code.findbugs.jsr305-3.0.2.jar\\njar-deps-pdymQm/org.scala-lang.tasty-core_3-3.4.1.jar\\njar-deps-pgETBv/io.appthreat.ruby2atom_3-2.5.24.jar\\njar-deps-qRi8uS/com.github.scopt.scopt_3-4.1.0.jar\\njar-deps-riNd8W/org.scala-lang.modules.scala-parser-combinators_3-2.4.0.jar\\njar-deps-s6TGdU/org.eclipse.platform.org.eclipse.equinox.common-3.20.400.jar\\njar-deps-t4hBGm/jakarta.annotation.jakarta.annotation-api-3.0.0.jar\\njar-deps-uKhCXf/org.eclipse.platform.org.eclipse.core.jobs-3.15.700.jar\\njar-deps-yEWFWB/io.appthreat.jimple2cpg_3-2.5.24.jar\\njar-deps-yGuuR5/io.appthreat.atom-2.5.6.jar\\njar-deps-yHaytl/com.google.errorprone.error_prone_annotations-2.47.0.jar\\njar-deps-zKfMF6/org.jline.jline-reader-3.19.0.jar\\nrequirements-dev.txt\\nrequirements.txt\\ntools/inventory/package-lock.json"
+        "value": ".github/workflows/sbom-generation.yml\\n.venv/lib/python3.15/site-packages/annotated_doc-0.0.7.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/annotated_types-0.8.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/anyio-4.16.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/authlib-1.9.11.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/boolean_py-5.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cachecontrol-0.15.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/certifi-2026.11.20.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cffi-2.1.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/charset_normalizer-3.5.3.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/click-8.5.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cryptography-51.0.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cyclonedx_python_lib-11.14.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/defusedxml-0.7.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/fastapi-0.167.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/filelock-4.4.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/h11-0.16.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/httpcore-1.0.9.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/httpx-0.29.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/idna-3.21.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/iniconfig-2.3.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/itsdangerous-2.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/jinja2-3.1.6.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/joserfc-1.8.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/license_expression-30.4.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/markdown_it_py-4.3.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/markupsafe-3.0.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/mdurl-0.1.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/msgpack-1.2.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/opentelemetry_api-1.46.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/packageurl_python-0.17.6.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/packaging-26.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/paho_mqtt-2.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip-26.3.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip_api-0.0.35.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip_audit-2.10.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip_requirements_parser-32.0.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/platformdirs-4.14.10.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pluggy-1.7.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/psutil-7.2.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/py_serializable-2.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pycparser-3.12.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pydantic-2.14.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pydantic_core-2.50.5.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pydantic_settings-2.16.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pygments-2.21.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pyparsing-3.3.3.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pyroute2-0.9.7.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pytest-9.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/python_dotenv-1.2.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/python_multipart-0.0.34.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pyyaml-6.0.3.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/requests-2.34.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/rich-15.0.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/sortedcontainers-2.4.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/starlette-1.10.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/tomli-2.5.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/tomli_w-1.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/truststore-0.10.5.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/typing_extensions-4.16.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/typing_inspection-0.4.5.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/urllib3-2.8.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/uvicorn-0.56.0.dist-info/METADATA\\napp/static/vendor/package-lock.json\\njar-deps-0lqFe3/com.google.errorprone.error_prone_annotations-2.47.0.jar\\njar-deps-1GAE75/org.slf4j.slf4j-api-2.0.18.jar\\njar-deps-1WQpcU/org.checkerframework.checker-qual-3.55.1.jar\\njar-deps-3AeQa5/net.java.dev.jna.jna-5.18.1.jar\\njar-deps-3O5HAn/io.appthreat.cpg2_3-2.1.6.jar\\njar-deps-42Zjqu/org.antlr.antlr4-runtime-4.13.2.jar\\njar-deps-43mafI/net.java.dev.jna.jna-platform-5.18.1.jar\\njar-deps-5PV2hQ/com.github.scopt.scopt_3-4.1.0.jar\\njar-deps-7CfeRf/com.michaelpollmeier.versionsort-1.0.17.jar\\njar-deps-7e943a/org.eclipse.platform.org.eclipse.core.jobs-3.15.700.jar\\njar-deps-8Ipapt/io.appthreat.c2cpg_3-2.5.24.jar\\njar-deps-9YxCjp/io.appthreat.odb2-traversal_3-2.2.1.jar\\njar-deps-9ewxsR/org.ow2.asm.asm-tree-9.10.1.jar\\njar-deps-9mUKGt/org.eclipse.platform.org.eclipse.osgi-3.24.200.jar\\njar-deps-9pzcIj/io.appthreat.odb2-formats_3-2.2.1.jar\\njar-deps-ABwmoL/io.appthreat.ruby2atom_3-2.5.24.jar\\njar-deps-B8ugDJ/com.github.javaparser.javaparser-symbol-solver-core-3.28.2.jar\\njar-deps-BAC0W4/io.appthreat.javasrc2cpg_3-2.5.24.jar\\njar-deps-BRMget/com.github.pathikrit.better-files_3-3.9.2.jar\\njar-deps-Bzihu7/org.msgpack.msgpack-core-0.9.10.jar\\njar-deps-D2aNJU/org.slf4j.slf4j-nop-2.0.18.jar\\njar-deps-Dn7vVL/org.projectlombok.lombok-1.18.46.jar\\njar-deps-E0064x/io.appthreat.cpg2-domain-classes_3-2.1.6.jar\\njar-deps-EJJ4h6/org.soot-oss.heros-1.2.4.jar\\njar-deps-ETPp4m/org.ow2.asm.asm-util-9.10.1.jar\\njar-deps-FIYOcS/org.osgi.osgi.annotation-8.0.1.jar\\njar-deps-FdjAzQ/net.sf.trove4j.core-3.1.0.jar\\njar-deps-G03MTT/org.ow2.asm.asm-9.10.1.jar\\njar-deps-G7Ax3B/org.scala-lang.modules.scala-parallel-collections_3-1.2.0.jar\\njar-deps-GE9aic/org.javassist.javassist-3.31.0-GA.jar\\njar-deps-HnVj5h/com.github.javaparser.javaparser-core-3.28.2.jar\\njar-deps-IMkZTj/org.typelevel.jawn-parser_3-1.6.0.jar\\njar-deps-MS3shw/io.circe.circe-numbers_3-0.14.15.jar\\njar-deps-NkeT1B/io.appthreat.pysrc2cpg_3-2.5.24.jar\\njar-deps-OHemeN/com.lihaoyi.ujson_3-4.4.3.jar\\njar-deps-OLx191/org.ow2.asm.asm-commons-9.9.1.jar\\njar-deps-PZmqNA/com.google.code.findbugs.jsr305-3.0.2.jar\\njar-deps-SJkGz4/commons-io.commons-io-2.22.0.jar\\njar-deps-SWwYbC/io.circe.circe-parser_3-0.14.15.jar\\njar-deps-SsiXtK/io.appthreat.semanticcpg_3-2.5.24.jar\\njar-deps-U7afqr/io.appthreat.x2cpg_3-2.5.24.jar\\njar-deps-Vfrpo8/org.ow2.asm.asm-analysis-9.10.1.jar\\njar-deps-WZok1A/org.scala-lang.modules.scala-parser-combinators_3-2.4.0.jar\\njar-deps-WfPMo8/org.scala-sbt.compiler-interface-1.9.6.jar\\njar-deps-XEtwSW/org.jline.jline-terminal-3.19.0.jar\\njar-deps-XFbTH0/org.scala-lang.scala3-interfaces-3.4.1.jar\\njar-deps-YCS4ks/com.lihaoyi.upack_3-4.4.3.jar\\njar-deps-aGpYaO/com.h2database.h2-mvstore-2.4.240.jar\\njar-deps-aavTks/org.eclipse.platform.org.eclipse.equinox.common-3.20.400.jar\\njar-deps-amMTLU/com.google.guava.guava-33.6.0-jre.jar\\njar-deps-av5sFw/com.google.j2objc.j2objc-annotations-3.1.jar\\njar-deps-b7eSN1/org.jspecify.jspecify-1.0.0.jar\\njar-deps-bEIYU2/org.soot-oss.soot-4.7.1.jar\\njar-deps-c4ozot/org.soot-oss.axml-2.1.4.jar\\njar-deps-cXQ80L/net.lingala.zip4j.zip4j-2.11.6.jar\\njar-deps-cyqAX8/org.jline.jline-reader-3.19.0.jar\\njar-deps-d5Jcxh/com.google.guava.failureaccess-1.0.3.jar\\njar-deps-e5spwU/io.appthreat.cpg2-protos_3-2.1.6.jar\\njar-deps-e6U4Gw/jakarta.annotation.jakarta.annotation-api-3.0.0.jar\\njar-deps-eXpYuY/com.lihaoyi.upickle-core_3-4.4.3.jar\\njar-deps-fz7ooG/org.scala-lang.modules.scala-collection-compat_3-2.8.1.jar\\njar-deps-g5NUmZ/com.google.guava.listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar\\njar-deps-gIU4z6/io.circe.circe-jawn_3-0.14.15.jar\\njar-deps-gkLHgM/com.lihaoyi.geny_3-1.1.1.jar\\njar-deps-gmB47Q/io.appthreat.jimple2cpg_3-2.5.24.jar\\njar-deps-grCWm0/org.scala-sbt.util-interface-1.9.8.jar\\njar-deps-hSFSZL/org.jline.jline-terminal-jna-3.19.0.jar\\njar-deps-hUNg7l/io.appthreat.php2atom_3-2.5.24.jar\\njar-deps-i4mzRr/com.typesafe.config-1.4.9.jar\\njar-deps-iMHSJu/org.scala-lang.modules.scala-asm-9.9.0-scala-1.jar\\njar-deps-iddDai/io.appthreat.dataflowengineoss_3-2.5.24.jar\\njar-deps-jbVQmz/org.osgi.org.osgi.service.prefs-1.1.2.jar\\njar-deps-kbxHlM/io.appthreat.odb2-core_3-2.2.1.jar\\njar-deps-keCwWJ/io.circe.circe-generic_3-0.14.15.jar\\njar-deps-kpuuUO/org.eclipse.platform.org.eclipse.core.runtime-3.34.200.jar\\njar-deps-m4i7k3/com.lihaoyi.upickle-implicits_3-4.4.3.jar\\njar-deps-nqI3PS/org.scala-lang.scala-library-3.8.4.jar\\njar-deps-oeSbqT/io.appthreat.atom-2.5.6.jar\\njar-deps-pULSHK/org.scala-lang.tasty-core_3-3.4.1.jar\\njar-deps-plOj1u/com.android.tools.smali.smali-dexlib2-3.0.9.jar\\njar-deps-r7kLiS/org.eclipse.cdt.core_9.3.100.202512101642.jar\\njar-deps-sXH55c/org.typelevel.cats-kernel_3-2.13.0.jar\\njar-deps-tRHy0Z/com.thoughtworks.paranamer.paranamer-2.8.jar\\njar-deps-uU48bg/io.circe.circe-core_3-0.14.15.jar\\njar-deps-xSIWtG/com.google.protobuf.protobuf-java-3.25.8.jar\\njar-deps-xVVaIv/org.typelevel.cats-core_3-2.13.0.jar\\njar-deps-y9Y9S7/com.lihaoyi.upickle_3-4.4.3.jar\\njar-deps-z46Mwk/org.scala-lang.scala3-library_3-3.8.4.jar\\njar-deps-zUE04H/io.appthreat.jssrc2cpg_3-2.5.24.jar\\nrequirements-dev.txt\\nrequirements.txt\\ntools/inventory/package-lock.json"
       }
     ]
   },
@@ -23519,7 +23519,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-5MnMay/com.android.tools.smali.smali-dexlib2-3.0.9.jar"
+          "value": "jar-deps-plOj1u/com.android.tools.smali.smali-dexlib2-3.0.9.jar"
         },
         {
           "name": "Namespaces",
@@ -23550,7 +23550,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-NUJZxj/com.github.javaparser.javaparser-core-3.28.2.jar"
+          "value": "jar-deps-HnVj5h/com.github.javaparser.javaparser-core-3.28.2.jar"
         },
         {
           "name": "Namespaces",
@@ -23581,7 +23581,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-LDxVJQ/com.github.javaparser.javaparser-symbol-solver-core-3.28.2.jar"
+          "value": "jar-deps-B8ugDJ/com.github.javaparser.javaparser-symbol-solver-core-3.28.2.jar"
         },
         {
           "name": "Namespaces",
@@ -23612,7 +23612,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-g1PQ66/com.github.pathikrit.better-files_3-3.9.2.jar"
+          "value": "jar-deps-BRMget/com.github.pathikrit.better-files_3-3.9.2.jar"
         },
         {
           "name": "Namespaces",
@@ -23622,11 +23622,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "com.github.pathikrit.better-files_3-3.9.2.jar"
             }
           ]
@@ -23643,7 +23643,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-qRi8uS/com.github.scopt.scopt_3-4.1.0.jar"
+          "value": "jar-deps-5PV2hQ/com.github.scopt.scopt_3-4.1.0.jar"
         },
         {
           "name": "Namespaces",
@@ -23653,11 +23653,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "com.github.scopt.scopt_3-4.1.0.jar"
             }
           ]
@@ -23674,7 +23674,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-oBtdaw/com.google.code.findbugs.jsr305-3.0.2.jar"
+          "value": "jar-deps-PZmqNA/com.google.code.findbugs.jsr305-3.0.2.jar"
         },
         {
           "name": "Namespaces",
@@ -23705,7 +23705,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-yHaytl/com.google.errorprone.error_prone_annotations-2.47.0.jar"
+          "value": "jar-deps-0lqFe3/com.google.errorprone.error_prone_annotations-2.47.0.jar"
         },
         {
           "name": "Namespaces",
@@ -23736,7 +23736,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-T1Vpaw/com.google.guava.failureaccess-1.0.3.jar"
+          "value": "jar-deps-d5Jcxh/com.google.guava.failureaccess-1.0.3.jar"
         },
         {
           "name": "Namespaces",
@@ -23767,7 +23767,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-nnWrj0/com.google.guava.guava-33.6.0-jre.jar"
+          "value": "jar-deps-amMTLU/com.google.guava.guava-33.6.0-jre.jar"
         },
         {
           "name": "Namespaces",
@@ -23798,7 +23798,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-PxDeF0/com.google.guava.listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
+          "value": "jar-deps-g5NUmZ/com.google.guava.listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
         }
       ],
       "evidence": {
@@ -23825,7 +23825,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-fKLIk0/com.google.j2objc.j2objc-annotations-3.1.jar"
+          "value": "jar-deps-av5sFw/com.google.j2objc.j2objc-annotations-3.1.jar"
         },
         {
           "name": "Namespaces",
@@ -23856,7 +23856,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-Xd2urW/com.google.protobuf.protobuf-java-3.25.8.jar"
+          "value": "jar-deps-xSIWtG/com.google.protobuf.protobuf-java-3.25.8.jar"
         },
         {
           "name": "Namespaces",
@@ -23866,11 +23866,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "com.google.protobuf.protobuf-java-3.25.8.jar"
             }
           ]
@@ -23887,7 +23887,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-OL8yri/com.h2database.h2-mvstore-2.4.240.jar"
+          "value": "jar-deps-aGpYaO/com.h2database.h2-mvstore-2.4.240.jar"
         },
         {
           "name": "Namespaces",
@@ -23897,11 +23897,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "com.h2database.h2-mvstore-2.4.240.jar"
             }
           ]
@@ -23918,7 +23918,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-CbqxLn/com.lihaoyi.geny_3-1.1.1.jar"
+          "value": "jar-deps-gkLHgM/com.lihaoyi.geny_3-1.1.1.jar"
         },
         {
           "name": "Namespaces",
@@ -23949,7 +23949,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-CiZLIO/com.lihaoyi.ujson_3-4.4.3.jar"
+          "value": "jar-deps-OHemeN/com.lihaoyi.ujson_3-4.4.3.jar"
         },
         {
           "name": "Namespaces",
@@ -23959,11 +23959,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "com.lihaoyi.ujson_3-4.4.3.jar"
             }
           ]
@@ -23980,7 +23980,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-RV3ywM/com.lihaoyi.upack_3-4.4.3.jar"
+          "value": "jar-deps-YCS4ks/com.lihaoyi.upack_3-4.4.3.jar"
         },
         {
           "name": "Namespaces",
@@ -23990,11 +23990,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "com.lihaoyi.upack_3-4.4.3.jar"
             }
           ]
@@ -24011,7 +24011,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-QucUoc/com.lihaoyi.upickle-core_3-4.4.3.jar"
+          "value": "jar-deps-eXpYuY/com.lihaoyi.upickle-core_3-4.4.3.jar"
         },
         {
           "name": "Namespaces",
@@ -24021,11 +24021,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "com.lihaoyi.upickle-core_3-4.4.3.jar"
             }
           ]
@@ -24042,7 +24042,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-2ayTto/com.lihaoyi.upickle-implicits_3-4.4.3.jar"
+          "value": "jar-deps-m4i7k3/com.lihaoyi.upickle-implicits_3-4.4.3.jar"
         },
         {
           "name": "Namespaces",
@@ -24052,11 +24052,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "com.lihaoyi.upickle-implicits_3-4.4.3.jar"
             }
           ]
@@ -24073,7 +24073,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-7s1ROh/com.lihaoyi.upickle_3-4.4.3.jar"
+          "value": "jar-deps-y9Y9S7/com.lihaoyi.upickle_3-4.4.3.jar"
         },
         {
           "name": "Namespaces",
@@ -24083,11 +24083,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "com.lihaoyi.upickle_3-4.4.3.jar"
             }
           ]
@@ -24104,7 +24104,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-AFVAWy/com.michaelpollmeier.versionsort-1.0.17.jar"
+          "value": "jar-deps-7CfeRf/com.michaelpollmeier.versionsort-1.0.17.jar"
         },
         {
           "name": "Namespaces",
@@ -24114,11 +24114,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "com.michaelpollmeier.versionsort-1.0.17.jar"
             }
           ]
@@ -24135,7 +24135,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-8K2fHT/com.thoughtworks.paranamer.paranamer-2.8.jar"
+          "value": "jar-deps-tRHy0Z/com.thoughtworks.paranamer.paranamer-2.8.jar"
         },
         {
           "name": "Namespaces",
@@ -24166,7 +24166,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-SXuYeZ/com.typesafe.config-1.4.9.jar"
+          "value": "jar-deps-i4mzRr/com.typesafe.config-1.4.9.jar"
         },
         {
           "name": "Namespaces",
@@ -24176,11 +24176,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "com.typesafe.config-1.4.9.jar"
             }
           ]
@@ -24197,7 +24197,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-eVhluE/commons-io.commons-io-2.22.0.jar"
+          "value": "jar-deps-SJkGz4/commons-io.commons-io-2.22.0.jar"
         },
         {
           "name": "Namespaces",
@@ -24228,7 +24228,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-yGuuR5/io.appthreat.atom-2.5.6.jar"
+          "value": "jar-deps-oeSbqT/io.appthreat.atom-2.5.6.jar"
         },
         {
           "name": "Namespaces",
@@ -24259,7 +24259,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-SODfAE/io.appthreat.c2cpg_3-2.5.24.jar"
+          "value": "jar-deps-8Ipapt/io.appthreat.c2cpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24290,7 +24290,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-ZuC4S3/io.appthreat.cpg2-domain-classes_3-2.1.6.jar"
+          "value": "jar-deps-E0064x/io.appthreat.cpg2-domain-classes_3-2.1.6.jar"
         },
         {
           "name": "Namespaces",
@@ -24321,7 +24321,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-VULP3f/io.appthreat.cpg2-protos_3-2.1.6.jar"
+          "value": "jar-deps-e5spwU/io.appthreat.cpg2-protos_3-2.1.6.jar"
         },
         {
           "name": "Namespaces",
@@ -24352,7 +24352,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-flwDEK/io.appthreat.cpg2_3-2.1.6.jar"
+          "value": "jar-deps-3O5HAn/io.appthreat.cpg2_3-2.1.6.jar"
         },
         {
           "name": "Namespaces",
@@ -24383,7 +24383,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-ezezun/io.appthreat.dataflowengineoss_3-2.5.24.jar"
+          "value": "jar-deps-iddDai/io.appthreat.dataflowengineoss_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24414,7 +24414,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-RTxxsP/io.appthreat.javasrc2cpg_3-2.5.24.jar"
+          "value": "jar-deps-BAC0W4/io.appthreat.javasrc2cpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24445,7 +24445,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-yEWFWB/io.appthreat.jimple2cpg_3-2.5.24.jar"
+          "value": "jar-deps-gmB47Q/io.appthreat.jimple2cpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24476,7 +24476,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-OTOSkS/io.appthreat.jssrc2cpg_3-2.5.24.jar"
+          "value": "jar-deps-zUE04H/io.appthreat.jssrc2cpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24507,7 +24507,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-dI5HEt/io.appthreat.odb2-core_3-2.2.1.jar"
+          "value": "jar-deps-kbxHlM/io.appthreat.odb2-core_3-2.2.1.jar"
         },
         {
           "name": "Namespaces",
@@ -24538,7 +24538,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-f4BeiR/io.appthreat.odb2-formats_3-2.2.1.jar"
+          "value": "jar-deps-9pzcIj/io.appthreat.odb2-formats_3-2.2.1.jar"
         },
         {
           "name": "Namespaces",
@@ -24569,7 +24569,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-7DVKOe/io.appthreat.odb2-traversal_3-2.2.1.jar"
+          "value": "jar-deps-9YxCjp/io.appthreat.odb2-traversal_3-2.2.1.jar"
         },
         {
           "name": "Namespaces",
@@ -24600,7 +24600,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-8JlFtZ/io.appthreat.php2atom_3-2.5.24.jar"
+          "value": "jar-deps-hUNg7l/io.appthreat.php2atom_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24631,7 +24631,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-3XmBy1/io.appthreat.pysrc2cpg_3-2.5.24.jar"
+          "value": "jar-deps-NkeT1B/io.appthreat.pysrc2cpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24662,7 +24662,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-pgETBv/io.appthreat.ruby2atom_3-2.5.24.jar"
+          "value": "jar-deps-ABwmoL/io.appthreat.ruby2atom_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24693,7 +24693,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-9Spll0/io.appthreat.semanticcpg_3-2.5.24.jar"
+          "value": "jar-deps-SsiXtK/io.appthreat.semanticcpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24724,7 +24724,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-MBfYz5/io.appthreat.x2cpg_3-2.5.24.jar"
+          "value": "jar-deps-U7afqr/io.appthreat.x2cpg_3-2.5.24.jar"
         },
         {
           "name": "Namespaces",
@@ -24755,7 +24755,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-GsRqHH/io.circe.circe-core_3-0.14.15.jar"
+          "value": "jar-deps-uU48bg/io.circe.circe-core_3-0.14.15.jar"
         },
         {
           "name": "Namespaces",
@@ -24765,11 +24765,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "io.circe.circe-core_3-0.14.15.jar"
             }
           ]
@@ -24786,7 +24786,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-Id38nb/io.circe.circe-generic_3-0.14.15.jar"
+          "value": "jar-deps-keCwWJ/io.circe.circe-generic_3-0.14.15.jar"
         },
         {
           "name": "Namespaces",
@@ -24796,11 +24796,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "io.circe.circe-generic_3-0.14.15.jar"
             }
           ]
@@ -24817,7 +24817,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-HRxLuS/io.circe.circe-jawn_3-0.14.15.jar"
+          "value": "jar-deps-gIU4z6/io.circe.circe-jawn_3-0.14.15.jar"
         },
         {
           "name": "Namespaces",
@@ -24827,11 +24827,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "io.circe.circe-jawn_3-0.14.15.jar"
             }
           ]
@@ -24848,7 +24848,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-Df0Jow/io.circe.circe-numbers_3-0.14.15.jar"
+          "value": "jar-deps-MS3shw/io.circe.circe-numbers_3-0.14.15.jar"
         },
         {
           "name": "Namespaces",
@@ -24858,11 +24858,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "io.circe.circe-numbers_3-0.14.15.jar"
             }
           ]
@@ -24879,7 +24879,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-WnV5Oh/io.circe.circe-parser_3-0.14.15.jar"
+          "value": "jar-deps-SWwYbC/io.circe.circe-parser_3-0.14.15.jar"
         },
         {
           "name": "Namespaces",
@@ -24889,11 +24889,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "io.circe.circe-parser_3-0.14.15.jar"
             }
           ]
@@ -24910,7 +24910,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-t4hBGm/jakarta.annotation.jakarta.annotation-api-3.0.0.jar"
+          "value": "jar-deps-e6U4Gw/jakarta.annotation.jakarta.annotation-api-3.0.0.jar"
         },
         {
           "name": "Namespaces",
@@ -24941,7 +24941,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-I8NLGS/net.java.dev.jna.jna-5.18.1.jar"
+          "value": "jar-deps-3AeQa5/net.java.dev.jna.jna-5.18.1.jar"
         },
         {
           "name": "Namespaces",
@@ -24951,11 +24951,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "net.java.dev.jna.jna-5.18.1.jar"
             }
           ]
@@ -24972,7 +24972,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-GRKDhj/net.java.dev.jna.jna-platform-5.18.1.jar"
+          "value": "jar-deps-43mafI/net.java.dev.jna.jna-platform-5.18.1.jar"
         },
         {
           "name": "Namespaces",
@@ -24982,11 +24982,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "net.java.dev.jna.jna-platform-5.18.1.jar"
             }
           ]
@@ -25003,7 +25003,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-VRz34r/net.lingala.zip4j.zip4j-2.11.6.jar"
+          "value": "jar-deps-cXQ80L/net.lingala.zip4j.zip4j-2.11.6.jar"
         },
         {
           "name": "Namespaces",
@@ -25034,7 +25034,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-U7tHeb/net.sf.trove4j.core-3.1.0.jar"
+          "value": "jar-deps-FdjAzQ/net.sf.trove4j.core-3.1.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25044,11 +25044,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "filename",
+              "confidence": 0.3,
               "value": "net.sf.trove4j.core-3.1.0.jar"
             }
           ]
@@ -25065,7 +25065,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-WfyiSR/org.antlr.antlr4-runtime-4.13.2.jar"
+          "value": "jar-deps-42Zjqu/org.antlr.antlr4-runtime-4.13.2.jar"
         },
         {
           "name": "Namespaces",
@@ -25096,7 +25096,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-Ya6rzs/org.checkerframework.checker-qual-3.55.1.jar"
+          "value": "jar-deps-1WQpcU/org.checkerframework.checker-qual-3.55.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25106,11 +25106,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.checkerframework.checker-qual-3.55.1.jar"
             }
           ]
@@ -25127,7 +25127,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-nZisjr/org.eclipse.cdt.core_9.3.100.202512101642.jar"
+          "value": "jar-deps-r7kLiS/org.eclipse.cdt.core_9.3.100.202512101642.jar"
         },
         {
           "name": "Namespaces",
@@ -25158,7 +25158,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-uKhCXf/org.eclipse.platform.org.eclipse.core.jobs-3.15.700.jar"
+          "value": "jar-deps-7e943a/org.eclipse.platform.org.eclipse.core.jobs-3.15.700.jar"
         },
         {
           "name": "Namespaces",
@@ -25168,11 +25168,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "filename",
+              "confidence": 0.3,
               "value": "org.eclipse.platform.org.eclipse.core.jobs-3.15.700.jar"
             }
           ]
@@ -25189,7 +25189,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-TuI83V/org.eclipse.platform.org.eclipse.core.runtime-3.34.200.jar"
+          "value": "jar-deps-kpuuUO/org.eclipse.platform.org.eclipse.core.runtime-3.34.200.jar"
         },
         {
           "name": "Namespaces",
@@ -25199,11 +25199,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "filename",
+              "confidence": 0.3,
               "value": "org.eclipse.platform.org.eclipse.core.runtime-3.34.200.jar"
             }
           ]
@@ -25220,7 +25220,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-s6TGdU/org.eclipse.platform.org.eclipse.equinox.common-3.20.400.jar"
+          "value": "jar-deps-aavTks/org.eclipse.platform.org.eclipse.equinox.common-3.20.400.jar"
         },
         {
           "name": "Namespaces",
@@ -25230,11 +25230,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "filename",
+              "confidence": 0.3,
               "value": "org.eclipse.platform.org.eclipse.equinox.common-3.20.400.jar"
             }
           ]
@@ -25251,7 +25251,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-Hhs0Ku/org.eclipse.platform.org.eclipse.osgi-3.24.200.jar"
+          "value": "jar-deps-9mUKGt/org.eclipse.platform.org.eclipse.osgi-3.24.200.jar"
         },
         {
           "name": "Namespaces",
@@ -25261,11 +25261,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "filename",
+              "confidence": 0.3,
               "value": "org.eclipse.platform.org.eclipse.osgi-3.24.200.jar"
             }
           ]
@@ -25282,7 +25282,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-ij9ahr/org.javassist.javassist-3.31.0-GA.jar"
+          "value": "jar-deps-GE9aic/org.javassist.javassist-3.31.0-GA.jar"
         },
         {
           "name": "Namespaces",
@@ -25313,7 +25313,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-zKfMF6/org.jline.jline-reader-3.19.0.jar"
+          "value": "jar-deps-cyqAX8/org.jline.jline-reader-3.19.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25344,7 +25344,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-i64Paf/org.jline.jline-terminal-3.19.0.jar"
+          "value": "jar-deps-XEtwSW/org.jline.jline-terminal-3.19.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25375,7 +25375,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-AxKOyE/org.jline.jline-terminal-jna-3.19.0.jar"
+          "value": "jar-deps-hSFSZL/org.jline.jline-terminal-jna-3.19.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25406,7 +25406,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-XSjH3L/org.jspecify.jspecify-1.0.0.jar"
+          "value": "jar-deps-b7eSN1/org.jspecify.jspecify-1.0.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25416,11 +25416,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.jspecify.jspecify-1.0.0.jar"
             }
           ]
@@ -25437,7 +25437,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-SIO6qJ/org.msgpack.msgpack-core-0.9.10.jar"
+          "value": "jar-deps-Bzihu7/org.msgpack.msgpack-core-0.9.10.jar"
         },
         {
           "name": "Namespaces",
@@ -25447,11 +25447,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.msgpack.msgpack-core-0.9.10.jar"
             }
           ]
@@ -25468,7 +25468,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-N6uElh/org.osgi.org.osgi.service.prefs-1.1.2.jar"
+          "value": "jar-deps-jbVQmz/org.osgi.org.osgi.service.prefs-1.1.2.jar"
         },
         {
           "name": "Namespaces",
@@ -25499,7 +25499,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-Fn9wiW/org.osgi.osgi.annotation-8.0.1.jar"
+          "value": "jar-deps-FIYOcS/org.osgi.osgi.annotation-8.0.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25530,7 +25530,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-W75SBF/org.ow2.asm.asm-9.10.1.jar"
+          "value": "jar-deps-G03MTT/org.ow2.asm.asm-9.10.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25540,11 +25540,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.ow2.asm.asm-9.10.1.jar"
             }
           ]
@@ -25561,7 +25561,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-Is3hY7/org.ow2.asm.asm-analysis-9.10.1.jar"
+          "value": "jar-deps-Vfrpo8/org.ow2.asm.asm-analysis-9.10.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25571,11 +25571,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.ow2.asm.asm-analysis-9.10.1.jar"
             }
           ]
@@ -25592,7 +25592,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-cf8Hty/org.ow2.asm.asm-commons-9.9.1.jar"
+          "value": "jar-deps-OLx191/org.ow2.asm.asm-commons-9.9.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25602,11 +25602,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.ow2.asm.asm-commons-9.9.1.jar"
             }
           ]
@@ -25623,7 +25623,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-G20Og4/org.ow2.asm.asm-tree-9.10.1.jar"
+          "value": "jar-deps-9ewxsR/org.ow2.asm.asm-tree-9.10.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25633,11 +25633,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.ow2.asm.asm-tree-9.10.1.jar"
             }
           ]
@@ -25654,7 +25654,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-7Zy0sV/org.ow2.asm.asm-util-9.10.1.jar"
+          "value": "jar-deps-ETPp4m/org.ow2.asm.asm-util-9.10.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25664,11 +25664,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.ow2.asm.asm-util-9.10.1.jar"
             }
           ]
@@ -25685,7 +25685,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-aMFnp0/org.projectlombok.lombok-1.18.46.jar"
+          "value": "jar-deps-Dn7vVL/org.projectlombok.lombok-1.18.46.jar"
         },
         {
           "name": "Namespaces",
@@ -25695,11 +25695,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "filename",
+              "confidence": 0.3,
               "value": "org.projectlombok.lombok-1.18.46.jar"
             }
           ]
@@ -25716,7 +25716,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-1hm3Zv/org.scala-lang.modules.scala-asm-9.9.0-scala-1.jar"
+          "value": "jar-deps-iMHSJu/org.scala-lang.modules.scala-asm-9.9.0-scala-1.jar"
         },
         {
           "name": "Namespaces",
@@ -25726,11 +25726,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "filename",
+              "confidence": 0.3,
               "value": "org.scala-lang.modules.scala-asm-9.9.0-scala-1.jar"
             }
           ]
@@ -25747,7 +25747,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-DHfwYK/org.scala-lang.modules.scala-collection-compat_3-2.8.1.jar"
+          "value": "jar-deps-fz7ooG/org.scala-lang.modules.scala-collection-compat_3-2.8.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25757,11 +25757,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.scala-lang.modules.scala-collection-compat_3-2.8.1.jar"
             }
           ]
@@ -25778,7 +25778,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-YW1kzu/org.scala-lang.modules.scala-parallel-collections_3-1.2.0.jar"
+          "value": "jar-deps-G7Ax3B/org.scala-lang.modules.scala-parallel-collections_3-1.2.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25788,11 +25788,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.scala-lang.modules.scala-parallel-collections_3-1.2.0.jar"
             }
           ]
@@ -25809,7 +25809,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-riNd8W/org.scala-lang.modules.scala-parser-combinators_3-2.4.0.jar"
+          "value": "jar-deps-WZok1A/org.scala-lang.modules.scala-parser-combinators_3-2.4.0.jar"
         },
         {
           "name": "Namespaces",
@@ -25819,11 +25819,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.scala-lang.modules.scala-parser-combinators_3-2.4.0.jar"
             }
           ]
@@ -25840,7 +25840,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-kFy3U1/org.scala-lang.scala-library-3.8.4.jar"
+          "value": "jar-deps-nqI3PS/org.scala-lang.scala-library-3.8.4.jar"
         },
         {
           "name": "Namespaces",
@@ -25850,11 +25850,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.scala-lang.scala-library-3.8.4.jar"
             }
           ]
@@ -25871,7 +25871,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-bT8h89/org.scala-lang.scala3-interfaces-3.4.1.jar"
+          "value": "jar-deps-XFbTH0/org.scala-lang.scala3-interfaces-3.4.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25881,11 +25881,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.scala-lang.scala3-interfaces-3.4.1.jar"
             }
           ]
@@ -25902,17 +25902,17 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-DZ8PEJ/org.scala-lang.scala3-library_3-3.8.4.jar"
+          "value": "jar-deps-z46Mwk/org.scala-lang.scala3-library_3-3.8.4.jar"
         }
       ],
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.scala-lang.scala3-library_3-3.8.4.jar"
             }
           ]
@@ -25929,7 +25929,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-pdymQm/org.scala-lang.tasty-core_3-3.4.1.jar"
+          "value": "jar-deps-pULSHK/org.scala-lang.tasty-core_3-3.4.1.jar"
         },
         {
           "name": "Namespaces",
@@ -25960,7 +25960,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-W1wRPH/org.scala-sbt.compiler-interface-1.9.6.jar"
+          "value": "jar-deps-WfPMo8/org.scala-sbt.compiler-interface-1.9.6.jar"
         },
         {
           "name": "Namespaces",
@@ -25970,11 +25970,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.scala-sbt.compiler-interface-1.9.6.jar"
             }
           ]
@@ -25991,7 +25991,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-PfsTBc/org.scala-sbt.util-interface-1.9.8.jar"
+          "value": "jar-deps-grCWm0/org.scala-sbt.util-interface-1.9.8.jar"
         },
         {
           "name": "Namespaces",
@@ -26022,7 +26022,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-CNtool/org.slf4j.slf4j-api-2.0.18.jar"
+          "value": "jar-deps-1GAE75/org.slf4j.slf4j-api-2.0.18.jar"
         },
         {
           "name": "Namespaces",
@@ -26053,7 +26053,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-8Kymbe/org.slf4j.slf4j-nop-2.0.18.jar"
+          "value": "jar-deps-D2aNJU/org.slf4j.slf4j-nop-2.0.18.jar"
         },
         {
           "name": "Namespaces",
@@ -26084,7 +26084,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-hvc66d/org.soot-oss.axml-2.1.4.jar"
+          "value": "jar-deps-c4ozot/org.soot-oss.axml-2.1.4.jar"
         },
         {
           "name": "Namespaces",
@@ -26115,7 +26115,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-AgZHCs/org.soot-oss.heros-1.2.4.jar"
+          "value": "jar-deps-EJJ4h6/org.soot-oss.heros-1.2.4.jar"
         },
         {
           "name": "Namespaces",
@@ -26146,7 +26146,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-SuewLY/org.soot-oss.soot-4.7.1.jar"
+          "value": "jar-deps-bEIYU2/org.soot-oss.soot-4.7.1.jar"
         },
         {
           "name": "Namespaces",
@@ -26177,7 +26177,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-5Hbjnq/org.typelevel.cats-core_3-2.13.0.jar"
+          "value": "jar-deps-xVVaIv/org.typelevel.cats-core_3-2.13.0.jar"
         },
         {
           "name": "Namespaces",
@@ -26208,7 +26208,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-bMFfTE/org.typelevel.cats-kernel_3-2.13.0.jar"
+          "value": "jar-deps-sXH55c/org.typelevel.cats-kernel_3-2.13.0.jar"
         },
         {
           "name": "Namespaces",
@@ -26218,11 +26218,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.typelevel.cats-kernel_3-2.13.0.jar"
             }
           ]
@@ -26239,7 +26239,7 @@
       "properties": [
         {
           "name": "SrcFile",
-          "value": "jar-deps-XvEP7b/org.typelevel.jawn-parser_3-1.6.0.jar"
+          "value": "jar-deps-IMkZTj/org.typelevel.jawn-parser_3-1.6.0.jar"
         },
         {
           "name": "Namespaces",
@@ -26249,11 +26249,11 @@
       "evidence": {
         "identity": {
           "field": "purl",
-          "confidence": 0.5,
+          "confidence": 0.3,
           "methods": [
             {
-              "technique": "hash-comparison",
-              "confidence": 0.5,
+              "technique": "manifest-analysis",
+              "confidence": 0.3,
               "value": "org.typelevel.jawn-parser_3-1.6.0.jar"
             }
           ]

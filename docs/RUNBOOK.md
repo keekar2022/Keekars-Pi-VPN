@@ -826,7 +826,7 @@ wasn't an update-triggered reboot, §5d doesn't apply here).
 ## 5g. MQTT telemetry to Home Assistant
 
 `pi-telemetryd` (`app/telemetry.py`) publishes this device's health to an
-MQTT broker every 300s (`TELEMETRY_INTERVAL_S`) using Home Assistant's MQTT Discovery, so the device
+MQTT broker every 600s (`TELEMETRY_INTERVAL_S`) using Home Assistant's MQTT Discovery, so the device
 appears in HA with no YAML-side configuration. It is a separate unit from
 the web app deliberately: telemetry must keep reporting across app
 restarts, and it needs none of the app's privileges.
@@ -834,6 +834,52 @@ restarts, and it needs none of the app's privileges.
 **Metrics**: CPU temperature, CPU/memory/disk utilisation, disk free,
 uptime, last boot (a `timestamp` entity, so HA renders "3 days ago"), last
 downtime, and per-interface TX/RX bytes plus rates.
+
+**VPN health**: Tailscale backend state, pfSense peer reachability, selected
+remote route, routing-monitor and collector freshness, WireGuard interface
+presence, independent remote-target reachability through each VPN, and last
+check/success/observed-change timestamps. These are discovered automatically
+alongside the existing sensors and use the same ten-minute reporting interval.
+The routing service's five-second failover checks are unchanged.
+
+`pi-vpn-health.timer` runs a bounded, root-owned read-only collector every
+600 seconds. It exports only a sanitized snapshot in
+`/run/pi-vpn-health/status.json`; MQTT remains unprivileged. No private keys,
+credentials, or peer inventories enter the snapshot. Configure one reliable,
+ICMP-responsive IPv4 target inside the scoped remote prefixes:
+
+```bash
+PI_HOST=root@<pi-ip> VPN_HEALTH_TARGET=<remote-router-ip> ./deploy/deploy.sh
+```
+
+The target persists in `/etc/pi-config-ui/vpn-health.json` when the variable
+is omitted on subsequent deployments. Without a configured target or scoped
+routing policy, the relevant checks are unavailable, never assumed healthy.
+Tailscale uses daemon-side ICMP; WireGuard uses an interface-bound ping with
+Tailscale's transport-bypass mark. Neither probe changes routes or VPN state,
+so both paths can be checked independently even while the other is selected.
+The target must allow ICMP through both paths: a blocked ping does not prove
+the entire VPN is down. One target does not establish health of every remote
+subnet or application.
+
+All MQTT entities expire after two missed reports plus five minutes' grace
+(1500 seconds at the ten-minute interval). Retain discovery and availability,
+but not measurement payloads; clear the legacy retained measurement on
+reconnect so HA cannot mistake it for a fresh reading. An independent
+60-second MQTT keepalive permits the broker to issue the Last Will without
+waiting for the next measurement. It does not collect or publish metrics.
+Detection through periodic readings can take ten minutes; failures shorter
+than that can be missed. Collector snapshots older than fifteen minutes are
+not reused as healthy readings. Scheduled reports wait up to 25 seconds for
+a new collector snapshot when the timer and publisher coincide; if it does
+not arrive, VPN health becomes unavailable rather than repeating an old
+healthy result. The MQTT network loop remains responsive during this wait.
+Last-change timestamps describe changes
+observed at collection time, not every intervening routing transition.
+Create HA notifications for backup selection, failed target checks, and
+unavailable telemetry as desired; deployment does not modify HA automations.
+If both VPNs carry the route to the broker or HA, missing reports must be
+detected by HA rather than relying on a final failure message from the Pi.
 
 **Reachability is the thing to get right, and to get right *first*.**
 `TELEMETRY_MQTT_HOST` must be an address this device can already reach:
@@ -878,12 +924,15 @@ template if the file is absent and tells you to fill it in over SSH — the
 script never sees or fabricates a secret. `install_units` only enables the
 unit once the placeholder password is gone, so a device that never
 configured telemetry doesn't sit logging auth failures at the broker.
+Deployment sets existing and new telemetry configurations to 600 seconds.
 
 **Sandboxing**: this is the most restricted unit in the project — no
 capabilities, no `ReadWritePaths`, `ProtectSystem=strict`. Everything it
-reads (`/proc`, `/sys`, `state.json`) is world-readable and it opens
+reads (`/proc`, `/sys`, `state.json`, sanitized VPN snapshot) is world-readable and it opens
 exactly one outbound TCP connection. Contrast §7's `pi-config-ui.service`,
-which needs `CAP_NET_ADMIN` for pyroute2.
+which needs `CAP_NET_ADMIN` for pyroute2. The separate VPN collector has only
+`CAP_NET_ADMIN`/`CAP_NET_RAW` and a writable runtime directory, not access to
+MQTT credentials or permission to write system configuration under its unit.
 
 **Design notes worth not relearning**:
 
@@ -913,9 +962,18 @@ which needs `CAP_NET_ADMIN` for pyroute2.
 mosquitto_sub -h 127.0.0.1 -u <device> -P <pw> -t 'pi-telemetry/#' -v
 ```
 
-Expect a retained `.../availability online` and a `.../state` JSON blob.
+Expect retained `.../availability online` and a non-retained `.../state` JSON
+blob on connect and every ten minutes. Also inspect:
+
+```bash
+systemctl status pi-vpn-health.timer pi-vpn-health.service pi-telemetryd
+cat /run/pi-vpn-health/status.json
+journalctl -u pi-vpn-health.service -n 20 --no-pager
+```
+
 Killing the agent (`systemctl kill -s KILL pi-telemetryd`) must flip the
-HA entities to `unavailable` within ~20s, and `Restart=always`/
+HA entities to `unavailable` after the broker's keepalive detection
+(roughly 60–90s if the process stays down), and `Restart=always`/
 `RestartSec=30` must bring it back without intervention.
 
 ## 6. Groups before services — order matters
@@ -1443,6 +1501,76 @@ incident narrative — don't duplicate their content back into this file):
 [`docs/PROJECT_NOTES.md`](PROJECT_NOTES.md).
 
 ## 18. Tailscale gateway and containerized AdGuard
+
+### Optional remote-LAN preference and WireGuard fallback
+
+For the Walnut Pi, the remote-routing service can prefer pfSense over
+Tailscale for `192.168.2.0/24` and `192.168.3.0/24`, retaining the existing
+`Syd-Home` routes as backup. Local LAN and internet traffic keep their
+main-table routes; tailnet peer addresses retain Tailscale routing.
+It is opt-in and does not change or restart WireGuard.
+
+On the first deployment enabling this policy, use:
+
+```sh
+PI_HOST=root@192.168.1.251 \
+  GATEWAY_REMOTE_ROUTES=192.168.2.0/24,192.168.3.0/24 \
+  GATEWAY_REMOTE_PEER=100.100.19.107 \
+  GATEWAY_REMOTE_BACKUP=Syd-Home ./deploy/deploy.sh
+```
+
+The root-only settings persist in
+`/etc/pi-config-ui/gateway/remote-routing.json`; later deployments preserve
+them without requiring those variables. Existing main-table routes for every
+configured prefix must use the backup WireGuard interface. Prefixes overlapping
+any directly connected network, public networks and default routes are rejected.
+
+The service owns IPv4 table 2052 and rule priorities 5260/5261. These run
+after Tailscale's transport-mark bypass rules and before its table 52.
+Only the configured prefixes enter table 2052. The second rule sends all
+other non-tailnet IPv4 destinations to the unchanged main table, protecting
+the local LAN from pfSense's overlapping `192.168.1.0/24` advertisement.
+Do not manually edit this table or these rules.
+
+Every five seconds it checks that pfSense is online and selected for both
+prefixes, then sends one bounded Tailscale TSMP probe. Three consecutive
+successes select Tailscale; three failures select WireGuard. Withdrawn routes
+select backup immediately. Start-up begins on WireGuard; restoration of the
+Tailscale primary takes roughly 10–15 seconds. Failure detection can take
+roughly 20–25 seconds including probe timeouts.
+
+This checks **pfSense reachability only**, not the broker or downstream LAN.
+It does not detect a working pfSense peer with broken LAN forwarding or
+application-level MQTT failure. Existing TCP/MQTT sessions may need to
+reconnect when paths change. IPv6 failover and selecting an exit node are
+not part of this policy.
+
+```sh
+sudo systemctl status pi-remote-routing --no-pager
+sudo python3 /opt/pi-gateway/pi_remote_routing.py status
+ip -4 route get 192.168.2.201
+ip -4 route get 192.168.1.201
+ip -4 route get 8.8.8.8
+sudo journalctl -u pi-remote-routing -n 30 --no-pager
+```
+
+To disable permanently, stop the service **before** removing its config:
+
+```sh
+sudo systemctl disable --now pi-remote-routing
+sudo rm /etc/pi-config-ui/gateway/remote-routing.json
+```
+
+Stopping disables Tailscale subnet-route acceptance before removing the
+owned policy, restoring the original WireGuard/main routing. If Tailscale's
+daemon is unavailable, cleanup reports an error and retains the overlap
+guard rather than exposing the LAN to accepted routes. Restore the daemon
+and run `sudo python3 /opt/pi-gateway/pi_remote_routing.py stop` to finish cleanup.
+An enabled service restarts at boot; validate routes and MQTT after reboot.
+A `tailscaled.service` pre-start hook installs the LAN protection rule
+before the daemon loads its persisted route-acceptance preference, closing
+the boot/restart window where overlapping advertisements could take over
+the LAN. It is a no-op when remote routing is not configured.
 
 The normal full deployment now installs a Tailscale node, advertises its
 connected physical LAN as subnet routes, and advertises the Pi as an exit

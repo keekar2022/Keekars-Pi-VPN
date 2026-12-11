@@ -1,0 +1,14 @@
+# Concept: Mukesh Kesharwani
+# Contact: mukesh.kesharwani@adobe.com
+
+[Unit]
+Description=Collect VPN health every ten minutes
+
+[Timer]
+OnBootSec=30
+OnUnitActiveSec=600
+AccuracySec=1
+Unit=pi-vpn-health.service
+
+[Install]
+WantedBy=timers.target

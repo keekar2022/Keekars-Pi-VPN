@@ -170,3 +170,17 @@ def test_adguard_proxy_never_requests_encoding_client_did_not_ask_for(monkeypatc
     assert response.headers.get_list("date") != ["x"]
     client.get("/adguard/x", headers={"Accept-Encoding": "gzip"})
     assert seen[-1].headers["accept-encoding"] == "gzip"
+
+
+def test_one_shared_layout_for_every_page():
+    css = Path("app/static/style.css").read_text()
+    templates = Path("app/templates")
+    assert "main { margin: 0; padding: 1.5rem; }" in css
+    assert ".hint { font-size: 0.8rem; color: #64748b; }" in css
+    assert ".wide" not in css
+    for page in templates.glob("*.html"):
+        html = page.read_text()
+        if page.name != "base.html":
+            assert '{% extends "base.html" %}' in html, page.name
+            assert "<style" not in html and 'style="' not in html, page.name
+        assert "main_attrs" not in html and "wide" not in html, page.name

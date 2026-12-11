@@ -500,11 +500,16 @@ def enroll_device(settings: dict, key: str) -> None:
     atomic_write(path, key)
     try:
         tailscale_command(settings, "up", "--auth-key=file:" + str(path),
-                          "--accept-dns=false", "--accept-routes=false", "--advertise-tags=tag:pi-gateway")
+                          "--accept-dns=false", *route_acceptance_flags(), "--advertise-tags=tag:pi-gateway")
         if not tailscale_status(settings)["enrolled"]:
             raise GatewayError("Tailscale enrollment is pending or failed; check device approval")
     finally:
         path.unlink(missing_ok=True)
+
+
+def route_acceptance_flags() -> list[str]:
+    # The opt-in routing service owns acceptance and installs overlap guards first.
+    return [] if (CONFIG_DIR / "remote-routing.json").exists() else ["--accept-routes=false"]
 
 
 def configure_forwarding(settings: dict) -> None:
@@ -515,7 +520,7 @@ def configure_forwarding(settings: dict) -> None:
         forwarding += f"net.ipv6.conf.{interface}.accept_ra=2\nnet.ipv6.conf.all.forwarding=1\n"
     atomic_write(Path("/etc/sysctl.d/91-pi-gateway.conf"), forwarding, 0o644)
     run(["sysctl", "-p", "/etc/sysctl.d/91-pi-gateway.conf"])
-    tailscale_command(settings, "set", "--accept-dns=false", "--accept-routes=false",
+    tailscale_command(settings, "set", "--accept-dns=false", *route_acceptance_flags(),
                       "--advertise-exit-node=" + str(exit_node_enabled()).lower(),
                       "--advertise-routes=" + ",".join(settings["routes"]),
                       "--snat-subnet-routes=true", "--exit-node=", "--ssh")

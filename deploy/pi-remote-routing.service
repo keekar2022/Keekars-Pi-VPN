@@ -1,0 +1,29 @@
+# Concept: Mukesh Kesharwani
+# Contact: mukesh.kesharwani@adobe.com
+
+[Unit]
+Description=Scoped Tailscale remote subnet routing with WireGuard fallback
+After=network-online.target tailscaled.service wg-quick@Syd-Home.service
+Wants=network-online.target tailscaled.service
+ConditionPathExists=/etc/pi-config-ui/gateway/remote-routing.json
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/pi-gateway/pi_remote_routing.py watch
+ExecStopPost=/usr/bin/python3 /opt/pi-gateway/pi_remote_routing.py stop
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+RuntimeDirectory=pi-remote-routing
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/run/pi-remote-routing
+
+[Install]
+WantedBy=multi-user.target
