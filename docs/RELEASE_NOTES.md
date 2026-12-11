@@ -6,6 +6,36 @@ Contact: mukesh.kesharwani@adobe.com
 
 # Release notes
 
+## 1.1.0 - 2026-12-11
+
+### New
+
+- **Tailscale gateway:** `deploy.sh` installs native Tailscale and enrols the
+  Pi as a tagged node, subnet router and exit node. It also auto-approves the
+  routes and enables Tailscale SSH through the tailnet policy (with a backup in
+  `pass`) without human steps beyond running the script.
+- **AdGuard Home container:** on Pis that support Docker or a container
+  runtime, AdGuard runs as a container that imports an existing
+  `AdGuardHome.yaml` (rules and login included). Unsupported Pis show a banner
+  and skip it. A 10-minute health check confirms AdGuard answers clients.
+- **Tailscale tab:** status, roles, key expiry, a persistent exit-node toggle,
+  peer ping and netcheck. None of these log the Pi out of the tailnet or
+  change SSH or subnet routes.
+- **AdGuard tab:** the AdGuard dashboard behind the app's SSO login, so its
+  URL no longer needs remembering.
+- **AdGuard image updates:** the scheduled OS update also pulls the latest
+  AdGuard image, validates the config and rolls back on failure
+  (`maintenance.sh adguard-update` runs it on demand).
+
+### Changed
+
+- **Fixed host DNS:** every Pi now always uses `1.1.1.1`, `8.8.8.8` and
+  `100.100.100.100` for its own lookups, ignoring router/DHCP DNS. AdGuard
+  serves other clients only; the `keekar.au` split-DNS override is removed.
+- Hint text on the Tailscale page now fills the page width.
+- Python and vendored JavaScript dependencies are pinned with lockfiles and
+  licence files; Dependabot watches them.
+
 ## 1.0.5 - 2026-10-30
 
 ### New

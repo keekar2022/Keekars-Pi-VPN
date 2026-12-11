@@ -18,7 +18,7 @@ logger = logging.getLogger("pi_config_ui.wg_helper_client")
 SOCKET_PATH = "/run/pi-wg-helperd/helper.sock"
 
 
-async def _call(cmd: str, **params) -> dict:
+async def _call(cmd: str, _service: str = "WireGuard", **params) -> dict:
     try:
         reader, writer = await asyncio.open_unix_connection(SOCKET_PATH)
     except OSError as exc:
@@ -26,7 +26,7 @@ async def _call(cmd: str, **params) -> dict:
             "helper_unreachable",
             extra={"event": "wireguard.helper.unreachable", "cmd": cmd, "error": str(exc)},
         )
-        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="WireGuard helper unavailable")
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=f"{_service} helper unavailable")
 
     try:
         writer.write((json.dumps({"cmd": cmd, **params}) + "\n").encode())
@@ -37,20 +37,20 @@ async def _call(cmd: str, **params) -> dict:
 
     if not line:
         logger.error("helper_empty_response", extra={"event": "wireguard.helper.empty_response", "cmd": cmd})
-        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="WireGuard operation failed")
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=f"{_service} operation failed")
 
     try:
         response = json.loads(line)
     except json.JSONDecodeError:
         logger.error("helper_bad_response", extra={"event": "wireguard.helper.bad_response", "cmd": cmd})
-        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="WireGuard operation failed")
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=f"{_service} operation failed")
 
     if not response.get("ok"):
         logger.error(
             "helper_command_failed",
             extra={"event": "wireguard.helper.failed", "cmd": cmd, "error": response.get("error")},
         )
-        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="WireGuard operation failed")
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=f"{_service} operation failed")
 
     return response.get("result") or {}
 

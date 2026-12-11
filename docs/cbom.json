@@ -1,19 +1,19 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:bfff4d82-9900-4041-b32b-d2eab0d1550a",
+  "serialNumber": "urn:uuid:fa4044c1-f15c-41cd-8908-1abfdbc49eac",
   "version": 2,
   "metadata": {
-    "timestamp": "2026-10-30T06:28:24Z",
+    "timestamp": "2026-12-11T02:13:29Z",
     "tools": {
       "components": [
         {
           "group": "@cyclonedx",
           "name": "cdxgen",
-          "version": "11.11.0",
-          "purl": "pkg:npm/%40cyclonedx/cdxgen@11.11.0",
+          "version": "12.9.3",
+          "purl": "pkg:npm/%40cyclonedx/cdxgen@12.9.3",
           "type": "application",
-          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@11.11.0",
+          "bom-ref": "pkg:npm/@cyclonedx/cdxgen@12.9.3",
           "author": "OWASP Foundation",
           "publisher": "OWASP Foundation"
         }
@@ -32,10 +32,10 @@
     "component": {
       "group": "",
       "name": "pi-config-ui",
-      "version": "1.0.5",
+      "version": "1.1.0",
       "type": "application",
-      "bom-ref": "pkg:application/pi-config-ui@1.0.5",
-      "purl": "pkg:application/pi-config-ui@1.0.5"
+      "bom-ref": "pkg:application/pi-config-ui@1.1.0",
+      "purl": "pkg:application/pi-config-ui@1.1.0"
     },
     "properties": [
       {
@@ -44,118 +44,980 @@
       },
       {
         "name": "cdx:bom:componentSrcFiles",
-        "value": "requirements-dev.txt\\nrequirements.txt"
+        "value": ".venv/lib/python3.15/site-packages/annotated_doc-0.0.7.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/annotated_types-0.8.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/anyio-4.16.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/authlib-1.9.11.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/boolean_py-5.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cachecontrol-0.15.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/certifi-2026.11.20.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cffi-2.1.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/charset_normalizer-3.5.3.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/click-8.5.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cryptography-51.0.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/cyclonedx_python_lib-11.14.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/defusedxml-0.7.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/fastapi-0.167.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/filelock-4.4.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/h11-0.16.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/httpcore-1.0.9.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/httpx-0.29.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/idna-3.21.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/iniconfig-2.3.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/itsdangerous-2.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/jinja2-3.1.6.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/joserfc-1.8.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/license_expression-30.4.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/markdown_it_py-4.3.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/markupsafe-3.0.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/mdurl-0.1.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/msgpack-1.2.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/opentelemetry_api-1.46.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/packageurl_python-0.17.6.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/packaging-26.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/paho_mqtt-2.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip-26.3.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip_api-0.0.35.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip_audit-2.10.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pip_requirements_parser-32.0.1.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/platformdirs-4.14.10.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pluggy-1.7.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/psutil-7.2.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/py_serializable-2.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pycparser-3.12.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pydantic-2.14.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pydantic_core-2.50.5.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pydantic_settings-2.16.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pygments-2.21.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pyparsing-3.3.3.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pyroute2-0.9.7.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pytest-9.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/python_dotenv-1.2.4.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/python_multipart-0.0.34.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/pyyaml-6.0.3.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/requests-2.34.2.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/rich-15.0.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/sortedcontainers-2.4.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/starlette-1.10.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/tomli-2.5.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/tomli_w-1.2.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/truststore-0.10.5.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/typing_extensions-4.16.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/typing_inspection-0.4.5.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/urllib3-2.8.0.dist-info/METADATA\\n.venv/lib/python3.15/site-packages/uvicorn-0.56.0.dist-info/METADATA\\nrequirements-dev.txt\\nrequirements.txt"
       }
     ]
   },
   "components": [
     {
-      "author": "=?utf-8?q?Sebasti=C3=A1n_Ram=C3=ADrez?= <tiangolo@gmail.com>",
       "group": "",
-      "name": "fastapi",
-      "version": "0.115.0",
-      "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+      "name": "uvicorn",
+      "version": "0.56.0",
+      "description": "The lightning-fast ASGI server.",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/uvicorn@0.56.0",
+      "externalReferences": [
+        {
+          "type": "release-notes",
+          "url": "https://github.com/Kludex/uvicorn/releases",
+          "comment": "Changelog"
+        },
+        {
+          "type": "other",
+          "url": "https://github.com/sponsors/Kludex",
+          "comment": "Funding"
+        },
+        {
+          "type": "website",
+          "url": "https://uvicorn.dev/",
+          "comment": "Homepage"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/Kludex/uvicorn",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/uvicorn@0.56.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/uvicorn-0.56.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "description": "HTTP library with thread-safe connection pooling, file post, and more.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "externalReferences": [
+        {
+          "type": "release-notes",
+          "url": "https://github.com/urllib3/urllib3/blob/main/CHANGES.rst",
+          "comment": "Changelog"
+        },
+        {
+          "type": "documentation",
+          "url": "https://urllib3.readthedocs.io",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/urllib3/urllib3",
+          "comment": "Code"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/urllib3/urllib3/issues",
+          "comment": "Issue tracker"
+        },
+        {
+          "type": "website",
+          "url": "https://urllib3.readthedocs.io/en/latest/security.html",
+          "comment": "Security policy"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/urllib3@2.8.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/urllib3-2.8.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "description": "Runtime typing introspection tools",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/pydantic/typing-inspection",
+          "comment": "Homepage"
+        },
+        {
+          "type": "documentation",
+          "url": "https://pydantic.github.io/typing-inspection/dev/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pydantic/typing-inspection",
+          "comment": "Source"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://github.com/pydantic/typing-inspection/blob/main/HISTORY.md",
+          "comment": "Changelog"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.5",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/typing_inspection-0.4.5.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "description": "Backported and Experimental Type Hints for Python 3.9+",
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "externalReferences": [
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/python/typing_extensions/issues",
+          "comment": "Bug Tracker"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://github.com/python/typing_extensions/blob/main/CHANGELOG.md",
+          "comment": "Changes"
+        },
+        {
+          "type": "documentation",
+          "url": "https://typing-extensions.readthedocs.io/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/python/typing_extensions",
+          "comment": "Home"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/python/typing/discussions",
+          "comment": "Q & A"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/python/typing_extensions",
+          "comment": "Repository"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/typing_extensions-4.16.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.9"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:pip:markers",
+          "value": "python_full_version < '3.13'"
+        },
+        {
+          "name": "cdx:pip:structuredMarkers",
+          "value": "[{\"variable\":\"python_full_version\",\"operator\":\"<\",\"value\":\"3.13\"}]"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "truststore",
+      "version": "0.10.5",
+      "description": "Verify certificates using native system trust stores",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/truststore@0.10.5",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://truststore.readthedocs.io",
+          "comment": "Documentation"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/sethmlarson/truststore",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/truststore@0.10.5",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/truststore-0.10.5.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">= 3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "tomli_w",
+      "version": "1.2.0",
+      "description": "A lil' TOML writer",
+      "licenses": [],
+      "purl": "pkg:pypi/tomli-w@1.2.0",
+      "externalReferences": [
+        {
+          "type": "release-notes",
+          "url": "https://github.com/hukkin/tomli-w/blob/master/CHANGELOG.md",
+          "comment": "Changelog"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/hukkin/tomli-w",
+          "comment": "Homepage"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/tomli-w@1.2.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/tomli_w-1.2.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.9"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "tomli",
+      "version": "2.5.0",
+      "description": "A lil' TOML parser",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/tomli@2.5.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/hukkin/tomli",
+          "comment": "Homepage"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://github.com/hukkin/tomli/blob/master/CHANGELOG.md",
+          "comment": "Changelog"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/tomli@2.5.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/tomli-2.5.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.8"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "starlette",
+      "version": "1.10.0",
+      "description": "The little ASGI library that shines.",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/starlette@1.10.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/Kludex/starlette",
+          "comment": "Homepage"
+        },
+        {
+          "type": "documentation",
+          "url": "https://starlette.dev/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://starlette.dev/release-notes/",
+          "comment": "Changelog"
+        },
+        {
+          "type": "other",
+          "url": "https://github.com/sponsors/Kludex",
+          "comment": "Funding"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/Kludex/starlette",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/starlette@1.10.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/starlette-1.10.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Grant Jenks",
+      "publisher": "Grant Jenks",
+      "group": "",
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "description": "Sorted Containers -- Sorted List, Sorted Dict, Sorted Set",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://opensource.org/licenses/Apache-2.0",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/sortedcontainers@2.4.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "http://www.grantjenks.com/docs/sortedcontainers/"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/sortedcontainers@2.4.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/sortedcontainers-2.4.0.dist-info/METADATA"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Will McGugan",
+      "publisher": "Will McGugan",
+      "group": "",
+      "name": "rich",
+      "version": "15.0.0",
+      "description": "Render rich text, tables, progress bars, syntax highlighting, markdown and more to the terminal",
       "licenses": [
         {
           "license": {
             "id": "MIT",
-            "url": "https://opensource.org/licenses/MIT"
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
           }
         }
       ],
-      "purl": "pkg:pypi/fastapi@0.115.0",
-      "type": "framework",
-      "bom-ref": "pkg:pypi/fastapi@0.115.0",
-      "properties": [
+      "purl": "pkg:pypi/rich@15.0.0",
+      "externalReferences": [
         {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Tom Christie <tom@tomchristie.com>, Marcelo Trylesinski <marcelotryle@gmail.com>",
-      "group": "",
-      "name": "uvicorn",
-      "version": "0.30.6",
-      "description": "The lightning-fast ASGI server.",
-      "licenses": [
-        {
-          "license": {
-            "id": "0BSD",
-            "url": "https://opensource.org/licenses/0BSD"
-          }
-        }
-      ],
-      "purl": "pkg:pypi/uvicorn@0.30.6",
-      "type": "library",
-      "bom-ref": "pkg:pypi/uvicorn@0.30.6",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Giampaolo Rodola <g.rodola@gmail.com>",
-      "group": "",
-      "name": "psutil",
-      "version": "6.0.0",
-      "description": "Cross-platform lib for process and system monitoring in Python.",
-      "licenses": [
-        {
-          "license": {
-            "id": "0BSD",
-            "url": "https://opensource.org/licenses/0BSD"
-          }
+          "type": "documentation",
+          "url": "https://rich.readthedocs.io/en/latest/",
+          "comment": "Documentation"
         },
+        {
+          "type": "website",
+          "url": "https://github.com/Textualize/rich",
+          "comment": "Homepage"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/rich@15.0.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/rich-15.0.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.9.0"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "requests",
+      "version": "2.34.2",
+      "description": "Python HTTP for Humans.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://opensource.org/licenses/Apache-2.0",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/requests@2.34.2",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://requests.readthedocs.io",
+          "comment": "Documentation"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/psf/requests",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/requests@2.34.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/requests-2.34.2.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Kirill Simonov",
+      "publisher": "Kirill Simonov",
+      "group": "",
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "description": "YAML parser and emitter for Python",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://pyyaml.org/"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/yaml/pyyaml/issues",
+          "comment": "Bug Tracker"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/yaml/pyyaml/actions",
+          "comment": "CI"
+        },
+        {
+          "type": "documentation",
+          "url": "https://pyyaml.org/wiki/PyYAMLDocumentation",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "http://lists.sourceforge.net/lists/listinfo/yaml-core",
+          "comment": "Mailing lists"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/yaml/pyyaml",
+          "comment": "Source Code"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyyaml@6.0.3",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pyyaml-6.0.3.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.8"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "description": "A streaming multipart parser for Python",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/python-multipart@0.0.34",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/Kludex/python-multipart",
+          "comment": "Homepage"
+        },
+        {
+          "type": "documentation",
+          "url": "https://kludex.github.io/python-multipart/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://github.com/Kludex/python-multipart/blob/master/CHANGELOG.md",
+          "comment": "Changelog"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/Kludex/python-multipart",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-multipart@0.0.34",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/python_multipart-0.0.34.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "description": "Read key-value pairs from a .env file and set them as environment variables",
+      "licenses": [
         {
           "license": {
             "id": "BSD-3-Clause",
-            "url": "https://opensource.org/licenses/BSD-3-Clause"
+            "url": "https://opensource.org/licenses/BSD-3-Clause",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
           }
         }
       ],
-      "purl": "pkg:pypi/psutil@6.0.0",
+      "purl": "pkg:pypi/python-dotenv@1.2.4",
       "externalReferences": [
         {
           "type": "vcs",
-          "url": "https://github.com/giampaolo/psutil"
+          "url": "https://github.com/theskumar/python-dotenv",
+          "comment": "Source"
         }
       ],
       "type": "library",
-      "bom-ref": "pkg:pypi/psutil@6.0.0",
+      "bom-ref": "pkg:pypi/python-dotenv@1.2.4",
       "properties": [
         {
           "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/python_dotenv-1.2.4.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
           "value": "requirements.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
         }
       ],
       "evidence": {
@@ -173,29 +1035,1747 @@
       }
     },
     {
-      "author": "Peter Saveliev <peter@svinota.eu>",
+      "author": "Brianna Laugher, Bruno Oliveira, Floris Bruynooghe, Freya Bruhin, Holger Krekel, Others (See AUTHORS), Ronny Pfannschmidt",
+      "publisher": "Brianna Laugher, Bruno Oliveira, Floris Bruynooghe, Freya Bruhin, Holger Krekel, Others (See AUTHORS), Ronny Pfannschmidt",
+      "group": "",
+      "name": "pytest",
+      "version": "9.2.0",
+      "description": "pytest: simple powerful testing with Python",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/pytest@9.2.0",
+      "externalReferences": [
+        {
+          "type": "release-notes",
+          "url": "https://docs.pytest.org/en/stable/changelog.html",
+          "comment": "Changelog"
+        },
+        {
+          "type": "website",
+          "url": "https://docs.pytest.org/en/stable/contact.html",
+          "comment": "Contact"
+        },
+        {
+          "type": "other",
+          "url": "https://docs.pytest.org/en/stable/sponsor.html",
+          "comment": "Funding"
+        },
+        {
+          "type": "website",
+          "url": "https://docs.pytest.org/en/latest/",
+          "comment": "Homepage"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pytest-dev/pytest",
+          "comment": "Source"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/pytest-dev/pytest/issues",
+          "comment": "Tracker"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest@9.2.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pytest-9.2.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
       "group": "",
       "name": "pyroute2",
-      "version": "0.7.12",
+      "version": "0.9.7",
       "description": "Python Netlink library",
       "licenses": [
         {
           "expression": "GPL-2.0-or-later OR Apache-2.0"
         }
       ],
-      "purl": "pkg:pypi/pyroute2@0.7.12",
+      "purl": "pkg:pypi/pyroute2@0.9.7",
       "externalReferences": [
         {
-          "type": "vcs",
-          "url": "https://github.com/svinota/pyroute2"
+          "type": "website",
+          "url": "https://github.com/svinota/pyroute2",
+          "comment": "Homepage"
         }
       ],
       "type": "library",
-      "bom-ref": "pkg:pypi/pyroute2@0.7.12",
+      "bom-ref": "pkg:pypi/pyroute2@0.9.7",
       "properties": [
         {
           "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pyroute2-0.9.7.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.9"
+        },
+        {
+          "name": "SrcFile",
           "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "description": "pyparsing - Classes and methods to define and execute parsing grammars",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/pyparsing@3.3.3",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://pyparsing-docs.readthedocs.io/en/latest/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/pyparsing/pyparsing/",
+          "comment": "Homepage"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pyparsing/pyparsing.git",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyparsing@3.3.3",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pyparsing-3.3.3.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.9"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Matth\u00e4us G. Chajdas",
+      "publisher": "Matth\u00e4us G. Chajdas",
+      "group": "",
+      "name": "Pygments",
+      "version": "2.21.0",
+      "description": "Pygments is a syntax highlighting package written in Python.",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://pygments.org",
+          "comment": "Homepage"
+        },
+        {
+          "type": "documentation",
+          "url": "https://pygments.org/docs",
+          "comment": "Documentation"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pygments/pygments",
+          "comment": "Source"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/pygments/pygments/issues",
+          "comment": "Bug Tracker"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://github.com/pygments/pygments/blob/master/CHANGES",
+          "comment": "Changelog"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/pygments@2.21.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pygments-2.21.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.9"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pydantic-settings",
+      "version": "2.16.4",
+      "description": "Settings management using Pydantic",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-settings@2.16.4",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/pydantic/pydantic-settings",
+          "comment": "Homepage"
+        },
+        {
+          "type": "other",
+          "url": "https://github.com/sponsors/samuelcolvin",
+          "comment": "Funding"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pydantic/pydantic-settings",
+          "comment": "Source"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://github.com/pydantic/pydantic-settings/releases",
+          "comment": "Changelog"
+        },
+        {
+          "type": "documentation",
+          "url": "https://docs.pydantic.dev/dev-v2/concepts/pydantic_settings/",
+          "comment": "Documentation"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic-settings@2.16.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pydantic_settings-2.16.4.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "description": "Core functionality for Pydantic validation and serialization",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/pydantic/pydantic"
+        },
+        {
+          "type": "other",
+          "url": "https://github.com/sponsors/samuelcolvin",
+          "comment": "Funding"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/pydantic",
+          "comment": "Homepage"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pydantic/pydantic/tree/main/pydantic-core",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic-core@2.50.5",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pydantic_core-2.50.5.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "description": "Data validation using Python type hints",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/pydantic/pydantic",
+          "comment": "Homepage"
+        },
+        {
+          "type": "documentation",
+          "url": "https://pydantic.dev/docs/validation/latest/get-started/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "other",
+          "url": "https://github.com/sponsors/samuelcolvin",
+          "comment": "Funding"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pydantic/pydantic",
+          "comment": "Source"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://pydantic.dev/docs/validation/latest/get-started/changelog/",
+          "comment": "Changelog"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic@2.14.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pydantic-2.14.4.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pycparser",
+      "version": "3.12",
+      "description": "C parser in Python",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/pycparser@3.12",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/eliben/pycparser",
+          "comment": "Homepage"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/pycparser@3.12",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pycparser-3.12.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "cdx:pip:markers",
+          "value": "implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'"
+        },
+        {
+          "name": "cdx:pip:structuredMarkers",
+          "value": "[{\"variable\":\"implementation_name\",\"operator\":\"!=\",\"value\":\"PyPy\"},{\"operator\":\"and\"},{\"variable\":\"platform_python_implementation\",\"operator\":\"!=\",\"value\":\"PyPy\"}]"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Jan Kowalleck",
+      "publisher": "Jan Kowalleck",
+      "group": "",
+      "name": "py-serializable",
+      "version": "2.2.0",
+      "description": "Library for serializing and deserializing Python Objects to and from JSON and XML.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://opensource.org/licenses/Apache-2.0",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/py-serializable@2.2.0",
+      "externalReferences": [
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/madpah/serializable/issues",
+          "comment": "Bug Tracker"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://github.com/madpah/serializable/releases",
+          "comment": "Changelog"
+        },
+        {
+          "type": "documentation",
+          "url": "https://py-serializable.readthedocs.io/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/madpah/serializable#readme",
+          "comment": "Homepage"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/madpah/serializable",
+          "comment": "Repository"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/py-serializable@2.2.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/py_serializable-2.2.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.8,<4.0"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Giampaolo Rodola",
+      "publisher": "Giampaolo Rodola",
+      "group": "",
+      "name": "psutil",
+      "version": "7.2.2",
+      "description": "Cross-platform lib for process and system monitoring.",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "url": "https://opensource.org/licenses/BSD-3-Clause",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/psutil@7.2.2",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/giampaolo/psutil"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/psutil@7.2.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/psutil-7.2.2.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.6"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Holger Krekel",
+      "publisher": "Holger Krekel",
+      "group": "",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "description": "plugin and hook calling mechanisms for python",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pluggy@1.7.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/pytest-dev/pluggy",
+          "comment": "Homepage"
+        },
+        {
+          "type": "documentation",
+          "url": "https://pluggy.readthedocs.io/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://pluggy.readthedocs.io/en/latest/changelog.html",
+          "comment": "Changelog"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pytest-dev/pluggy",
+          "comment": "Repository"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/pytest-dev/pluggy/issues",
+          "comment": "Issues"
+        },
+        {
+          "type": "other",
+          "url": "https://tidelift.com/subscription/pkg/pypi-pluggy",
+          "comment": "Funding"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/pluggy@1.7.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pluggy-1.7.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "platformdirs",
+      "version": "4.14.10",
+      "description": "A small Python package for determining appropriate platform-specific dirs, e.g. a `user data dir`.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/platformdirs@4.14.10",
+      "externalReferences": [
+        {
+          "type": "release-notes",
+          "url": "https://platformdirs.readthedocs.io/en/latest/changelog.html",
+          "comment": "Changelog"
+        },
+        {
+          "type": "documentation",
+          "url": "https://platformdirs.readthedocs.io",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/tox-dev/platformdirs",
+          "comment": "Homepage"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/tox-dev/platformdirs",
+          "comment": "Source"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/tox-dev/platformdirs/issues",
+          "comment": "Tracker"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/platformdirs@4.14.10",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/platformdirs-4.14.10.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "The pip authors, nexB. Inc. and others",
+      "publisher": "The pip authors, nexB. Inc. and others",
+      "group": "",
+      "name": "pip-requirements-parser",
+      "version": "32.0.1",
+      "description": "pip requirements parser - a mostly correct pip requirements parsing library because it uses pip's own code.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pip-requirements-parser@32.0.1",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/nexB/pip-requirements-parser"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip-requirements-parser@32.0.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pip_requirements_parser-32.0.1.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.6.0"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Alex Cameron",
+      "publisher": "Alex Cameron",
+      "group": "",
+      "name": "pip_audit",
+      "version": "2.10.1",
+      "description": "A tool for scanning Python environments for known vulnerabilities",
+      "licenses": [],
+      "purl": "pkg:pypi/pip-audit@2.10.1",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://pypi.org/project/pip-audit/",
+          "comment": "Homepage"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/pypa/pip-audit/issues",
+          "comment": "Issues"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pypa/pip-audit",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip-audit@2.10.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pip_audit-2.10.1.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pip_api",
+      "version": "0.0.35",
+      "description": "An unofficial, importable pip API",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Unstated License"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "false"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "false"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "false"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pip-api@0.0.35",
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip-api@0.0.35",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pip_api-0.0.35.dist-info/METADATA"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Unstated License"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "pip",
+      "version": "26.3.1",
+      "description": "The PyPA recommended tool for installing Python packages.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/pip@26.3.1",
+      "externalReferences": [
+        {
+          "type": "release-notes",
+          "url": "https://pip.pypa.io/en/stable/news/",
+          "comment": "Changelog"
+        },
+        {
+          "type": "documentation",
+          "url": "https://pip.pypa.io",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://pip.pypa.io/",
+          "comment": "Homepage"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pypa/pip",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip@26.3.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/pip-26.3.1.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./.venv/lib/python3.15/site-packages/pip-26.3.1.dist-info/METADATA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "paho-mqtt",
+      "version": "2.2.0",
+      "description": "MQTT version 5.0/3.1.1 client class",
+      "licenses": [
+        {
+          "expression": "EPL-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/paho-mqtt@2.2.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://eclipse.org/paho",
+          "comment": "Homepage"
+        },
+        {
+          "type": "documentation",
+          "url": "https://eclipse.dev/paho/files/paho.mqtt.python/html/index.html",
+          "comment": "Documentation"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/eclipse-paho/paho.mqtt.python",
+          "comment": "Source"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/eclipse-paho/paho.mqtt.python/issues",
+          "comment": "Issues"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/paho-mqtt@2.2.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/paho_mqtt-2.2.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.9"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "packaging",
+      "version": "26.4",
+      "description": "Core utilities for Python packages",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/packaging@26.4",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://packaging.pypa.io/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pypa/packaging",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/packaging@26.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/packaging-26.4.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "the purl authors",
+      "publisher": "the purl authors",
+      "group": "",
+      "name": "packageurl-python",
+      "version": "0.17.6",
+      "description": "A purl aka. Package URL parser and builder",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/packageurl-python@0.17.6",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/package-url/packageurl-python"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/packageurl-python@0.17.6",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/packageurl_python-0.17.6.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.8"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "description": "OpenTelemetry Python API",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/opentelemetry-api@1.46.1",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-api",
+          "comment": "Homepage"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/open-telemetry/opentelemetry-python",
+          "comment": "Repository"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/opentelemetry-api@1.46.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/opentelemetry_api-1.46.1.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "msgpack",
+      "version": "1.2.4",
+      "description": "MessagePack serializer",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/msgpack@1.2.4",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://msgpack.org/",
+          "comment": "Homepage"
+        },
+        {
+          "type": "documentation",
+          "url": "https://msgpack-python.readthedocs.io/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/msgpack/msgpack-python/",
+          "comment": "Repository"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/msgpack/msgpack-python/issues",
+          "comment": "Tracker"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://github.com/msgpack/msgpack-python/blob/main/CHANGELOG.md",
+          "comment": "Changelog"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/msgpack@1.2.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/msgpack-1.2.4.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "description": "Markdown URL utilities",
+      "licenses": [],
+      "purl": "pkg:pypi/mdurl@0.1.2",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/executablebooks/mdurl",
+          "comment": "Homepage"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/mdurl@0.1.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/mdurl-0.1.2.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.7"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "description": "Safely add untrusted strings to HTML/XML markup.",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://palletsprojects.com/donate",
+          "comment": "Donate"
+        },
+        {
+          "type": "documentation",
+          "url": "https://markupsafe.palletsprojects.com/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://markupsafe.palletsprojects.com/page/changes/",
+          "comment": "Changes"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pallets/markupsafe/",
+          "comment": "Source"
+        },
+        {
+          "type": "website",
+          "url": "https://discord.gg/pallets",
+          "comment": "Chat"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/markupsafe@3.0.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/markupsafe-3.0.4.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.9"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "description": "Python port of markdown-it. Markdown parsing, done right!",
+      "licenses": [],
+      "purl": "pkg:pypi/markdown-it-py@4.3.0",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://markdown-it-py.readthedocs.io",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/executablebooks/markdown-it-py",
+          "comment": "Homepage"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/markdown-it-py@4.3.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/markdown_it_py-4.3.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "nexB. Inc. and others",
+      "publisher": "nexB. Inc. and others",
+      "group": "",
+      "name": "license-expression",
+      "version": "30.4.4",
+      "description": "license-expression is a comprehensive utility library to parse, compare, simplify and normalize license expressions (such as SPDX license expressions) using boolean logic.",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://opensource.org/licenses/Apache-2.0",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/license-expression@30.4.4",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/aboutcode-org/license-expression"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/license-expression@30.4.4",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/license_expression-30.4.4.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.9"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "joserfc",
+      "version": "1.8.0",
+      "description": "The ultimate Python library for JOSE RFCs, including JWS, JWE, JWK, JWA, JWT",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "url": "https://opensource.org/licenses/BSD-3-Clause",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/joserfc@1.8.0",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://jose.authlib.org/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/authlib/joserfc",
+          "comment": "Source"
+        },
+        {
+          "type": "other",
+          "url": "https://github.com/sponsors/authlib",
+          "comment": "Funding"
+        },
+        {
+          "type": "website",
+          "url": "https://blog.authlib.org/",
+          "comment": "Blog"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/joserfc@1.8.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/joserfc-1.8.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
         }
       ],
       "evidence": {
@@ -215,57 +2795,48 @@
     {
       "group": "",
       "name": "Jinja2",
-      "version": "3.1.4",
+      "version": "3.1.6",
       "description": "A very fast and expressive template engine.",
-      "licenses": [
+      "licenses": [],
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "externalReferences": [
         {
-          "license": {
-            "id": "0BSD",
-            "url": "https://opensource.org/licenses/0BSD"
-          }
+          "type": "release-notes",
+          "url": "https://jinja.palletsprojects.com/changes/",
+          "comment": "Changes"
+        },
+        {
+          "type": "website",
+          "url": "https://discord.gg/pallets",
+          "comment": "Chat"
+        },
+        {
+          "type": "documentation",
+          "url": "https://jinja.palletsprojects.com/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://palletsprojects.com/donate",
+          "comment": "Donate"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pallets/jinja/",
+          "comment": "Source"
         }
       ],
-      "purl": "pkg:pypi/jinja2@3.1.4",
       "type": "library",
-      "bom-ref": "pkg:pypi/jinja2@3.1.4",
+      "bom-ref": "pkg:pypi/jinja2@3.1.6",
       "properties": [
         {
           "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Andrew Dunham <andrew@du.nham.ca>",
-      "group": "",
-      "name": "python-multipart",
-      "version": "0.0.9",
-      "description": "A streaming multipart parser for Python",
-      "licenses": [
+          "value": ".venv/lib/python3.15/site-packages/jinja2-3.1.6.dist-info/METADATA"
+        },
         {
-          "license": {
-            "id": "Apache-2.0",
-            "url": "https://opensource.org/licenses/Apache-2.0"
-          }
-        }
-      ],
-      "purl": "pkg:pypi/python-multipart@0.0.9",
-      "type": "library",
-      "bom-ref": "pkg:pypi/python-multipart@0.0.9",
-      "properties": [
+          "name": "cdx:python:requires_python",
+          "value": ">=3.7"
+        },
         {
           "name": "SrcFile",
           "value": "requirements.txt"
@@ -290,20 +2861,48 @@
       "name": "itsdangerous",
       "version": "2.2.0",
       "description": "Safely pass data to untrusted environments and back.",
-      "licenses": [
+      "licenses": [],
+      "purl": "pkg:pypi/itsdangerous@2.2.0",
+      "externalReferences": [
         {
-          "license": {
-            "id": "0BSD",
-            "url": "https://opensource.org/licenses/0BSD"
-          }
+          "type": "release-notes",
+          "url": "https://itsdangerous.palletsprojects.com/changes/",
+          "comment": "Changes"
+        },
+        {
+          "type": "website",
+          "url": "https://discord.gg/pallets",
+          "comment": "Chat"
+        },
+        {
+          "type": "documentation",
+          "url": "https://itsdangerous.palletsprojects.com/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://palletsprojects.com/donate",
+          "comment": "Donate"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pallets/itsdangerous/",
+          "comment": "Source"
         }
       ],
-      "purl": "pkg:pypi/itsdangerous@2.2.0",
       "type": "library",
       "bom-ref": "pkg:pypi/itsdangerous@2.2.0",
       "properties": [
         {
           "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/itsdangerous-2.2.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.8"
+        },
+        {
+          "name": "SrcFile",
           "value": "requirements.txt"
         }
       ],
@@ -322,29 +2921,1306 @@
       }
     },
     {
-      "author": "Hsiaoming Yang <me@lepture.com>",
+      "group": "",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "description": "brain-dead simple config-ini parsing",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/iniconfig@2.3.1",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/pytest-dev/iniconfig",
+          "comment": "Homepage"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/iniconfig@2.3.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/iniconfig-2.3.1.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "idna",
+      "version": "3.21",
+      "description": "Internationalized Domain Names in Applications (IDNA)",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/idna@3.21",
+      "externalReferences": [
+        {
+          "type": "release-notes",
+          "url": "https://github.com/kjd/idna/blob/master/HISTORY.md",
+          "comment": "Changelog"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/kjd/idna/issues",
+          "comment": "Issue tracker"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/kjd/idna",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/idna@3.21",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/idna-3.21.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "httpx",
+      "version": "0.29.0",
+      "description": "The next generation HTTP client.",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/httpx@0.29.0",
+      "externalReferences": [
+        {
+          "type": "release-notes",
+          "url": "https://github.com/encode/httpx/blob/master/CHANGELOG.md",
+          "comment": "Changelog"
+        },
+        {
+          "type": "documentation",
+          "url": "https://www.python-httpx.org",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/encode/httpx",
+          "comment": "Homepage"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/encode/httpx",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpx@0.29.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/httpx-0.29.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "description": "A minimal low-level HTTP client.",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/httpcore@1.0.9",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://www.encode.io/httpcore",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://www.encode.io/httpcore/",
+          "comment": "Homepage"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/encode/httpcore",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/httpcore@1.0.9",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/httpcore-1.0.9.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.8"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Nathaniel J. Smith",
+      "publisher": "Nathaniel J. Smith",
+      "group": "",
+      "name": "h11",
+      "version": "0.16.0",
+      "description": "A pure-Python, bring-your-own-I/O implementation of HTTP/1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/h11@0.16.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/python-hyper/h11"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/h11@0.16.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/h11-0.16.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.8"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "filelock",
+      "version": "4.4.2",
+      "description": "A platform independent file lock.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/filelock@4.4.2",
+      "externalReferences": [
+        {
+          "type": "release-notes",
+          "url": "https://py-filelock.readthedocs.io/en/latest/changelog.html",
+          "comment": "Changelog"
+        },
+        {
+          "type": "documentation",
+          "url": "https://py-filelock.readthedocs.io",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/tox-dev/filelock",
+          "comment": "Homepage"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/tox-dev/filelock",
+          "comment": "Source"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/tox-dev/filelock/issues",
+          "comment": "Tracker"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/filelock@4.4.2",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/filelock-4.4.2.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "fastapi",
+      "version": "0.167.0",
+      "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/fastapi@0.167.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/fastapi/fastapi",
+          "comment": "Homepage"
+        },
+        {
+          "type": "documentation",
+          "url": "https://fastapi.tiangolo.com/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/fastapi/fastapi",
+          "comment": "Repository"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/fastapi/fastapi/issues",
+          "comment": "Issues"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://fastapi.tiangolo.com/release-notes/",
+          "comment": "Changelog"
+        }
+      ],
+      "type": "framework",
+      "bom-ref": "pkg:pypi/fastapi@0.167.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/fastapi-0.167.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Christian Heimes",
+      "publisher": "Christian Heimes",
+      "group": "",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "description": "XML bomb protection for Python stdlib modules",
+      "licenses": [
+        {
+          "license": {
+            "id": "PSF-2.0",
+            "url": "https://opensource.org/licenses/PSF-2.0",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "false"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "false"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/defusedxml@0.7.1",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/tiran/defusedxml"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/defusedxml@0.7.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/defusedxml-0.7.1.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Jan Kowalleck",
+      "publisher": "Jan Kowalleck",
+      "group": "",
+      "name": "cyclonedx-python-lib",
+      "version": "11.14.0",
+      "description": "Python library for CycloneDX",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "https://opensource.org/licenses/Apache-2.0",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/cyclonedx-python-lib@11.14.0",
+      "externalReferences": [
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/CycloneDX/cyclonedx-python-lib/issues",
+          "comment": "Bug Tracker"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://github.com/CycloneDX/cyclonedx-python-lib/releases",
+          "comment": "Changelog"
+        },
+        {
+          "type": "documentation",
+          "url": "https://cyclonedx-python-library.readthedocs.io/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "other",
+          "url": "https://owasp.org/donate/?reponame=www-project-cyclonedx&title=OWASP+CycloneDX",
+          "comment": "Funding"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/CycloneDX/cyclonedx-python-lib/#readme",
+          "comment": "Homepage"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/CycloneDX/cyclonedx-python-lib",
+          "comment": "Repository"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/cyclonedx-python-lib@11.14.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/cyclonedx_python_lib-11.14.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.9,<4"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "description": "cryptography is a package which provides cryptographic recipes and primitives to Python developers.",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/cryptography@51.0.1",
+      "externalReferences": [
+        {
+          "type": "release-notes",
+          "url": "https://cryptography.io/en/latest/changelog/",
+          "comment": "changelog"
+        },
+        {
+          "type": "documentation",
+          "url": "https://cryptography.io/",
+          "comment": "documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/pyca/cryptography",
+          "comment": "homepage"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/pyca/cryptography/issues",
+          "comment": "issues"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pyca/cryptography/",
+          "comment": "source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/cryptography@51.0.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/cryptography-51.0.1.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.9, !=3.9.0, !=3.9.1"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "click",
+      "version": "8.5.1",
+      "description": "Composable command line interface toolkit",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:pypi/click@8.5.1",
+      "externalReferences": [
+        {
+          "type": "release-notes",
+          "url": "https://click.palletsprojects.com/page/changes/",
+          "comment": "Changes"
+        },
+        {
+          "type": "website",
+          "url": "https://discord.gg/pallets",
+          "comment": "Chat"
+        },
+        {
+          "type": "documentation",
+          "url": "https://click.palletsprojects.com/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://palletsprojects.com/donate",
+          "comment": "Donate"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/pallets/click/",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/click@8.5.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/click-8.5.1.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "description": "The Real First Universal Charset Detector. Open, modern and actively maintained alternative to Chardet.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "https://opensource.org/licenses/MIT",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/charset-normalizer@3.5.3",
+      "externalReferences": [
+        {
+          "type": "release-notes",
+          "url": "https://github.com/jawah/charset_normalizer/blob/master/CHANGELOG.md",
+          "comment": "Changelog"
+        },
+        {
+          "type": "documentation",
+          "url": "https://charset-normalizer.readthedocs.io/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/jawah/charset_normalizer",
+          "comment": "Code"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/jawah/charset_normalizer/issues",
+          "comment": "Issue tracker"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/charset-normalizer@3.5.3",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/charset_normalizer-3.5.3.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.7"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Matt Davis, Matt Clay",
+      "publisher": "Matt Davis, Matt Clay",
+      "group": "",
+      "name": "cffi",
+      "version": "2.1.1",
+      "description": "Foreign Function Interface for Python calling C code.",
+      "licenses": [
+        {
+          "expression": "MIT-0"
+        }
+      ],
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://cffi.readthedocs.io/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://cffi.readthedocs.io/en/latest/whatsnew.html",
+          "comment": "Changelog"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/python-cffi/cffi/releases",
+          "comment": "Download"
+        },
+        {
+          "type": "website",
+          "url": "https://groups.google.com/forum/#!forum/python-cffi",
+          "comment": "Contact"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/python-cffi/cffi",
+          "comment": "Source Code"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/python-cffi/cffi/issues",
+          "comment": "Issue Tracker"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/cffi-2.1.1.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "cdx:pip:markers",
+          "value": "platform_python_implementation != 'PyPy'"
+        },
+        {
+          "name": "cdx:pip:structuredMarkers",
+          "value": "[{\"variable\":\"platform_python_implementation\",\"operator\":\"!=\",\"value\":\"PyPy\"}]"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Kenneth Reitz",
+      "publisher": "Kenneth Reitz",
+      "group": "",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "description": "Python package for providing Mozilla's CA Bundle.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0",
+            "url": "https://opensource.org/licenses/MPL-2.0",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Copyleft Limited"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/certifi/python-certifi"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/certifi/python-certifi",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/certifi@2026.11.20",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/certifi-2026.11.20.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.7"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Copyleft Limited"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Eric Larson, Frost Ming, William Woodruff",
+      "publisher": "Eric Larson, Frost Ming, William Woodruff",
+      "group": "",
+      "name": "CacheControl",
+      "version": "0.15.0",
+      "description": "httplib2 caching for requests",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/cachecontrol@0.15.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://pypi.org/project/CacheControl/",
+          "comment": "Homepage"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/psf/cachecontrol/issues",
+          "comment": "Issues"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/psf/cachecontrol",
+          "comment": "Source"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/cachecontrol@0.15.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/cachecontrol-0.15.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "author": "Sebastian Kraemer",
+      "publisher": "Sebastian Kraemer",
+      "group": "",
+      "name": "boolean.py",
+      "version": "5.0",
+      "description": "Define boolean algebras, create and parse boolean expressions and create custom boolean DSL.",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "url": "https://opensource.org/licenses/BSD-2-Clause",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
+          }
+        }
+      ],
+      "purl": "pkg:pypi/boolean.py@5.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/bastikr/boolean.py"
+        }
+      ],
+      "type": "library",
+      "bom-ref": "pkg:pypi/boolean.py@5.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/boolean_py-5.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./.venv/lib/python3.15/site-packages/boolean_py-5.0.dist-info/METADATA"
+            }
+          ]
+        }
+      }
+    },
+    {
       "group": "",
       "name": "Authlib",
-      "version": "1.3.2",
+      "version": "1.9.11",
       "description": "The ultimate Python library in building OAuth and OpenID Connect servers and clients.",
       "licenses": [
         {
           "license": {
-            "id": "0BSD",
-            "url": "https://opensource.org/licenses/0BSD"
+            "id": "BSD-3-Clause",
+            "url": "https://opensource.org/licenses/BSD-3-Clause",
+            "properties": [
+              {
+                "name": "cdx:license:category",
+                "value": "Permissive"
+              },
+              {
+                "name": "cdx:license:foss",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:osiApproved",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:fsfLibre",
+                "value": "true"
+              },
+              {
+                "name": "cdx:license:deprecated",
+                "value": "false"
+              }
+            ]
           }
+        }
+      ],
+      "purl": "pkg:pypi/authlib@1.9.11",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://docs.authlib.org/",
+          "comment": "Documentation"
         },
         {
-          "license": {
-            "id": "BSD-3-Clause",
-            "url": "https://opensource.org/licenses/BSD-3-Clause"
-          }
+          "type": "website",
+          "url": "https://authlib.org/plans",
+          "comment": "Purchase"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/authlib/authlib/issues",
+          "comment": "Issues"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/authlib/authlib",
+          "comment": "Source"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/sponsors/lepture",
+          "comment": "Donate"
+        },
+        {
+          "type": "website",
+          "url": "https://blog.authlib.org/",
+          "comment": "Blog"
         }
       ],
-      "purl": "pkg:pypi/authlib@1.3.2",
       "type": "library",
-      "bom-ref": "pkg:pypi/authlib@1.3.2",
+      "bom-ref": "pkg:pypi/authlib@1.9.11",
       "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/authlib-1.9.11.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "cdx:license:category",
+          "value": "Permissive"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "anyio",
+      "version": "4.16.0",
+      "description": "High-level concurrency and networking framework on top of asyncio or Trio",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "externalReferences": [
+        {
+          "type": "documentation",
+          "url": "https://anyio.readthedocs.io/en/latest/",
+          "comment": "Documentation"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://anyio.readthedocs.io/en/stable/versionhistory.html",
+          "comment": "Changelog"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/agronholm/anyio",
+          "comment": "Source code"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/agronholm/anyio/issues",
+          "comment": "Issue tracker"
+        }
+      ],
+      "type": "framework",
+      "bom-ref": "pkg:pypi/anyio@4.16.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/anyio-4.16.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
         {
           "name": "SrcFile",
           "value": "requirements.txt"
@@ -365,23 +4241,44 @@
       }
     },
     {
-      "author": "Tom Christie <tom@tomchristie.com>",
       "group": "",
-      "name": "httpx",
-      "version": "0.27.2",
-      "description": "The next generation HTTP client.",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "description": "Reusable constraint types to use with typing.Annotated",
       "licenses": [
         {
-          "license": {
-            "id": "0BSD",
-            "url": "https://opensource.org/licenses/0BSD"
-          }
+          "expression": "MIT"
         }
       ],
-      "purl": "pkg:pypi/httpx@0.27.2",
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/annotated-types/annotated-types",
+          "comment": "Homepage"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/annotated-types/annotated-types",
+          "comment": "Source"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://github.com/annotated-types/annotated-types/releases",
+          "comment": "Changelog"
+        }
+      ],
       "type": "library",
-      "bom-ref": "pkg:pypi/httpx@0.27.2",
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0",
       "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/annotated_types-0.8.0.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.10"
+        },
         {
           "name": "SrcFile",
           "value": "requirements.txt"
@@ -402,23 +4299,54 @@
       }
     },
     {
-      "author": "Samuel Colvin <s@muelcolvin.com>, Eric Jolibois <em.jolibois@gmail.com>, Hasan Ramezani <hasan.r67@gmail.com>",
       "group": "",
-      "name": "pydantic-settings",
-      "version": "2.5.2",
-      "description": "Settings management using Pydantic",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "description": "Document parameters, class attributes, return types, and variables inline, with Annotated.",
       "licenses": [
         {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/licenses/MIT"
-          }
+          "expression": "MIT"
         }
       ],
-      "purl": "pkg:pypi/pydantic-settings@2.5.2",
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/fastapi/annotated-doc",
+          "comment": "Homepage"
+        },
+        {
+          "type": "documentation",
+          "url": "https://github.com/fastapi/annotated-doc",
+          "comment": "Documentation"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/fastapi/annotated-doc",
+          "comment": "Repository"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/fastapi/annotated-doc/issues",
+          "comment": "Issues"
+        },
+        {
+          "type": "release-notes",
+          "url": "https://github.com/fastapi/annotated-doc/release-notes.md",
+          "comment": "Changelog"
+        }
+      ],
       "type": "library",
-      "bom-ref": "pkg:pypi/pydantic-settings@2.5.2",
+      "bom-ref": "pkg:pypi/annotated-doc@0.0.7",
       "properties": [
+        {
+          "name": "SrcFile",
+          "value": ".venv/lib/python3.15/site-packages/annotated_doc-0.0.7.dist-info/METADATA"
+        },
+        {
+          "name": "cdx:python:requires_python",
+          "value": ">=3.11"
+        },
         {
           "name": "SrcFile",
           "value": "requirements.txt"
@@ -439,93 +4367,12 @@
       }
     },
     {
-      "author": "Seth Michael Larson <sethmichaellarson@gmail.com>, David Glick <david@glicksoftware.com>",
       "group": "",
-      "name": "truststore",
-      "version": "0.9.2",
-      "description": "Verify certificates using native system trust stores",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/licenses/MIT"
-          }
-        }
-      ],
-      "purl": "pkg:pypi/truststore@0.9.2",
+      "name": "boolean-py",
+      "version": "5.0",
+      "purl": "pkg:pypi/boolean-py@5.0",
       "type": "library",
-      "bom-ref": "pkg:pypi/truststore@0.9.2",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Roger Light <roger@atchoo.org>",
-      "group": "",
-      "name": "paho-mqtt",
-      "version": "2.1.0",
-      "description": "MQTT version 5.0/3.1.1 client class",
-      "licenses": [
-        {
-          "expression": "OSI Approved OR EPL-2.0 OR BSD-3-Clause"
-        }
-      ],
-      "purl": "pkg:pypi/paho-mqtt@2.1.0",
-      "type": "library",
-      "bom-ref": "pkg:pypi/paho-mqtt@2.1.0",
-      "properties": [
-        {
-          "name": "SrcFile",
-          "value": "requirements.txt"
-        }
-      ],
-      "evidence": {
-        "identity": {
-          "field": "purl",
-          "confidence": 0.5,
-          "methods": [
-            {
-              "technique": "manifest-analysis",
-              "confidence": 0.5,
-              "value": "./requirements.txt"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "author": "Holger Krekel, Bruno Oliveira, Ronny Pfannschmidt, Floris Bruynooghe, Brianna Laugher, Florian Bruhin, Others (See AUTHORS)",
-      "group": "",
-      "name": "pytest",
-      "version": "8.3.3",
-      "description": "pytest: simple powerful testing with Python",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "url": "https://opensource.org/licenses/MIT"
-          }
-        }
-      ],
-      "purl": "pkg:pypi/pytest@8.3.3",
-      "type": "library",
-      "bom-ref": "pkg:pypi/pytest@8.3.3",
+      "bom-ref": "pkg:pypi/boolean-py@5.0",
       "properties": [
         {
           "name": "SrcFile",
@@ -541,6 +4388,76 @@
               "technique": "manifest-analysis",
               "confidence": 0.5,
               "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "colorama",
+      "version": "0.4.6",
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "type": "library",
+      "bom-ref": "pkg:pypi/colorama@0.4.6",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements-dev.txt"
+        },
+        {
+          "name": "cdx:pip:markers",
+          "value": "sys_platform == 'win32'"
+        },
+        {
+          "name": "cdx:pip:structuredMarkers",
+          "value": "[{\"variable\":\"sys_platform\",\"operator\":\"==\",\"value\":\"win32\"}]"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements-dev.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "group": "",
+      "name": "win-inet-pton",
+      "version": "1.1.0",
+      "purl": "pkg:pypi/win-inet-pton@1.1.0",
+      "type": "library",
+      "bom-ref": "pkg:pypi/win-inet-pton@1.1.0",
+      "properties": [
+        {
+          "name": "SrcFile",
+          "value": "requirements.txt"
+        },
+        {
+          "name": "cdx:pip:markers",
+          "value": "sys_platform == 'win32'"
+        },
+        {
+          "name": "cdx:pip:structuredMarkers",
+          "value": "[{\"variable\":\"sys_platform\",\"operator\":\"==\",\"value\":\"win32\"}]"
+        }
+      ],
+      "evidence": {
+        "identity": {
+          "field": "purl",
+          "confidence": 0.5,
+          "methods": [
+            {
+              "technique": "manifest-analysis",
+              "confidence": 0.5,
+              "value": "./requirements.txt"
             }
           ]
         }

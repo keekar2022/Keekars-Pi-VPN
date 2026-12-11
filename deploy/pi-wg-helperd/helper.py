@@ -152,15 +152,60 @@ def _parse_conf_info(content: str) -> dict:
     }
 
 
-async def _run(*args: str, input_data: bytes | None = None) -> tuple[int, bytes, bytes]:
+async def _run(*args: str, input_data: bytes | None = None, timeout: float | None = None) -> tuple[int, bytes, bytes]:
     proc = await asyncio.create_subprocess_exec(
         *args,
         stdin=asyncio.subprocess.PIPE if input_data is not None else None,
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.PIPE,
     )
-    stdout, stderr = await proc.communicate(input=input_data)
+    try:
+        stdout, stderr = await asyncio.wait_for(proc.communicate(input=input_data), timeout)
+    except asyncio.TimeoutError:
+        proc.kill()
+        await proc.wait()
+        raise HelperError("command timed out")
     return proc.returncode, stdout, stderr
+
+
+GATEWAY = ("/usr/bin/python3", "/opt/pi-gateway/pi_gateway.py")
+
+
+async def _gateway(*args: str) -> dict:
+    # Fixed argv to the root gateway helper; it re-validates every argument.
+    rc, out, err = await _run(*GATEWAY, *args, timeout=60)
+    if rc != 0:
+        raise HelperError(f"gateway {args[0]} failed: {err.decode(errors='replace')[:300]}")
+    try:
+        result = json.loads(out or b"{}")
+    except json.JSONDecodeError:
+        raise HelperError(f"gateway {args[0]} returned invalid JSON")
+    return result if isinstance(result, dict) else {}
+
+
+async def cmd_ts_info(_req: dict) -> dict:
+    return await _gateway("tailscale-info")
+
+
+async def cmd_ts_exit_node(req: dict) -> dict:
+    enabled = req.get("enabled")
+    if not isinstance(enabled, bool):
+        raise HelperError("enabled must be a boolean")
+    return await _gateway("exit-node", "--state", "on" if enabled else "off")
+
+
+async def cmd_ts_ping(req: dict) -> dict:
+    try:
+        if not isinstance(req.get("peer"), str):
+            raise ValueError
+        peer = str(ipaddress.ip_address(req["peer"]))
+    except ValueError:
+        raise HelperError("invalid peer address")
+    return await _gateway("ping", "--peer", peer)
+
+
+async def cmd_ts_netcheck(_req: dict) -> dict:
+    return await _gateway("netcheck")
 
 
 async def cmd_genkey(_req: dict) -> dict:
@@ -353,6 +398,10 @@ DISPATCH = {
     "remove_peer": cmd_remove_peer,
     "tunnel_status": cmd_tunnel_status,
     "set_tunnel_state": cmd_set_tunnel_state,
+    "ts_info": cmd_ts_info,
+    "ts_exit_node": cmd_ts_exit_node,
+    "ts_ping": cmd_ts_ping,
+    "ts_netcheck": cmd_ts_netcheck,
 }
 
 

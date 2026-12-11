@@ -47,6 +47,17 @@ function renderRollbackAlert(alert) {
   banner.classList.remove("hidden");
 }
 
+function renderGatewayStatus(status) {
+  const banner = document.getElementById("gateway-banner");
+  if (!status || status.state === "healthy") {
+    banner.classList.add("hidden");
+    return;
+  }
+  document.getElementById("gateway-banner-text").textContent =
+    `${status.message} DNS: ${status.dns}. Last gateway check: ${status.checked_at}.`;
+  banner.classList.remove("hidden");
+}
+
 document.getElementById("rollback-banner-dismiss").addEventListener("click", async () => {
   try {
     await fetch("/api/monitor/rollback-alert/dismiss", { method: "POST" });
@@ -84,6 +95,7 @@ async function pollStats() {
     document.getElementById("uptime-value").textContent =
       data.uptime_seconds != null ? formatDuration(data.uptime_seconds) : "—";
     renderRollbackAlert(data.rollback_alert);
+    renderGatewayStatus(data.gateway_status);
     statusEl.textContent = "";
 
     const t = new Date().toLocaleTimeString();

@@ -40,6 +40,7 @@ _HEARTBEAT_INTERVAL_S = 60
 # see docs/RUNBOOK.md for what this does/doesn't cover. This app only ever
 # reads it and lets the user dismiss it; it never writes it itself.
 _ROLLBACK_ALERT_PATH = Path("/etc/pi-config-ui/monitor/rollback_alert.json")
+_GATEWAY_STATUS_PATH = Path("/etc/pi-config-ui/gateway/status.json")
 
 _last_downtime_seconds: float | None = None
 _boot_comparison_done = False
@@ -100,6 +101,33 @@ def _load_rollback_alert() -> dict | None:
         return None
 
 
+def _load_gateway_status() -> dict | None:
+    try:
+        with _GATEWAY_STATUS_PATH.open("rb") as stream:
+            raw = stream.read(16385)
+        if len(raw) > 16384:
+            raise ValueError("gateway status too large")
+        data = json.loads(raw)
+        if not isinstance(data, dict):
+            raise ValueError("gateway status must be an object")
+        if not isinstance(data.get("state"), str) or data["state"] not in {
+            "healthy", "native-fallback", "unsupported", "pending-approval", "failed", "degraded",
+        }:
+            raise ValueError("invalid gateway state")
+        if not isinstance(data.get("message"), str) or len(data["message"]) > 1024:
+            raise ValueError("invalid gateway message")
+        if not isinstance(data.get("dns"), str) or data["dns"] not in {"filtered", "unfiltered", "unchanged"}:
+            raise ValueError("invalid gateway DNS state")
+        if not isinstance(data.get("checked_at"), str):
+            raise ValueError("invalid gateway timestamp")
+        datetime.fromisoformat(data["checked_at"])
+        return {key: data[key] for key in ("state", "message", "dns", "checked_at")}
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError, UnicodeError) as exc:
+        logger.error("gateway_status_read_failed", extra={"event": "monitor.gateway_status.read_failed", "error": type(exc).__name__})
+        return {"state": "failed", "message": "Gateway status could not be read; inspect the deployment journal.",
+                "dns": "unchanged", "checked_at": datetime.now(timezone.utc).isoformat()}
 async def heartbeat_loop() -> None:
     while True:
         try:
@@ -174,6 +202,7 @@ async def stats():
         "last_downtime_seconds": _last_downtime_seconds,
         "uptime_seconds": uptime_seconds(),
         "rollback_alert": _load_rollback_alert(),
+        "gateway_status": _load_gateway_status(),
     }
 
 

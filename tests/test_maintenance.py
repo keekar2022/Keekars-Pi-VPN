@@ -3,6 +3,7 @@
 
 import os
 import re
+import select
 import shutil
 import subprocess
 import tempfile
@@ -20,6 +21,42 @@ class MaintenancePolicyTests(unittest.TestCase):
         for script in (MAINTENANCE_SCRIPT, DEPLOY_SCRIPT):
             subprocess.run(["bash", "-n", str(script)], check=True)
 
+    def test_deploy_exits_without_reading_edits_made_during_main(self):
+        source = DEPLOY_SCRIPT.read_text()
+        match = re.search(r"^main\(\) \{.*?^\}\n(.*)\Z", source, re.M | re.S)
+        self.assertIsNotNone(match)
+        entrypoint = match.group(1)
+
+        for status in (0, 7):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as tmp:
+                script = Path(tmp) / "deploy.sh"
+                script.write_text(
+                    '#!/usr/bin/env bash\nset -eu\n'
+                    'main() {\n'
+                    '  printf "ready\\n"\n'
+                    '  IFS= read -r resume\n'
+                    '  printf "Done.\\n"\n'
+                    '  return "$1"\n'
+                    '}\n' + entrypoint
+                )
+                process = subprocess.Popen(
+                    ["bash", str(script), str(status)],
+                    stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE, text=True,
+                )
+                try:
+                    self.assertTrue(select.select([process.stdout], [], [], 5)[0])
+                    self.assertEqual(process.stdout.readline(), "ready\n")
+                    with script.open("a") as changed:
+                        changed.write("\nunexpected (\n")
+                    stdout, stderr = process.communicate("\n", timeout=5)
+                    self.assertEqual(process.returncode, status, stderr)
+                    self.assertEqual(stdout, "Done.\n")
+                finally:
+                    if process.poll() is None:
+                        process.kill()
+                    process.communicate()
+
     def test_update_allows_new_packages_but_refuses_removals(self):
         source = MAINTENANCE_SCRIPT.read_text()
         safe_upgrade = 'full-upgrade --no-remove'
@@ -36,6 +73,13 @@ class MaintenancePolicyTests(unittest.TestCase):
         self.assertIn('run_system_locked 0 os-update cmd_os_update', source)
         self.assertIn('run_system_locked 7200 reboot cmd_reboot', source)
         self.assertIn('run_system_locked 0 boot-check cmd_boot_check', source)
+
+    def test_weekly_update_also_upgrades_adguard_container(self):
+        source = MAINTENANCE_SCRIPT.read_text()
+        os_update = source[source.index("cmd_os_update() {"):source.index("\n}\n", source.index("cmd_os_update() {"))]
+        self.assertIn("cmd_adguard_update", os_update)
+        self.assertIn("pi_gateway.py update-adguard", source)
+        self.assertIn("run_system_locked 0 adguard-update cmd_adguard_update", source)
 
     def test_cron_runs_updates_weekly_without_same_minute_collisions(self):
         source = DEPLOY_SCRIPT.read_text()
@@ -66,7 +110,8 @@ class MaintenancePolicyTests(unittest.TestCase):
         self.assertNotIn("wireguard", packages)
         self.assertNotIn("dnsutils", packages)
         self.assertIn("systemctl is-active --quiet systemd-resolved || PKGS+=(resolvconf)", source)
-        self.assertIn("armhf|armel) PIP_INDEX=(--index-url https://www.piwheels.org/simple)", source)
+        self.assertIn("armhf|armel) PIP_INDEX=(--index-url https://www.piwheels.org/simple --extra-index-url https://pypi.org/simple)", source)
+        self.assertIn("armhf|armel) PKGS+=(build-essential python3-dev)", source)
         self.assertIn("echo rolled-back", source)
         self.assertLess(source.index("    install_dependencies\n"), source.index("    migrate_to_networkmanager\n"))
 
@@ -75,6 +120,7 @@ class MaintenancePolicyTests(unittest.TestCase):
 
         self.assertEqual(source.count("piwheels.org"), 1)
         self.assertIn("armhf|armel) pip_index=", source)
+        self.assertIn("--extra-index-url https://pypi.org/simple", source)
 
     def test_each_device_uses_only_its_own_dns_names(self):
         deploy = DEPLOY_SCRIPT.read_text()
@@ -96,11 +142,26 @@ class MaintenancePolicyTests(unittest.TestCase):
     def test_cloudflare_token_comes_from_pass_and_acme_skips_doh_check(self):
         source = DEPLOY_SCRIPT.read_text()
 
-        self.assertIn('CF_PASS_ENTRY="${CF_PASS_ENTRY-KeekarACI/Cloudflare}"', source)
+        self.assertIn('CF_PASS_ENTRY="${CF_PASS_ENTRY-Keekar/Cloudflare}"', source)
         self.assertIn("s/^API_TOKEN=/CF_Token=/p; s/^Account_ID=/CF_Account_ID=/p", source)
         self.assertNotIn("CF_TOKEN_FILE", source)
         # The LAN resolver sinkholes DoH, so acme.sh's propagation check never passes.
         self.assertIn("--dns dns_cf --dnssleep", source)
+
+    def test_acme_installer_uses_verified_pinned_source(self):
+        source = DEPLOY_SCRIPT.read_text()
+        body = re.search(
+            r"provision_tls_cert\(\) \{(.*?)\n\}\n", source, re.S
+        ).group(1)
+
+        self.assertNotIn("https://get.acme.sh", body)
+        self.assertRegex(body, r"ACME_COMMIT=[0-9a-f]{40}\n")
+        self.assertRegex(body, r"ACME_SHA256=[0-9a-f]{64}\n")
+        self.assertIn("curl --fail --show-error --location", body)
+        self.assertLess(body.index("sha256sum --check"), body.index("tar -xzf"))
+        self.assertIn('--install --home /root/.acme.sh', body)
+        self.assertIn('--auto-upgrade 0', body)
+        self.assertIn("trap ", body)
 
     def test_ddns_publishes_ipv4_a_and_stable_ipv6_aaaa(self):
         source = MAINTENANCE_SCRIPT.read_text()
@@ -133,15 +194,21 @@ class MaintenancePolicyTests(unittest.TestCase):
         self.assertLess(source.index("    configure_wifi\n"), source.index("    configure_mdns\n"))
         self.assertLess(source.index("    configure_mdns\n"), source.index("    configure_sso\n"))
 
-    def test_split_dns_is_opt_in_validated_and_removable(self):
+    def test_host_dns_is_pinned_to_fixed_public_and_tailscale_resolvers(self):
         source = DEPLOY_SCRIPT.read_text()
+        body = re.search(r"configure_host_dns\(\) \{(.*?)\nREMOTE\n\}\n", source, re.S).group(1)
 
-        self.assertIn('SPLIT_DNS="${SPLIT_DNS:-}"', source)
-        self.assertIn('[ "$SPLIT_DNS" = "none" ] && SPLIT_DNS=""', source)
-        self.assertIn("SPLIT_DNS must look like keekar.au=192.168.1.200", source)
-        # Routing-only domain, so every other lookup keeps the normal servers.
-        self.assertIn("Domains=~%s", source)
-        self.assertIn('rm -f "$SPLIT_CONF"', source)
+        # The Pi itself never resolves through AdGuard, the router or DHCP/RA-provided servers.
+        self.assertIn('HOST_DNS="1.1.1.1 8.8.8.8 100.100.100.100"', body)
+        self.assertIn(r"[main]\ndns=none\nsystemd-resolved=false", body)
+        self.assertIn(r"[Resolve]\nDNS=%s\nDomains=~.\nFallbackDNS=", body)
+        self.assertIn('resolvectl revert "$dev"', body)
+        for legacy in ("resolved.conf.d/pi-config-ui-split.conf", "conf.d/91-pi-gateway-dns.conf",
+                       "resolved.conf.d/zz-pi-gateway-adguard.conf"):
+            self.assertIn(legacy, body)
+        self.assertNotIn("SPLIT_DNS", source)
+        self.assertLess(source.index("    migrate_to_networkmanager\n"), source.index("    configure_host_dns\n"))
+        self.assertLess(source.index("    configure_host_dns\n"), source.index("    configure_gateway\n"))
 
     def test_health_restarts_resolver_once_when_sso_does_not_resolve(self):
         body = re.search(r"cmd_health\(\) \{(.*?)\n\}\n", MAINTENANCE_SCRIPT.read_text(), re.S).group(1)

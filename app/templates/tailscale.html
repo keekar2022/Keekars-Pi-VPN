@@ -1,0 +1,31 @@
+<!-- Concept: Mukesh Kesharwani -->
+<!-- Contact: mukesh.kesharwani@adobe.com -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Tailscale</h1>
+<p class="hint wide">Read-mostly view. Nothing here logs the Pi out of the tailnet or changes SSH and subnet routes.</p>
+<p id="ts-status"></p>
+
+<h2>This Pi</h2>
+<table id="ts-self"><tbody></tbody></table>
+
+<h2>Roles</h2>
+<table id="ts-roles">
+  <thead><tr><th>Role</th><th>Advertised</th><th>Approved in tailnet</th><th></th></tr></thead>
+  <tbody></tbody>
+</table>
+<p class="hint wide">Turning the exit node off keeps the Pi enrolled and its subnet routes working; it only stops offering internet egress. The choice survives the 10-minute health check and redeploys.</p>
+
+<h2>Peers</h2>
+<table id="ts-peers">
+  <thead><tr><th>Name</th><th>OS</th><th>Status</th><th>Tailscale IP</th><th>Connection</th><th></th></tr></thead>
+  <tbody></tbody>
+</table>
+<pre id="ts-ping-output" class="hidden"></pre>
+
+<h2>Diagnostics</h2>
+<button id="ts-netcheck">Run network check</button>
+<table id="ts-netcheck-result" class="hidden"><tbody></tbody></table>
+
+<script src="/static/tailscale.js"></script>
+{% endblock %}

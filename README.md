@@ -67,19 +67,26 @@ timesheet.
 
 ## Install on-device
 
-On 32-bit Raspberry Pi OS (`armhf`), use piwheels so C-extension
-dependencies (psutil, pyroute2) install as prebuilt `armv6l` wheels instead
-of compiling from source:
+Requires **Python 3.11 or newer**. On 32-bit Raspberry Pi OS (`armhf`),
+use piwheels for available `armv6l` wheels, with PyPI fallback for missing
+releases. Current psutil has no ARMv6 wheel and must compile from source
+(allow extra time on the Pi Zero W):
 
 ```
+sudo apt-get install build-essential python3-dev
 python3 -m venv venv
 source venv/bin/activate
-pip install --index-url https://www.piwheels.org/simple -r requirements.txt
+pip install --index-url https://www.piwheels.org/simple \
+  --extra-index-url https://pypi.org/simple -r requirements.txt
 ```
 
 On arm64 boards (Walnut Pi / Armbian), piwheels has no wheels — plain
 `pip install -r requirements.txt` gets prebuilt aarch64 wheels from PyPI.
 `deploy/deploy.sh` picks the right source automatically.
+
+Runtime and development requirements pin the complete dependency tree.
+See [dependency maintenance](docs/DEPENDENCIES.md) for regeneration,
+security checks, vendored browser libraries, and deployment limitations.
 
 ## Configuration
 
@@ -125,12 +132,15 @@ sudo systemctl enable --now pi-config-ui
 Or use the fully automated path — `./deploy/deploy.sh` drives all of this
 (and the WireGuard helper, maintenance cron jobs, and boot-health failsafe
 below) over SSH from your own machine; see `docs/RUNBOOK.md` for details.
+Let deployments finish before editing or updating their local source files.
+The launcher exits explicitly after its main routine so Bash cannot parse
+changed trailing bytes after a long-running deployment completes.
 Each device needs its own hostnames on the first deploy (saved on the
 device in `/etc/pi-config-ui/device.env`, so later runs omit them):
 
 ```
 PI_HOST=root@192.168.1.24 CERT_CN=vpn2.bpl.keekar.au \
-  SPLIT_DNS=keekar.au=192.168.1.200 WIFI_EXTRA_SSIDS="keekar5G" ./deploy/deploy.sh
+  WIFI_EXTRA_SSIDS="keekar5G" ./deploy/deploy.sh
 # device at a remote site: admin name resolves to its public IP
 PI_HOST=mkesharw@10.6.0.6 CERT_CN=vpn.bpl.keekar.au ADMIN_RECORD_TARGET=public \
   ./deploy/deploy.sh --skip-deps
@@ -138,6 +148,25 @@ PI_HOST=mkesharw@10.6.0.6 CERT_CN=vpn.bpl.keekar.au ADMIN_RECORD_TARGET=public \
 
 The Cloudflare token (for the Let's Encrypt cert and DDNS) is read from
 `pass show KeekarACI/Cloudflare` and piped straight to the device.
+
+### Tailscale gateway and AdGuard Home
+
+The full SSH deployment also provisions Tailscale as a node, subnet router,
+and exit node. It prefers root-managed Docker/Podman containers for Tailscale
+and AdGuard Home; the original ARMv6 Pi Zero W falls back to native Tailscale
+and displays an unsupported-AdGuard banner. Existing WireGuard client tunnels
+are not started or changed.
+
+First configure the tailnet policy and local `pass` API-token entry, then run
+the normal deployment with `TAILSCALE_TAILNET` and an external `ADGUARD_CONFIG`
+path. Existing AdGuard password hashes, filters and rules are imported once;
+later deployments preserve its configuration and data. Secrets and the YAML
+do not belong in Git.
+
+See [runbook section 18](docs/RUNBOOK.md#18-tailscale-gateway-and-containerized-adguard)
+for prerequisites, the first-deploy command, laptop setup, DNS recovery, and
+the hardware/remote checks still required. Tailnet approval and selecting an
+exit node on the laptop are separate from installation.
 
 ### WireGuard tab
 

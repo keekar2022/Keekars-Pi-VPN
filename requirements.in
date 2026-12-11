@@ -1,0 +1,19 @@
+# Concept: Mukesh Kesharwani
+# Contact: mukesh.kesharwani@adobe.com
+#
+# Direct runtime dependencies. Regenerate requirements.txt with:
+# uv pip compile --upgrade --universal --python-version 3.11 requirements.in -o requirements.txt
+# Do not add PyPI-only hashes: piwheels builds different ARMv6 wheel artifacts.
+
+fastapi==0.167.0
+uvicorn==0.56.0
+psutil==7.2.2
+pyroute2==0.9.7
+jinja2==3.1.6
+python-multipart==0.0.34
+itsdangerous==2.2.0
+authlib==1.9.11
+httpx==0.29.0
+pydantic-settings==2.16.4
+truststore==0.10.5
+paho-mqtt==2.2.0

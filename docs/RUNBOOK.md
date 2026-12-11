@@ -246,6 +246,120 @@ sudo systemctl daemon-reload
 sudo systemctl enable wifi-recovery-check.service   # not wifi-recovery-console — never enabled
 ```
 
+### Manual Wi-Fi recovery from the CLI (Raspberry Pi Zero)
+
+Use this procedure when Wi-Fi is down and the web UI/SSH is unreachable.
+It targets this project's NetworkManager-managed Raspberry Pi OS Lite
+installation. Run these commands **on the Pi**, not on your Mac.
+
+1. **Open a local terminal.** Connect a mini-HDMI display and a USB
+   keyboard through the Zero's USB data/OTG port (use an OTG adapter or
+   hub), then log in. An existing Ethernet or serial-console connection
+   also works. If the automatic recovery dialog opens, use it or exit
+   back to the login console before following these steps.
+
+2. **Check the hardware and router.** Raspberry Pi Zero W, Zero WH, and
+   Zero 2 W have built-in **2.4 GHz-only** Wi-Fi; a 5 GHz-only SSID will
+   not appear. A plain Pi Zero has no built-in Wi-Fi and needs a supported
+   USB adapter. Enable 2.4 GHz on the router; WPA2-Personal (AES) offers
+   broad compatibility, whereas WPA3-only may not work. These Raspberry
+   Pi limits do not describe the separately supported Walnut Pi.
+
+3. **Check NetworkManager and the interface name.**
+   ```bash
+   systemctl is-active NetworkManager
+   nmcli device status
+   ```
+   If NetworkManager is inactive, start it and repeat the device check:
+   ```bash
+   sudo systemctl start NetworkManager
+   nmcli device status
+   ```
+   Find the Wi-Fi interface, normally `wlan0`; substitute its actual name
+   in every command below. If no Wi-Fi interface appears, check the
+   adapter/driver before continuing. If `nmcli` is not installed, this
+   procedure does not match the device's networking setup. On older
+   Raspberry Pi OS installations, use `sudo raspi-config` and select
+   **System Options -> Wireless LAN** instead; do not install or switch
+   network managers just to follow these commands.
+
+4. **Set the country, unblock the radio, and scan.**
+   ```bash
+   sudo raspi-config
+   ```
+   Choose **Localisation Options -> WLAN Country** and select the actual
+   country where the Pi is operating. Menu labels may vary by OS version.
+   Then run:
+   ```bash
+   sudo rfkill unblock wifi
+   sudo nmcli radio wifi on
+   sudo nmcli device wifi rescan ifname wlan0
+   nmcli -f IN-USE,SSID,SIGNAL,SECURITY device wifi list ifname wlan0
+   ```
+   If the SSID is missing, check 2.4 GHz availability, signal strength,
+   and whether the router hides its SSID. A hardware radio block shown
+   by `rfkill list` cannot be cleared with a software unblock.
+
+5. **Connect to the network.** Replace the quoted placeholders with your
+   own names. For an existing saved connection:
+   ```bash
+   nmcli -f NAME,TYPE connection show
+   sudo nmcli --ask connection up id "YOUR_SAVED_CONNECTION_NAME" ifname wlan0
+   ```
+   The saved connection name can differ from the SSID. For a new network:
+   ```bash
+   sudo nmcli --ask device wifi connect "YOUR_WIFI_NAME" ifname wlan0
+   ```
+   Enter the password when prompted; `--ask` keeps it out of shell
+   history. For a hidden SSID, use this command instead:
+   ```bash
+   sudo nmcli --ask device wifi connect "YOUR_WIFI_NAME" ifname wlan0 hidden yes
+   ```
+   If a saved profile contains an obsolete password, run
+   `sudo nmtui`, choose **Edit a connection**, select that profile, update
+   its Wi-Fi password, and save. Exit and retry the saved-connection
+   command above. Do not delete all saved profiles.
+
+6. **Enable automatic reconnection.**
+   ```bash
+   nmcli -f NAME,DEVICE connection show --active
+   sudo nmcli connection modify "YOUR_CONNECTION_NAME" connection.autoconnect yes
+   ```
+   Use the active profile attached to `wlan0`, not a VPN profile.
+   NetworkManager saves the profile and this setting persistently.
+
+7. **Verify Wi-Fi, addressing, and internet access separately.**
+   ```bash
+   nmcli device status
+   ip -4 address show dev wlan0
+   ip route
+   ping -c 3 1.1.1.1
+   getent hosts raspberrypi.com
+   ```
+   `wlan0` should show `connected` and have an IPv4 address. If connected
+   but without a usable address/default route, check router DHCP and
+   the profile's IP settings. A successful IP ping checks reachability;
+   a successful hostname lookup checks DNS. Ping can be blocked, and
+   an active VPN can affect routing, so a failed internet check alone
+   does not prove Wi-Fi is disconnected. For DNS-only failures, see
+   the preceding DNS troubleshooting section. The Pi's DHCP address may
+   have changed; use its current address when reconnecting over SSH.
+
+8. **If connection attempts still fail, collect errors and retry.**
+   ```bash
+   sudo journalctl -u NetworkManager -b -n 80 --no-pager
+   ```
+   Check for authentication failures, missing SSIDs, or DHCP timeouts.
+   As a last retry, restart NetworkManager and repeat step 5:
+   ```bash
+   sudo systemctl restart NetworkManager
+   ```
+   **This interrupts all NetworkManager-managed connections.** Do it
+   only from the local/serial console or another access path that does
+   not depend on NetworkManager, not over SSH through Wi-Fi or managed
+   Ethernet. Do not restart or disable WireGuard client tunnels as a
+   Wi-Fi recovery shortcut (see the safety note in section 9.4).
+
 ## 1c. Headless self-recovery (kernel panic reboot, hardware watchdog, network watchdog)
 
 A headless Pi must come back without anyone touching it. Three layers,
@@ -406,14 +520,12 @@ with a connect-timeout that has nothing to do with the network.
    `"code_challenge_method": "S256"` in `client_kwargs` — authlib's
    `authorize_redirect()` does **not** add PKCE automatically; this is a
    "don't accidentally remove it" callout, not a step to perform.
-4. **The device must always be able to resolve `sso.keekar.au`.** It's a
-   split-horizon name only `192.168.1.200` answers; DHCP also hands out
-   `192.168.1.1`, and when systemd-resolved fails over to it, sign-in
-   breaks (1.0.3+ shows a 503 "Sign-in service unreachable" page; older
-   builds looped with `ERR_TOO_MANY_REDIRECTS`). On home-LAN devices,
-   deploy once with `SPLIT_DNS=keekar.au=192.168.1.200` to pin that domain
-   to `.200`; `maintenance.sh health` also restarts the resolver once if
-   the issuer stops resolving. Check with `resolvectl query sso.keekar.au`.
+4. **The device must always be able to resolve `sso.keekar.au`.** Every
+   deploy pins the Pi's own DNS to `1.1.1.1`, `8.8.8.8` and
+   `100.100.100.100` (see section 18), and public DNS publishes this name;
+   `maintenance.sh health` also restarts the resolver once if the issuer
+   stops resolving. If it fails, sign-in shows a 503 "Sign-in service
+   unreachable" page. Check with `resolvectl query sso.keekar.au`.
 
 ## 5. TLS keypair for the app itself
 
@@ -1329,3 +1441,313 @@ device manually by the tunnel address on whatever's connecting to it.
 Deep-dive references (read these for the "why" behind a step, or the full
 incident narrative — don't duplicate their content back into this file):
 [`docs/PROJECT_NOTES.md`](PROJECT_NOTES.md).
+
+## 18. Tailscale gateway and containerized AdGuard
+
+The normal full deployment now installs a Tailscale node, advertises its
+connected physical LAN as subnet routes, and advertises the Pi as an exit
+node. Clients can reach the Pi, other devices on that LAN, and the internet
+through its ISP connection, even behind CGNAT and without a static public IP.
+Direct IPv4/IPv6 paths are preferred; encrypted relay fallback may be slower.
+An exit node does not remove CGNAT or provide a dedicated public address.
+
+### One-time preparation
+
+1. Keep the existing SSH key/passwordless-sudo, unique device hostname, TLS,
+   and SSO prerequisites. The deployment still runs from your computer,
+   not interactively on the Pi.
+2. Install/unlock `pass` on that computer. Store a Tailscale **API access
+   token** in `Keekar/Tailscale/API_Token`, first line either the raw token
+   or `API_TOKEN=<token>`. Use the vault's normal private input workflow;
+   never paste the token into chat, a command argument, Git, or an env file
+   on the Pi. This is not an OAuth secret or a device enrollment key.
+3. The token's account must be a tailnet Owner/Admin: deployment uses it to
+   create tagged, preauthorized device auth keys and to merge the gateway
+   policy below. Tokens expire; renew the vault entry when needed.
+4. Put the private AdGuard YAML outside the checkout. The default source is
+   the supplied external-volume path; `ADGUARD_CONFIG` can point elsewhere.
+   It must be readable for the first supported install or explicit replacement.
+   The installer preserves existing password hashes; it never needs the
+   original plaintext passwords.
+
+Deployment merges the following shape into the live tailnet policy
+automatically, using the tailnet's single Owner (or `TAILSCALE_ADMIN_LOGIN`)
+and the Pi's actual LAN prefixes. The merge is additive only: existing
+entries, including a different `tag:pi-gateway` owner, are never removed.
+The update uses the policy's ETag, so a concurrent edit fails instead of
+being overwritten. Posting JSON drops HuJSON comments, so the exact original
+policy is first saved to `Keekar/Tailscale/PolicyBackup/<UTC timestamp>`;
+restore it from the admin console if needed. Unchanged policies are not
+rewritten. The snippet is kept for review and manual setups.
+
+```json
+{
+  "tagOwners": {
+    "tag:pi-gateway": ["YOUR_TAILSCALE_LOGIN"]
+  },
+  "autoApprovers": {
+    "routes": {
+      "192.168.8.0/24": ["tag:pi-gateway"],
+      "fd42:abcd::/64": ["tag:pi-gateway"]
+    },
+    "exitNode": ["tag:pi-gateway"]
+  },
+  "grants": [
+    {
+      "src": ["YOUR_TAILSCALE_LOGIN"],
+      "dst": [
+        "tag:pi-gateway",
+        "192.168.8.0/24",
+        "fd42:abcd::/64",
+        "autogroup:internet"
+      ],
+      "ip": ["*"]
+    }
+  ],
+  "ssh": [
+    {
+      "action": "accept",
+      "src": ["YOUR_TAILSCALE_LOGIN"],
+      "dst": ["tag:pi-gateway"],
+      "users": ["root"]
+    }
+  ]
+}
+```
+
+Tailscale rules are additive. Remove or narrow existing broad grants/ACLs
+that also allow other users to these destinations; adding the example does
+not override those rules. The deployment does not modify router DHCP,
+tailnet-wide DNS, or laptop preferences.
+
+Tailscale SSH is enabled on the Pi (`tailscale set --ssh`). From a laptop on
+the tailnet, `ssh root@<pi-hostname>` (for example `ssh root@walnutpi-zerow`)
+is authenticated by Tailscale identity, not an SSH key. It only intercepts
+port 22 on the Pi's Tailscale addresses; LAN SSH used by deployment is
+unchanged. Only `root` is allowed, in accept mode (no periodic re-login).
+
+### First deployment and subsequent runs
+
+```bash
+PI_HOST=root@<pi-lan-ip> CERT_CN=vpn-new.example.net \
+  DDNS_RECORD_NAME=wg-new.example.net \
+  TAILSCALE_TAILNET=<your-tailnet-identifier> \
+  ADGUARD_CONFIG=/path/outside/repository/AdGuardHome.yaml \
+  ./deploy/deploy.sh
+```
+
+Continue using the project's real hostname/domain and SSO configuration;
+the names above are placeholders. After initial enrollment and policy sync,
+normal redeploys preserve the Pi's identity and do not read the API-token
+vault entry or mint another key merely because deployment ran again. If the
+LAN prefixes change, or a Pi is enrolled but not yet synced, the token is read
+once to update the policy and the Pi briefly withdraws and re-advertises its
+routes and exit node: auto-approval applies only to new advertisements. Generated single-use keys
+are stored under `Keekar/Tailscale/Enrollment/<machine-id>`, expire after ten
+minutes, and register persistent devices. Only the short-lived enrollment key
+crosses SSH, through a temporary root-only file; the API token stays local.
+
+Tailscale always runs natively (`tailscaled.service`, from the official
+signed package repository) so Tailscale SSH opens a shell on the Pi itself
+and its firewall rules use the host's iptables backend alongside Docker.
+Runtime checks distinguish the CPU instruction set from Debian's package
+architecture. A compatible existing rootful Docker/Podman is reused for
+AdGuard; supported Debian Docker packages are installed when needed. The
+AdGuard Home image is pinned by multi-platform digest (currently v1.0.2).
+Current official Docker packages exclude the original Pi Zero W (ARMv6): it
+gets native Tailscale, no AdGuard, and a persistent terminal/dashboard
+warning. No obsolete runtime or CPU emulation is installed.
+
+Pis deployed by an earlier version ran Tailscale in a container. The next
+deploy migrates them once: it stops and removes `pi-gateway-tailscale`,
+copies its `tailscaled.state` to `/var/lib/tailscale/` (keeping the node
+identity, so no re-enrollment), renames the old file to
+`tailscaled.state.migrated`, then installs and starts native Tailscale.
+Expect a short Tailscale interruption.
+
+Actual package/registry failures and port conflicts fail explicitly; they
+are not reported as unsupported hardware. `--skip-deps` requires the needed
+packages/runtime/YAML parser already installed and does not install them.
+`--only configure_gateway` assumes `deploy_code` and physical networking
+configuration have already completed; `--only verify_gateway` checks a
+previously provisioned gateway.
+
+Both active default-route physical interfaces require an explicit choice:
+
+```bash
+PI_HOST=root@<pi-lan-ip> GATEWAY_LAN_INTERFACE=eth0 \
+  GATEWAY_LAN_ROUTES=192.168.8.0/24,fd42:abcd::/64 ./deploy/deploy.sh
+```
+
+Overrides must still be connected to the selected physical uplink.
+Loopback, link-local, tunnel/container networks, and default routes are
+never advertised as LAN routes. An existing WireGuard AllowedIPs overlap
+fails safely; resolve the conflict deliberately rather than enabling a
+client tunnel or widening its AllowedIPs. Location/prefix changes are
+recomputed on redeployment, not continuously while the device is moved.
+
+### AdGuard behavior and privacy
+
+Configuration/data persist under `/var/lib/pi-config-ui/gateway/adguard`.
+The original user records/password hashes, filters, allowlists, rewrites,
+and custom rules are retained. DHCP stays disabled, DNS uses TCP/UDP 53,
+and administration uses HTTP port 30005 on the Pi's LAN/Tailscale addresses.
+HTTP on the LAN is unencrypted, as explicitly accepted; Tailscale encrypts
+the remote path. Scoped IPv4/IPv6 rules restrict these listeners to local,
+intended LAN, and Tailscale traffic. Do not forward them from your WAN.
+
+The installer adapts listener/runtime addresses, not imported rules or
+upstream policy. Extra TLS/profiling/DNSCrypt listeners, incompatible client
+restrictions, looping upstreams, or hostname upstreams lacking independent
+bootstrap DNS require review instead of being silently rewritten. The one
+exception: bootstrap/fallback entries pointing at the Pi itself (its own
+LAN/Tailscale address or loopback) are dropped with a printed notice, since
+they could only loop; a primary upstream pointing at the Pi still fails.
+Site-specific upstreams and DNS rewrites may be inappropriate after a move.
+An existing DNS listener is not stopped to free its port.
+
+Subsequent deployments preserve AdGuard UI edits and do not need the
+original external YAML. To replace configuration deliberately:
+
+```bash
+PI_HOST=root@<pi-lan-ip> ADGUARD_CONFIG=/private/new/AdGuardHome.yaml \
+  ADGUARD_REPLACE_CONFIG=1 ./deploy/deploy.sh
+```
+
+The old YAML is backed up alongside the managed configuration before
+replacement, with root-only permissions. Replacement occurs while stopped
+and is validated; failure restores the previous YAML. Keep backups private.
+This imports configuration and subscriptions, not historical query logs or
+the source server's database/cache. AdGuard fetches subscription contents.
+
+### DNS, maintenance, and recovery
+
+**The Pi never uses its own AdGuard (or any DHCP/router DNS) as its
+resolver.** Every deploy's `configure_host_dns` stage, on every device:
+
+- writes `/etc/NetworkManager/conf.d/90-pi-config-ui-dns.conf`
+  (`dns=none`, `systemd-resolved=false`), so no connection hands DHCP/RA
+  servers to the resolver;
+- with systemd-resolved, writes
+  `/etc/systemd/resolved.conf.d/90-pi-config-ui-dns.conf`
+  (`DNS=1.1.1.1 8.8.8.8 100.100.100.100`, `Domains=~.`, no fallback) and
+  reverts per-link servers on Ethernet/Wi-Fi; without it, writes those
+  three servers to a static `/etc/resolv.conf`;
+- removes the superseded `pi-config-ui-split.conf` (keekar.au split DNS),
+  `91-pi-gateway-dns.conf` and `zz-pi-gateway-adguard.conf`;
+- reloads NetworkManager and restarts the resolver only when a file changed.
+  Client WireGuard tunnels, Tailscale and SSH are not touched.
+
+`resolvectl dns` should show `Global: 1.1.1.1 8.8.8.8 100.100.100.100` and
+no servers on the links. `100.100.100.100` answers tailnet (MagicDNS) names
+only; it returns SERVFAIL for public names because tailnet DNS is not
+accepted on the Pi, so public names come from the first two servers.
+
+AdGuard serves other clients only: devices explicitly using the Pi's LAN or
+Tailscale address as DNS (for example via the Wi-Fi access point's DHCP
+setting). Explicit bind addresses avoid systemd-resolved's `127.0.0.53`
+stub. Startup waits for the Pi's Tailscale addresses; health checks repair
+stale listener bindings without replacing imported rules or logins.
+Browser/app DoH, encrypted DNS and client overrides can bypass filtering.
+Exit-node clients whose DNS Tailscale forwards through the exit node use the
+Pi's own (unfiltered) resolvers; point them at AdGuard's Tailscale address
+to filter.
+
+The locked maintenance health job (about every ten minutes) checks that
+AdGuard answers over UDP and TCP. If not, status is `degraded` ("AdGuard is
+not answering DNS for clients; this Pi's own DNS is unaffected"); the Pi's
+DNS is never changed. To check now:
+
+```bash
+sudo python3 /opt/pi-gateway/pi_gateway.py health
+sudo python3 /opt/pi-gateway/pi_gateway.py verify
+sudo journalctl -u tailscaled -u pi-gateway-adguard -n 100 --no-pager
+```
+
+Root-owned helper/unit sources live under `/opt/pi-gateway`, separate from
+the app-owned installation directory. Private gateway settings are in
+`/etc/pi-config-ui/gateway/config.json`; the separate non-secret status file
+feeds the authenticated dashboard. Its timestamp is the last check, not a
+promise of real-time health. The web app receives no container socket or
+root execution privilege.
+
+Unmanaged existing Tailscale installations and backend identity migrations
+are refused rather than duplicated. Do not delete the persistent Tailscale
+state to resolve a failure: doing so loses the node identity. Inspect the
+service journal and saved settings first.
+
+AdGuard runs from a container image, so apt never upgrades it. The weekly
+`os-update` job (Wednesday 05:00) runs `maintenance.sh adguard-update`,
+which pulls `adguard/adguardhome:latest`, validates the existing
+configuration with the new image, pins the new digest in
+`/etc/pi-config-ui/gateway/adguard-image`, restarts AdGuard and waits for
+healthy DNS. If DNS fails it restores the previous image and the
+pre-update `AdGuardHome.yaml.pre-update` automatically. Redeploys keep the
+pinned digest and never downgrade. To update now:
+`sudo /opt/pi-config-ui/maintenance.sh adguard-update`.
+
+The health job sets its own system `PATH`, so cron's minimal
+`/usr/bin:/bin` no longer causes "Unable to execute sysctl" failures.
+
+### Web UI: Tailscale and AdGuard tabs
+
+Both tabs sit behind the app's SSO login.
+
+**Tailscale** (`/tailscale`) shows the Pi's tailnet name, IPs, tags, home
+relay, SSH state, node key expiry and version; each role (node, subnet
+routes, exit node) as advertised vs. approved in the tailnet; and peers with
+online state and direct/relay path. Actions are deliberately limited to:
+
+- **Exit node on/off.** Stored in `/etc/pi-config-ui/gateway/preferences.json`
+  and honoured by the health job and redeploys. Turning it off keeps the node
+  enrolled and its subnet routes working.
+- **Ping** a current tailnet peer (only peer Tailscale IPs are accepted).
+- **Network check** (`tailscale netcheck` summary: UDP, IPv6, hard NAT,
+  port mapping, nearest relay).
+
+There is no logout, re-authentication, SSH toggle or route editing from the
+UI, so it cannot detach the Pi from the tailnet. Key rotation is display
+only: tagged devices have key expiry disabled. Requests go through the
+root `pi-wg-helperd` helper's fixed `ts_*` commands, which call
+`/opt/pi-gateway/pi_gateway.py`; the web app itself stays unprivileged.
+
+**AdGuard** (`/adguard/`) is an HTTPS reverse proxy to the local AdGuard
+UI at `127.0.0.1:30005`. AdGuard's own login still applies. Only its
+`agh_session` cookie is forwarded (never the app's session cookie), and a
+relaxed CSP that allows AdGuard's inline scripts applies only under
+`/adguard/`. Direct `http://<pi>:30005` access still works.
+
+### Laptop setup and remote acceptance
+
+1. Install Tailscale on the laptop, sign into the intended tailnet, and
+   confirm route/exit-node approval in the admin console. Advertisement
+   alone is not approval; a pending banner is not a working-tunnel claim.
+2. On macOS/Windows, select the Pi in Tailscale's **Exit nodes** menu and
+   enable Tailscale DNS. On Linux, enable route acceptance and choose the
+   Pi with `sudo tailscale set --accept-routes=true --exit-node=<pi-name> --accept-dns=true`.
+   The deployment does not run these commands on your laptop.
+3. Decide whether to enable the client's **Allow local network access**:
+   this concerns the laptop's current LAN, not access to the Pi's advertised
+   remote LAN. Overlapping laptop/remote LAN prefixes need explicit routing
+   review or renumbering; the Pi cannot inspect a disconnected laptop.
+4. Test from outside the Pi's LAN: `tailscale ping <pi-name>` should show a
+   direct or relayed path. Reach a known remote LAN service by IP, and open
+   `http://<pi-tailscale-ip>:30005` using the existing AdGuard login.
+5. Compare ordinary DNS resolution of a domain covered by your own block
+   rules with `nslookup <blocked-domain> <pi-tailscale-ip>` and AdGuard's
+   query log. Check allowed DNS too; do not assume a running container
+   proves filtering or that app-level encrypted DNS follows it.
+6. Compare the laptop's public internet egress IP with the Pi site's egress
+   using a trusted IP-check service. IPv4 may remain shared by ISP CGNAT;
+   test IPv6 when available. Sites' geolocation databases may label the
+   city/country incorrectly; access to location-restricted services is
+   not guaranteed.
+7. Reboot and repeat checks on each supported board before treating the
+   deployment as hardware-qualified. Also stop AdGuard deliberately, run
+   the health check, confirm unfiltered recovery/status, then restart it
+   and verify DNS/filtering recovers without disturbing WireGuard/SSH.
+
+Development tests use synthetic configuration and fake vault/API/SSH
+boundaries. They do not prove actual Pi startup, CGNAT traversal, reboot
+behavior, remote routing, DNS filtering, or throughput; those are the live
+acceptance checks above.

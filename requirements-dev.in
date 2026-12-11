@@ -1,0 +1,10 @@
+# Concept: Mukesh Kesharwani
+# Contact: mukesh.kesharwani@adobe.com
+#
+# Dev/CI only. Install alongside requirements.txt, never on the Pi.
+# uv pip compile --upgrade --universal --python-version 3.11 requirements-dev.in -o requirements-dev.txt
+
+-c requirements.txt
+pytest==9.2.0
+pip-audit==2.10.1
+PyYAML==6.0.3

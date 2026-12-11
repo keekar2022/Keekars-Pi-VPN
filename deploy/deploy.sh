@@ -33,19 +33,28 @@
 #   ADMIN_RECORD_TARGET  lan (default) or public: which IP CERT_CN resolves
 #                     to. Use public for a device at a remote site whose LAN
 #                     isn't reachable (e.g. Bhopal); saved in device.env.
-#   SPLIT_DNS         domain=IPv4, e.g. keekar.au=192.168.1.200: send only
-#                     that domain's lookups to that server (systemd-resolved),
-#                     so SSO keeps resolving when DHCP also hands out a DNS
-#                     server without the split-horizon records. Home-LAN
-#                     devices only; saved in device.env, SPLIT_DNS=none removes it.
 #   CF_PASS_ENTRY     `pass` entry holding API_TOKEN=<Cloudflare token with
 #                     Zone:DNS:Edit on keekar.au> and Account_ID=<id>;
-#                     default KeekarACI/Cloudflare, set empty to skip.
+#                     default Keekar/Cloudflare, set empty to skip.
 #                     Copied to /root/.cf-dns-token (mode 600); enables
 #                     the Let's Encrypt cert and DNS registration.
 #   ACME_EMAIL        optional Let's Encrypt account email.
 #   WIFI_EXTRA_SSIDS  space-separated SSIDs sharing the current Wi-Fi's
 #                     password (e.g. a 5 GHz band); preferred when in range.
+#   TAILSCALE_TAILNET  tailnet ID (or - for the API token's own tailnet). The
+#                     tailnet policy (tag owner, route/exit auto-approval,
+#                     root Tailscale SSH) is merged automatically with a vault
+#                     backup; later deploys skip the API once synced.
+#   TAILSCALE_ADMIN_LOGIN  optional login allowed to use the gateway/SSH;
+#                     defaults to the tailnet's single owner.
+#   TAILSCALE_PASS_ENTRY  local pass API-token entry; defaults to
+#                     Keekar/Tailscale/API_Token. Never copied to the Pi.
+#   ADGUARD_CONFIG    external private YAML path, defaulting to the supplied
+#                     /Volumes/AppConfigs/adguard-home/AdGuardHome.yaml.
+#                     Used only to seed a new install; never commit this file.
+#   ADGUARD_REPLACE_CONFIG=1  explicitly replace existing YAML after backup.
+#   GATEWAY_LAN_INTERFACE / GATEWAY_LAN_ROUTES  explicit physical uplink/CIDRs
+#                     when automatic detection is ambiguous.
 #
 # Functions run in this order on a full pass (grouped to match the three
 # concerns asked for — dependencies, code, permissions/cron — while
@@ -54,8 +63,8 @@
 #   preflight -> bootstrap_system -> provision_tls_cert -> deploy_code ->
 #   install_dependencies -> migrate_to_networkmanager -> configure_wifi ->
 #   configure_mdns -> configure_sso -> configure_telemetry -> install_units ->
-#   install_wifi_recovery -> set_permissions -> setup_cron -> register_dns ->
-#   restart_services -> verify_deployment
+#   install_wifi_recovery -> set_permissions -> configure_gateway -> setup_cron ->
+#   register_dns -> restart_services -> verify_deployment -> verify_gateway
 #
 # --only runs a single function in isolation and assumes prior functions'
 # state already exists (e.g. --only setup_cron needs deploy_code to have
@@ -72,10 +81,16 @@ PI_HOST="${PI_HOST:-}"
 CERT_CN="${CERT_CN:-}"
 DDNS_RECORD_NAME="${DDNS_RECORD_NAME:-}"
 ADMIN_RECORD_TARGET="${ADMIN_RECORD_TARGET:-}"
-SPLIT_DNS="${SPLIT_DNS:-}"
 ACME_EMAIL="${ACME_EMAIL:-}"
-CF_PASS_ENTRY="${CF_PASS_ENTRY-KeekarACI/Cloudflare}"
+CF_PASS_ENTRY="${CF_PASS_ENTRY-Keekar/Cloudflare}"
 WIFI_EXTRA_SSIDS="${WIFI_EXTRA_SSIDS:-}"
+TAILSCALE_TAILNET="T96ghcHU2B11CNTRL"
+TAILSCALE_PASS_ENTRY="${TAILSCALE_PASS_ENTRY:-Keekar/Tailscale/API_Token}"
+TAILSCALE_ADMIN_LOGIN="${TAILSCALE_ADMIN_LOGIN:-}"
+GATEWAY_LAN_INTERFACE="${GATEWAY_LAN_INTERFACE:-}"
+GATEWAY_LAN_ROUTES="${GATEWAY_LAN_ROUTES:-}"
+ADGUARD_CONFIG="/Volumes/AppConfigs/adguard-home/AdGuardHome.yaml"
+ADGUARD_REPLACE_CONFIG="${ADGUARD_REPLACE_CONFIG:-0}"
 # Pins host-key checks to the original address, so the run can continue
 # via <hostname>.local if the Wi-Fi handover changes the Pi's IP.
 HOST_KEY_ALIAS=""
@@ -131,19 +146,11 @@ preflight() {
     exit 1
   fi
 
-  local saved saved_cn saved_ddns saved_admin saved_split
+  local saved saved_cn saved_ddns saved_admin
   saved=$(pi_ssh "$PI_HOST" 'cat /etc/pi-config-ui/device.env 2>/dev/null' || true)
   saved_cn=$(printf '%s\n' "$saved" | sed -n 's/^CERT_CN=//p')
   saved_ddns=$(printf '%s\n' "$saved" | sed -n 's/^DDNS_RECORD_NAME=//p')
   saved_admin=$(printf '%s\n' "$saved" | sed -n 's/^ADMIN_RECORD_TARGET=//p')
-  saved_split=$(printf '%s\n' "$saved" | sed -n 's/^SPLIT_DNS=//p')
-  SPLIT_DNS="${SPLIT_DNS:-$saved_split}"
-  [ "$SPLIT_DNS" = "none" ] && SPLIT_DNS=""
-  local split_re='^[a-z0-9]([a-z0-9.-]*[a-z0-9])?=[0-9]{1,3}(\.[0-9]{1,3}){3}$'
-  if [ -n "$SPLIT_DNS" ] && ! [[ "$SPLIT_DNS" =~ $split_re ]]; then
-    warn "SPLIT_DNS must look like keekar.au=192.168.1.200 (or none)."
-    exit 1
-  fi
   ADMIN_RECORD_TARGET="${ADMIN_RECORD_TARGET:-${saved_admin:-lan}}"
   case "$ADMIN_RECORD_TARGET" in
     lan|public) ;;
@@ -202,24 +209,11 @@ install -d -o pi-config-ui -g pi-config-ui -m 0755 /etc/pi-config-ui/monitor
 install -d -o root -g root -m 0755 /etc/pi-config-ui/monitor/pkg-backups
 REMOTE
 
-  remote_with CERT_CN DDNS_RECORD_NAME ADMIN_RECORD_TARGET SPLIT_DNS <<'REMOTE'
+  remote_with CERT_CN DDNS_RECORD_NAME ADMIN_RECORD_TARGET <<'REMOTE'
 set -euo pipefail
 # Read by maintenance.sh ddns-update and by later deploys (see preflight).
-printf 'CERT_CN=%s\nDDNS_RECORD_NAME=%s\nADMIN_RECORD_TARGET=%s\nSPLIT_DNS=%s\n' "$CERT_CN" "$DDNS_RECORD_NAME" "$ADMIN_RECORD_TARGET" "$SPLIT_DNS" > /etc/pi-config-ui/device.env
+printf 'CERT_CN=%s\nDDNS_RECORD_NAME=%s\nADMIN_RECORD_TARGET=%s\n' "$CERT_CN" "$DDNS_RECORD_NAME" "$ADMIN_RECORD_TARGET" > /etc/pi-config-ui/device.env
 chmod 644 /etc/pi-config-ui/device.env
-SPLIT_CONF=/etc/systemd/resolved.conf.d/pi-config-ui-split.conf
-if [ -n "$SPLIT_DNS" ] && systemctl is-active --quiet systemd-resolved; then
-  install -d /etc/systemd/resolved.conf.d
-  # "~domain" = routing-only: just this domain goes to this server.
-  printf '[Resolve]\nDNS=%s\nDomains=~%s\n' "${SPLIT_DNS#*=}" "${SPLIT_DNS%%=*}" > "$SPLIT_CONF"
-  systemctl restart systemd-resolved
-  echo "Split DNS: ${SPLIT_DNS%%=*} -> ${SPLIT_DNS#*=}"
-elif [ -n "$SPLIT_DNS" ]; then
-  echo "WARNING: SPLIT_DNS set but systemd-resolved isn't running here; skipped."
-elif [ -f "$SPLIT_CONF" ]; then
-  rm -f "$SPLIT_CONF"
-  systemctl restart systemd-resolved
-fi
 CERT=/etc/pi-config-ui/tls/cert.pem
 self_signed() {
   [ "$(openssl x509 -in "$CERT" -noout -issuer -nameopt RFC2253 | cut -d= -f2-)" = \
@@ -243,8 +237,9 @@ REMOTE
 # Encrypt one via acme.sh + Cloudflare DNS-01 (needed because keekar.au's
 # public A record for $CERT_CN points at this Pi's LAN IP, which rules out
 # HTTP-01 — see docs/RUNBOOK.md §5b). No-ops safely if the Cloudflare
-# token isn't available, or if a real cert for CERT_CN is already
-# installed. The token comes from `pass` (CF_PASS_ENTRY) and is piped
+# token isn't available. An existing real cert is preserved, while the
+# ACME client is refreshed from verified source. The token comes from
+# `pass` (CF_PASS_ENTRY) and is piped
 # straight to the Pi — never on a command line, in output, or on disk here.
 provision_tls_cert() {
   log "Provisioning trusted TLS certificate (Let's Encrypt via Cloudflare DNS-01)"
@@ -263,6 +258,26 @@ REMOTE
     return 0
   fi
 
+  remote_with ACME_EMAIL <<'REMOTE'
+set -euo pipefail
+# acme.sh 3.1.8: pin the source as well as its archive bytes.
+ACME_COMMIT=b97f768379c96213161ff2f8d2ae8a67dbf0411b
+ACME_SHA256=1ec90a05df4222f53d7badaf49b87042e2d401cf95fd67be38ad0c2a0eb2866f
+acme_tmp=$(mktemp -d)
+trap 'rm -rf "$acme_tmp"' EXIT
+curl --fail --show-error --location --connect-timeout 20 --max-time 180 \
+  "https://codeload.github.com/acmesh-official/acme.sh/tar.gz/$ACME_COMMIT" \
+  -o "$acme_tmp/source.tar.gz"
+printf '%s  %s\n' "$ACME_SHA256" "$acme_tmp/source.tar.gz" | sha256sum --check
+tar -xzf "$acme_tmp/source.tar.gz" -C "$acme_tmp"
+cd "$acme_tmp/acme.sh-$ACME_COMMIT"
+# Keep renewal cron, account keys and certificates; upgrades are reviewed here.
+./acme.sh --install --home /root/.acme.sh --force --no-profile --auto-upgrade 0 \
+  ${ACME_EMAIL:+--accountemail "$ACME_EMAIL"}
+# Older deploys installed with a placeholder address Let's Encrypt rejects.
+sed -i "/^ACCOUNT_EMAIL='\?acme-bootstrap@invalid/d" /root/.acme.sh/account.conf
+REMOTE
+
   if remote_with CERT_CN <<'REMOTE'
 set -euo pipefail
 CERT=/etc/pi-config-ui/tls/cert.pem
@@ -276,15 +291,6 @@ REMOTE
     echo "Existing cert is already CA-issued for $CERT_CN — leaving it untouched."
     return 0
   fi
-
-  remote_with ACME_EMAIL <<'REMOTE'
-set -euo pipefail
-if [ ! -d /root/.acme.sh ]; then
-  curl -s https://get.acme.sh | sh -s ${ACME_EMAIL:+email="$ACME_EMAIL"}
-fi
-# Older deploys installed with a placeholder address Let's Encrypt rejects.
-sed -i "/^ACCOUNT_EMAIL='\?acme-bootstrap@invalid/d" /root/.acme.sh/account.conf 2>/dev/null || true
-REMOTE
 
   remote_with ACME_EMAIL CERT_CN <<'REMOTE'
 set -euo pipefail
@@ -324,6 +330,11 @@ mkdir -p /opt/pi-config-ui/deploy
 # actually referenced by any systemd unit/cron entry — exactly the kind
 # of orphaned-file failure risk this project is trying to keep down.
 rsync -a --delete "$STAGE_DIR/deploy/" /opt/pi-config-ui/deploy/
+install -d -o root -g root -m 0755 /opt/pi-gateway
+install -o root -g root -m 0644 "$STAGE_DIR/deploy/pi_gateway.py" /opt/pi-gateway/pi_gateway.py
+for unit in pi-gateway-adguard.service; do
+  install -o root -g root -m 0644 "$STAGE_DIR/deploy/\$unit" "/opt/pi-gateway/\$unit"
+done
 chown -R pi-config-ui:pi-config-ui /opt/pi-config-ui/app /opt/pi-config-ui/requirements.txt
 chown -R root:root /opt/pi-config-ui/deploy
 rm -rf "$STAGE_DIR"
@@ -382,6 +393,10 @@ apt-get "${APT_OPTS[@]}" update -qq
 PKGS=(python3 python3-venv wireguard-tools iptables network-manager
   wpasupplicant bind9-dnsutils whiptail rsync curl cron openssl iproute2
   avahi-daemon)
+# Current psutil has no ARMv6 wheel; build it rather than keep an old pin.
+case "$(dpkg --print-architecture)" in
+  armhf|armel) PKGS+=(build-essential python3-dev) ;;
+esac
 if apt-cache show polkitd >/dev/null 2>&1; then PKGS+=(polkitd); else PKGS+=(policykit-1); fi
 systemctl is-active --quiet systemd-resolved || PKGS+=(resolvconf)
 
@@ -402,11 +417,11 @@ fi
 if [ ! -d /opt/pi-config-ui/venv ]; then
   sudo -u pi-config-ui python3 -m venv /opt/pi-config-ui/venv
 fi
-# piwheels only builds 32-bit ARM wheels; arm64 boards get prebuilt
-# aarch64 wheels from PyPI directly.
+# piwheels supplies ARMv6 wheels; PyPI supplies missing releases/sources.
+# arm64 boards get prebuilt aarch64 wheels from PyPI directly.
 PIP_INDEX=()
 case "$(dpkg --print-architecture)" in
-  armhf|armel) PIP_INDEX=(--index-url https://www.piwheels.org/simple) ;;
+  armhf|armel) PIP_INDEX=(--index-url https://www.piwheels.org/simple --extra-index-url https://pypi.org/simple) ;;
 esac
 sudo -u pi-config-ui env PIP_NO_CACHE_DIR=1 /opt/pi-config-ui/venv/bin/pip install -q \
   "${PIP_INDEX[@]}" -r /opt/pi-config-ui/requirements.txt
@@ -418,6 +433,58 @@ REMOTE
 # ships netplan + systemd-networkd instead. The switch runs detached on the
 # Pi (this SSH session drops with Wi-Fi) and reverts itself unless
 # NetworkManager brings a connection with a default route up within ~90s.
+# The Pi's own resolvers are fixed: never DHCP/RA/router DNS and never its own
+# AdGuard (which serves other LAN/tailnet clients only).
+configure_host_dns() {
+  log "Pinning this Pi's own DNS to 1.1.1.1, 8.8.8.8 and 100.100.100.100"
+  remote <<'REMOTE'
+set -euo pipefail
+HOST_DNS="1.1.1.1 8.8.8.8 100.100.100.100"
+changed=0
+put() {
+  if [ "$(cat "$1" 2>/dev/null)" != "$2" ]; then
+    install -d "$(dirname "$1")"
+    printf '%s\n' "$2" > "$1"
+    changed=1
+  fi
+}
+drop() {
+  if [ -e "$1" ] || [ -L "$1" ]; then rm -f "$1"; changed=1; fi
+}
+# NetworkManager must not hand DHCP/RA servers to the resolver on any connection;
+# systemd-resolved=true (its default) pushes them to resolved even with dns=none.
+put /etc/NetworkManager/conf.d/90-pi-config-ui-dns.conf "$(printf '[main]\ndns=none\nsystemd-resolved=false')"
+# Superseded designs: keekar.au split DNS and the AdGuard host cutover.
+drop /etc/systemd/resolved.conf.d/pi-config-ui-split.conf
+drop /etc/NetworkManager/conf.d/91-pi-gateway-dns.conf
+drop /etc/systemd/resolved.conf.d/zz-pi-gateway-adguard.conf
+if systemctl is-active --quiet systemd-resolved; then
+  put /etc/systemd/resolved.conf.d/90-pi-config-ui-dns.conf \
+    "$(printf '[Resolve]\nDNS=%s\nDomains=~.\nFallbackDNS=' "$HOST_DNS")"
+else
+  want=$(for server in $HOST_DNS; do echo "nameserver $server"; done)
+  if [ -L /etc/resolv.conf ] || [ "$(cat /etc/resolv.conf 2>/dev/null)" != "$want" ]; then
+    rm -f /etc/resolv.conf
+    printf '%s\n' "$want" > /etc/resolv.conf
+    changed=1
+  fi
+fi
+if [ "$changed" = 1 ]; then
+  nmcli general reload conf
+  ! systemctl is-active --quiet systemd-resolved || systemctl restart systemd-resolved
+fi
+if systemctl is-active --quiet systemd-resolved; then
+  # Drop any per-link servers NetworkManager pushed before dns=none took effect.
+  for dev in $(nmcli -g DEVICE,TYPE device | awk -F: '$2=="ethernet" || $2=="wifi" {print $1}'); do
+    if [ -n "$(resolvectl dns "$dev" 2>/dev/null | cut -d: -f2 | tr -d ' ')" ]; then
+      resolvectl revert "$dev"
+    fi
+  done
+fi
+echo "Host DNS: $HOST_DNS (DHCP/router/AdGuard DNS ignored by this Pi)"
+REMOTE
+}
+
 migrate_to_networkmanager() {
   log "Ensuring NetworkManager manages networking"
   local state
@@ -838,6 +905,41 @@ set -euo pipefail
 REMOTE
 }
 
+configure_gateway() {
+  log "Provisioning Tailscale gateway and supported AdGuard container"
+  local prepared fields device_id adguard_supported
+  prepared=$(remote_with SKIP_DEPS GATEWAY_LAN_INTERFACE GATEWAY_LAN_ROUTES <<'REMOTE'
+set -euo pipefail
+args=(prepare)
+[ "$SKIP_DEPS" = "0" ] || args+=(--skip-deps)
+[ -z "$GATEWAY_LAN_INTERFACE" ] || args+=(--lan-interface "$GATEWAY_LAN_INTERFACE")
+[ -z "$GATEWAY_LAN_ROUTES" ] || args+=(--routes "$GATEWAY_LAN_ROUTES")
+python3 /opt/pi-gateway/pi_gateway.py "${args[@]}"
+REMOTE
+)
+  printf '%s\n' "$prepared"
+  fields=$(printf '%s\n' "$prepared" | tail -n 1 | python3 -c \
+    'import json,sys; d=json.load(sys.stdin); print(d["device_id"], "yes" if d["adguard_supported"] else "no")')
+  read -r device_id adguard_supported <<< "$fields"
+  python3 "$REPO_ROOT/deploy/tailscale_enroll.py" \
+    --host "$PI_HOST" --host-key-alias "$HOST_KEY_ALIAS" --device-id "$device_id" \
+    --tailnet "$TAILSCALE_TAILNET" --pass-entry "$TAILSCALE_PASS_ENTRY" \
+    --admin-login "${TAILSCALE_ADMIN_LOGIN:-}"
+  if [ "$adguard_supported" = "yes" ] && [ -f "$ADGUARD_CONFIG" ]; then
+    pi_ssh "$PI_HOST" 'sudo -n python3 /opt/pi-gateway/pi_gateway.py stage-config' < "$ADGUARD_CONFIG"
+  fi
+  if [ "$ADGUARD_REPLACE_CONFIG" = "1" ]; then
+    pi_ssh "$PI_HOST" 'sudo -n python3 /opt/pi-gateway/pi_gateway.py configure-adguard --config-file /run/pi-config-ui-gateway/AdGuardHome.yaml --replace-config'
+  else
+    pi_ssh "$PI_HOST" 'sudo -n python3 /opt/pi-gateway/pi_gateway.py configure-adguard --config-file /run/pi-config-ui-gateway/AdGuardHome.yaml'
+  fi
+}
+
+verify_gateway() {
+  log "Checking Tailscale roles, approval state and AdGuard DNS"
+  pi_ssh "$PI_HOST" 'sudo -n python3 /opt/pi-gateway/pi_gateway.py verify'
+}
+
 restart_services() {
   log "Restarting services (app + WireGuard helper only — never client tunnels)"
   remote <<'REMOTE'
@@ -941,6 +1043,7 @@ main() {
     deploy_code
     install_dependencies
     migrate_to_networkmanager
+    configure_host_dns
     configure_wifi
     configure_mdns
     configure_sso
@@ -948,13 +1051,19 @@ main() {
     install_units
     install_wifi_recovery
     set_permissions
+    configure_gateway
     setup_cron
     register_dns
     restart_services
     verify_deployment
+    verify_gateway
   fi
 
   log "Done."
 }
 
-main "$@"
+# Parse the exit with main so edits during SSH cannot become trailing commands.
+{
+  main "$@"
+  exit "$?"
+}

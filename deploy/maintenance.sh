@@ -5,7 +5,7 @@
 # Scheduled maintenance for this Pi, installed by deploy/deploy.sh into
 # /etc/cron.d/pi-config-ui-maintenance. Runs as root (cron.d specifies the
 # user directly). Manual invocation:
-#   sudo /opt/pi-config-ui/maintenance.sh {health|cert-renew|cleanup|os-update|ddns-update|wg-guard|reboot|boot-check|wifi-recovery-check|wifi-recovery-console|net-watchdog|kernel-blackbox}
+#   sudo /opt/pi-config-ui/maintenance.sh {health|cert-renew|cleanup|os-update|adguard-update|ddns-update|wg-guard|reboot|boot-check|wifi-recovery-check|wifi-recovery-console|net-watchdog|kernel-blackbox}
 #
 # SAFETY: must never touch a WireGuard CLIENT-role tunnel (e.g. Syd-Home)
 # — see docs/PROJECT_NOTES.md Part 3 for why (a client tunnel with
@@ -136,6 +136,10 @@ os.replace(tmp, path)
 }
 
 cmd_health() {
+  if [ -f /etc/pi-config-ui/gateway/config.json ]; then
+    python3 /opt/pi-gateway/pi_gateway.py health \
+      || log "ERROR: gateway health failed; inspect /etc/pi-config-ui/gateway/status.json"
+  fi
   for unit in pi-config-ui pi-wg-helperd; do
     if ! systemctl is-active --quiet "$unit"; then
       log "WARNING: $unit is not active, restarting"
@@ -164,7 +168,7 @@ cmd_health() {
       sleep 2
     fi
     getent hosts "$issuer_host" >/dev/null \
-      || log "ERROR: health: $issuer_host still doesn't resolve; SSO login unavailable (check DNS or SPLIT_DNS)"
+      || log "ERROR: health: $issuer_host still doesn't resolve; SSO login unavailable (check host DNS: resolvectl dns)"
   fi
 
   local port code
@@ -335,10 +339,10 @@ cmd_os_update() {
   # warning and the reboot-required warning above.
   local venv=/opt/pi-config-ui/venv
   local pip_status=0
-  # piwheels only builds 32-bit ARM wheels; arm64 boards use PyPI.
+  # ARMv6 uses piwheels with PyPI fallback for missing releases/sources.
   local pip_index=()
   case "$(dpkg --print-architecture)" in
-    armhf|armel) pip_index=(--index-url https://www.piwheels.org/simple) ;;
+    armhf|armel) pip_index=(--index-url https://www.piwheels.org/simple --extra-index-url https://pypi.org/simple) ;;
   esac
   if [ -x "$venv/bin/pip" ]; then
     if sudo -u pi-config-ui env PIP_NO_CACHE_DIR=1 "$venv/bin/pip" install -q --timeout 60 \
@@ -361,7 +365,24 @@ cmd_os_update() {
   else
     log "os-update: no venv at $venv, skipping pip sync"
   fi
+  cmd_adguard_update || pip_status=1
   return "$pip_status"
+}
+
+# AdGuard ships as a container, so apt never upgrades it. Pull the newest
+# published image, validate the existing config with it, restart, and roll
+# back to the previous image/config automatically if DNS is not healthy.
+cmd_adguard_update() {
+  if [ ! -f /opt/pi-gateway/pi_gateway.py ] || [ ! -f /etc/pi-config-ui/gateway/config.json ]; then
+    log "adguard-update: gateway not deployed, skipping"
+    return 0
+  fi
+  if python3 /opt/pi-gateway/pi_gateway.py update-adguard; then
+    log "adguard-update: completed"
+  else
+    log "ERROR: adguard-update: failed or rolled back — see output above"
+    return 1
+  fi
 }
 
 cmd_ddns_update() {
@@ -928,6 +949,7 @@ case "${1:-}" in
   cert-renew) cmd_cert_renew ;;
   cleanup) run_system_locked 0 cleanup cmd_cleanup ;;
   os-update) run_system_locked 0 os-update cmd_os_update ;;
+  adguard-update) run_system_locked 0 adguard-update cmd_adguard_update ;;
   ddns-update) cmd_ddns_update ;;
   wg-guard) cmd_wg_guard ;;
   reboot) run_system_locked 7200 reboot cmd_reboot ;;
@@ -936,5 +958,5 @@ case "${1:-}" in
   wifi-recovery-console) cmd_wifi_recovery_console ;;
   net-watchdog) cmd_net_watchdog ;;
   kernel-blackbox) cmd_kernel_blackbox ;;
-  *) echo "Usage: $0 {health|cert-renew|cleanup|os-update|ddns-update|wg-guard|reboot|boot-check|wifi-recovery-check|wifi-recovery-console|net-watchdog|kernel-blackbox}" >&2; exit 1 ;;
+  *) echo "Usage: $0 {health|cert-renew|cleanup|os-update|adguard-update|ddns-update|wg-guard|reboot|boot-check|wifi-recovery-check|wifi-recovery-console|net-watchdog|kernel-blackbox}" >&2; exit 1 ;;
 esac

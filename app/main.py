@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
-from app import __version__, monitor, network, routing, system, wireguard
+from app import __version__, adguard, monitor, network, routing, system, tailscale, wireguard
 from app.auth import current_user, router as auth_router
 from app.config import settings
 from app.templating import APP_TITLE, error_page, templates
@@ -54,6 +54,8 @@ app.include_router(routing.router)
 app.include_router(monitor.router)
 app.include_router(system.router)
 app.include_router(wireguard.router)
+app.include_router(tailscale.router)
+app.include_router(adguard.router)
 
 
 @app.middleware("http")
@@ -61,7 +63,10 @@ async def security_headers(request: Request, call_next):
     response = await call_next(request)
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:"
+    # AdGuard's own UI ships inline scripts/styles; relax only under its proxy prefix.
+    response.headers["Content-Security-Policy"] = (
+        adguard.CSP if request.url.path.startswith(adguard.PREFIX + "/")
+        else "default-src 'self'; img-src 'self' data:")
     response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains"
     response.headers["Referrer-Policy"] = "no-referrer"
     return response
@@ -69,22 +74,27 @@ async def security_headers(request: Request, call_next):
 
 @app.get("/")
 async def dashboard(request: Request, user=Depends(current_user)):
-    return templates.TemplateResponse("dashboard.html", {"request": request, "user": user})
+    return templates.TemplateResponse(request, "dashboard.html", {"user": user})
 
 
 @app.get("/network")
 async def network_page(request: Request, user=Depends(current_user)):
-    return templates.TemplateResponse("network.html", {"request": request, "user": user})
+    return templates.TemplateResponse(request, "network.html", {"user": user})
 
 
 @app.get("/routing")
 async def routing_page(request: Request, user=Depends(current_user)):
-    return templates.TemplateResponse("routing.html", {"request": request, "user": user})
+    return templates.TemplateResponse(request, "routing.html", {"user": user})
 
 
 @app.get("/wireguard")
 async def wireguard_page(request: Request, user=Depends(current_user)):
-    return templates.TemplateResponse("wireguard.html", {"request": request, "user": user})
+    return templates.TemplateResponse(request, "wireguard.html", {"user": user})
+
+
+@app.get("/tailscale")
+async def tailscale_page(request: Request, user=Depends(current_user)):
+    return templates.TemplateResponse(request, "tailscale.html", {"user": user})
 
 
 @app.exception_handler(Exception)

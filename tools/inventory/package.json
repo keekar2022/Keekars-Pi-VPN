@@ -1,0 +1,18 @@
+{
+  "name": "pi-config-ui-inventory-tools",
+  "private": true,
+  "description": "Pinned CycloneDX generator with patched transitive dependencies",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@cyclonedx/cdxgen": "12.9.3"
+  },
+  "overrides": {
+    "body-parser": "2.4.0",
+    "css-what": "8.1.0",
+    "glob": "15.0.3",
+    "minimatch": "11.0.12",
+    "tar": "8.1.7"
+  }
+}

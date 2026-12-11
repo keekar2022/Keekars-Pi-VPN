@@ -10,3 +10,7 @@ telemetry.env
 .claude/
 mcp-server.log
 private.key
+node_modules/
+AdGuardHome.yaml
+AdGuardHome.yaml.*
+*.authkey
