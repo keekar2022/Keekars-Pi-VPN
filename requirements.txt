@@ -15,7 +15,7 @@ certifi==2026.11.20
     # via
     #   httpcore
     #   httpx
-cffi==2.1.1 ; platform_python_implementation != 'PyPy'
+cffi==2.1.1
     # via cryptography
 click==8.5.1
     # via uvicorn
@@ -23,7 +23,7 @@ cryptography==51.0.1
     # via
     #   authlib
     #   joserfc
-fastapi==0.167.0
+fastapi==0.168.4
     # via -r requirements.in
 h11==0.16.0
     # via
@@ -51,7 +51,7 @@ paho-mqtt==2.2.0
     # via -r requirements.in
 psutil==7.2.2
     # via -r requirements.in
-pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+pycparser==3.12
     # via cffi
 pydantic==2.14.4
     # via
@@ -73,13 +73,11 @@ truststore==0.10.5
     # via -r requirements.in
 typing-extensions==4.16.0
     # via
-    #   anyio
     #   fastapi
     #   opentelemetry-api
     #   pydantic
     #   pydantic-core
     #   pydantic-settings
-    #   starlette
     #   typing-inspection
 typing-inspection==0.4.5
     # via
@@ -88,5 +86,3 @@ typing-inspection==0.4.5
     #   pydantic-settings
 uvicorn==0.56.0
     # via -r requirements.in
-win-inet-pton==1.1.0 ; sys_platform == 'win32'
-    # via pyroute2
