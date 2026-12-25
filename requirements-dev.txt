@@ -59,7 +59,7 @@ pyparsing==3.3.3
     # via pip-requirements-parser
 pytest==9.2.0
     # via -r requirements-dev.in
-pyyaml==6.0.4
+pyyaml==6.0.5
     # via -r requirements-dev.in
 requests==2.34.2
     # via
