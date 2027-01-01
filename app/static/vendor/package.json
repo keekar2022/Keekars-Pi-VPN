@@ -3,7 +3,7 @@
   "private": true,
   "description": "Browser bundles vendored from npm releases; see docs/DEPENDENCIES.md",
   "dependencies": {
-    "chart.js": "4.6.3",
+    "chart.js": "4.6.4",
     "htmx.org": "2.0.11"
   }
 }
